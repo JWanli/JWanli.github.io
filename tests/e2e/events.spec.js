@@ -23,10 +23,23 @@ async function hoverPoint(page, right = true, tap = false) {
   const canvas = page.locator('.chart canvas')
   await expect(canvas).toBeVisible()
   await canvas.scrollIntoViewIfNeeded()
-  const box = await canvas.boundingBox()
-  const x = box.x + box.width * (right ? 0.8 : 0.25), y = box.y + box.height * 0.5
-  if (tap) await page.touchscreen.tap(x, y)
-  else await page.mouse.move(x, y)
+  // The canvas exists before vue-echarts has applied and painted its options.
+  // Wait for the blue curve, then let locator actions wait for a stable layout.
+  await expect.poll(() => canvas.evaluate(node => {
+    const { data } = node.getContext('2d').getImageData(0, 0, node.width, node.height)
+    let count = 0
+    for (let i = 0; i < data.length; i += 4) {
+      if (data[i + 2] > data[i] + 30 && data[i + 2] > data[i + 1] + 20 && data[i + 3] > 0) count++
+    }
+    return count
+  })).toBeGreaterThan(20)
+  const size = await canvas.boundingBox()
+  const position = { x: size.width * (right ? 0.8 : 0.25), y: size.height * 0.5 }
+  if (tap) await canvas.tap({ position })
+  else {
+    await page.mouse.move(0, 0)
+    await canvas.hover({ position })
+  }
 }
 
 test('only the chart tooltip shows the competition and division award; original honor links still work', async ({ page }) => {
