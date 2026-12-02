@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { validateEventCatalog, associateHistory, playerAwards, historyTooltip, createEventRepository, validDate, safeSourceUrl, groupTimeline } from '../src/data/events.js'
+import { validateEventCatalog, associateHistory, playerAwards, historyTooltip, createEventRepository, validDate, safeSourceUrl, groupTimeline, eventAwardGroups } from '../src/data/events.js'
 
 const event = (id = 'cup', title = '2025年·测试赛·木枪') => ({ id, title, date: '2025', awardTitles: [title], sources: [{ label: '赛事记录' }] })
 const link = (eventId = 'cup') => ({ eventId, playerId: 1, historyId: 10, date: '2025-05-02', source: { label: '核对过的成绩单' } })
@@ -63,6 +63,31 @@ test('timeline orders editions by latest date within years, leaving uncertain da
   ])
   assert.deepEqual(groups.map(g => g.year), ['2025', '2024'])
   assert.deepEqual(groups[1].events.map(e => e.title), ['冬季', '春季', '未定日期'])
+})
+
+test('event awards preserve divisions and tied placings without requiring rating links', () => {
+  const wood = '2025年·测试赛·木枪', carbon = '2025年·测试赛·碳枪'
+  const raw = { version: 1, ratingLinks: [], events: [{ ...event(), title: '2025年·测试赛', awardTitles: [wood, carbon], awards: [
+    { playerId: 1, name: '甲', kind: 'champion', title: wood },
+    { playerId: 2, name: '乙', kind: 'champion', title: wood },
+    { playerId: 1, name: '甲', kind: 'third_place', title: carbon },
+    { playerId: 3, name: '丙', kind: 'champion', title: carbon }
+  ] }] }
+  const groups = eventAwardGroups(validateEventCatalog(raw).events[0])
+  assert.deepEqual(groups.map(g => g.division), ['木枪', '碳枪'])
+  assert.equal(groups[0].placements[0].players.length, 2)
+  assert.deepEqual(groups[1].placements.map(row => row.label), ['冠军', '季军'])
+  assert.equal(groups[1].placements[1].players[0].playerId, 1)
+  const invalid = [
+    { ...raw.events[0].awards[0], playerId: -1 },
+    { ...raw.events[0].awards[0], kind: 'unknown' },
+    { ...raw.events[0].awards[0], title: '另一场比赛' },
+    raw.events[0].awards[0]
+  ]
+  for (const award of invalid) {
+    const copy = structuredClone(raw); copy.events[0].awards.push(award)
+    assert.throws(() => validateEventCatalog(copy))
+  }
 })
 
 test('catalog rejects ambiguous aliases, duplicate links, unsafe sources and invalid dates', () => {

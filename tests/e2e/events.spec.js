@@ -100,6 +100,8 @@ test('real timeline merges divisions, sorts dates and filters multiple editions 
   await expect(page.getByRole('article')).toHaveCount(1)
   await expect(page.getByRole('article')).toContainText('木枪')
   await expect(page.getByRole('article')).toContainText('碳枪')
+  await expect(page.getByRole('region', { name: '木枪获奖', exact: true }).getByRole('link', { name: '宓小斐', exact: true })).toBeVisible()
+  await expect(page.getByRole('region', { name: '碳枪获奖', exact: true }).getByRole('link', { name: '雷朋', exact: true })).toBeVisible()
   await expect(page.locator('time')).toHaveAttribute('datetime', '2020-10-04')
   await page.getByLabel('搜索赛事').fill('不存在的赛事')
   await expect(page.getByText('没有符合条件的赛事。')).toBeVisible()
@@ -107,6 +109,38 @@ test('real timeline merges divisions, sorts dates and filters multiple editions 
   await expect(page.getByRole('article').first()).toBeVisible()
   await page.evaluate(() => { location.hash = '/events?event=missing' })
   await expect(page.getByText('未找到这项赛事资料。')).toBeVisible()
+})
+
+test('event cards include honors without same-day scores and link back to each player', async ({ page }) => {
+  await profileFixture(page)
+  const dataRequests = []
+  page.on('request', request => { if (request.url().includes('/rest/v1/')) dataRequests.push(request.url()) })
+  await page.goto('/#/events')
+  await page.getByLabel('搜索赛事').fill('南京')
+  const card = page.getByRole('article')
+  await expect(card).toHaveCount(1)
+  await expect(card).toContainText('6 项已收录')
+  await expect(card.locator('.award-row dd a')).toHaveCount(6)
+  for (const name of ['刘昌裕', '潘思维', '张杰', '周雨芃', '孙坤阳', '王跃东']) {
+    await expect(card.getByRole('link', { name, exact: true })).toBeVisible()
+  }
+  await expect(card.getByRole('link', { name: '潘思维', exact: true })).toHaveAttribute('href', '#/profile/340')
+  await expect(page.locator('.events-page')).toHaveCSS('opacity', '1')
+  await page.screenshot({ path: 'test-results/event-awards-desktop.png', fullPage: true })
+  await page.setViewportSize({ width: 360, height: 800 })
+  for (const theme of ['light', 'dark']) {
+    if (theme === 'dark') await page.getByRole('button', { name: '切换到深色模式' }).click()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+    await page.screenshot({ path: `test-results/event-awards-mobile-${theme}.png`, fullPage: true })
+  }
+  expect(dataRequests).toEqual([])
+  await page.getByLabel('搜索赛事').fill('香港')
+  await expect(card).toContainText('获奖资料待补充')
+  await expect(card.locator('.award-row dd a')).toHaveCount(0)
+  await page.getByLabel('搜索赛事').fill('南京')
+  await card.getByRole('link', { name: '潘思维', exact: true }).click()
+  await expect(page).toHaveURL(/#\/profile\/340$/)
+  await expect(page.getByRole('heading', { name: /关联测试选手/ })).toBeVisible()
 })
 
 test('mobile taps display the tooltip and the vertical timeline fits both themes', async ({ browser }) => {

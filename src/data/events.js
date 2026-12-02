@@ -38,6 +38,14 @@ export function validateEventCatalog(data) {
       if (!text(title) || byAwardTitle.has(title)) fail('原始荣誉名称缺失或重复归属')
       byAwardTitle.set(title, event)
     }
+    if (event.awards !== undefined && !Array.isArray(event.awards)) fail('赛事获奖记录格式不正确')
+    const awardKeys = new Set()
+    for (const award of event.awards || []) {
+      if (!positiveId(award.playerId) || !text(award.name) || !Object.hasOwn(AWARD_LABELS, award.kind) || !event.awardTitles.includes(award.title)) fail('赛事获奖记录缺少有效的选手、名次或组别')
+      const key = `${award.playerId}:${award.kind}:${award.title}`
+      if (awardKeys.has(key)) fail('赛事获奖记录重复')
+      awardKeys.add(key)
+    }
     if (event.ratingDates && (!Array.isArray(event.ratingDates) || event.ratingDates.some(date => !DAY.test(date) || !validDate(date)) || new Set(event.ratingDates).size !== event.ratingDates.length)) fail('赛事记录日期无效或重复')
     for (const id of [event.id, ...(event.legacyIds || [])]) {
       if (!/^[a-z0-9][a-z0-9-]*$/.test(id) || byId.has(id)) fail('赛事 ID 或旧链接重复')
@@ -97,6 +105,18 @@ export function associateHistory(history, playerId, achievements, catalog) {
 export function awardCaption(award) {
   const prefix = `${award.event?.title}·`
   return award.title.startsWith(prefix) ? `${award.title.slice(prefix.length)} · ${award.label}` : award.label
+}
+
+export function eventAwardGroups(event) {
+  return event.awardTitles.map(title => ({
+    title,
+    division: title.startsWith(`${event.title}·`) ? title.slice(event.title.length + 1) : '',
+    placements: Object.entries(AWARD_LABELS).map(([kind, label]) => ({
+      kind, label,
+      players: (event.awards || []).filter(award => award.title === title && award.kind === kind)
+        .sort((a, b) => a.name.localeCompare(b.name, 'zh-CN') || a.playerId - b.playerId)
+    })).filter(row => row.players.length)
+  })).filter(group => group.placements.length)
 }
 
 export function groupTimeline(events) {

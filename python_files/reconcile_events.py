@@ -5,7 +5,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-from migrate_old_data import ANCHOR_DATE, identity, load_elo_txt, normalize_player
+from migrate_old_data import ANCHOR_DATE, HONORS, identity, load_elo_txt, normalize_player
 
 
 def reconcile(raw, snapshot, decisions):
@@ -96,6 +96,20 @@ def reconcile(raw, snapshot, decisions):
 
     if len(exchanges) != len(reviewed_exchanges):
         raise ValueError('已确认的交流记分在 TXT 或快照中不存在')
+    # Honor lists are independent of rating history. Use the public profile
+    # snapshot so manually maintained honors are included as well as TXT data.
+    awards_by_event = defaultdict(list)
+    award_order = {kind: i for i, kind in enumerate(HONORS.values())}
+    for player in snapshot['players']:
+        for kind, titles in (player.get('achievements') or {}).items():
+            if kind not in award_order:
+                raise ValueError(f'未知荣誉类型：{kind}')
+            for title in dict.fromkeys(titles):
+                if title not in by_award:
+                    raise ValueError(f'尚未整理的荣誉赛事：{title}')
+                event = by_award[title]
+                awards_by_event[event['id']].append({'playerId': player['id'], 'name': player['name'],
+                                                    'kind': kind, 'title': title})
     events = []
     for event in decisions['events']:
         dates = sorted(event['ratingDates'])
@@ -112,6 +126,8 @@ def reconcile(raw, snapshot, decisions):
             'endDate': dates[-1] if len(dates) > 1 else None,
             'ratingDates': dates, 'dateBasis': 'record' if dates else 'pending',
             'awardTitles': event['awardTitles'], 'sources': sources, 'playerCount': len(members),
+            'awards': sorted(awards_by_event[event['id']],
+                             key=lambda a: (event['awardTitles'].index(a['title']), award_order[a['kind']], a['playerId'])),
         })
     report = {'events': [{**event, 'evidence': evidence[event['id']],
                           'linkCount': sum(row['eventId'] == event['id'] for row in links)} for event in decisions['events']],
@@ -120,6 +136,7 @@ def reconcile(raw, snapshot, decisions):
               'summary': {'events': len(events), 'datedEvents': sum(bool(e['ratingDates']) for e in events),
                           'ratingLinks': len(links), 'linkedHistoryPoints': len({r['historyId'] for r in links}),
                           'historyPoints': sum(len(p['history']) for p in people),
+                          'awards': sum(len(e['awards']) for e in events),
                           'exchangeHistoryPoints': len(exchanges), 'unmatchedHistoryPoints': len(unmatched_points),
                           'missingAwardHistory': len(missing_awards), 'anomalies': len(anomalies)}}
     return {'version': 1, 'events': events, 'ratingLinks': links, 'exchangeRatings': exchanges}, report

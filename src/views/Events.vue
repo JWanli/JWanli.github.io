@@ -34,8 +34,22 @@
               <article class="event-card">
                 <div class="event-topline"><RouterLink v-if="event.series" :to="{ path: '/events', query: { series: event.series } }">{{ event.series }}</RouterLink><span v-else>赛事记录</span><span v-if="event.playerCount">{{ event.playerCount }} 位选手有历史记录</span></div>
                 <h3>{{ event.title.replace(/^\d{4}年·/, '') }}</h3>
-                <div v-if="divisions(event).length" class="divisions"><span v-for="division in divisions(event)" :key="division">{{ division }}</span></div>
                 <p v-if="event.summary">{{ event.summary }}</p>
+                <div v-if="event.awards?.length" class="event-awards">
+                  <div class="awards-heading"><h4>获奖记录</h4><span>{{ event.awards.length }} 项已收录</span></div>
+                  <div class="award-groups">
+                    <section v-for="group in eventAwardGroups(event)" :key="group.title" class="award-division" :aria-label="group.division ? `${group.division}获奖` : '赛事获奖'">
+                      <h5 v-if="group.division">{{ group.division }}</h5>
+                      <dl>
+                        <div v-for="row in group.placements" :key="row.kind" class="award-row">
+                          <dt :class="row.kind">{{ row.label }}</dt>
+                          <dd><RouterLink v-for="player in row.players" :key="player.playerId" :to="`/profile/${player.playerId}`">{{ player.name }}</RouterLink></dd>
+                        </div>
+                      </dl>
+                    </section>
+                  </div>
+                </div>
+                <p v-else class="awards-empty">获奖资料待补充</p>
                 <details class="event-sources"><summary>日期与资料来源</summary>
                   <p>{{ event.dateBasis === 'record' ? '等级分记录日期' : '日期' }}：{{ formatEventDate(event) }}</p>
                   <ul><li v-for="(source, index) in event.sources" :key="index"><a v-if="source.url" :href="safeSourceUrl(source.url)" target="_blank" rel="noopener noreferrer">{{ source.label }}</a><span v-else>{{ source.label }}</span></li></ul>
@@ -53,7 +67,7 @@
 <script setup>
 import { ref, shallowRef, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { loadEventCatalog, formatEventDate, safeSourceUrl, groupTimeline } from '../data/events.js'
+import { loadEventCatalog, formatEventDate, safeSourceUrl, groupTimeline, eventAwardGroups } from '../data/events.js'
 const route = useRoute()
 const router = useRouter()
 const catalog = shallowRef(null)
@@ -68,7 +82,6 @@ const visibleEvents = computed(() => (catalog.value?.events || []).filter(event 
   ? catalog.value.byId.get(selectedEventId.value)?.id === event.id
   : (!year.value || event.date.startsWith(year.value)) && (!series.value || event.series === series.value) && [event.title, ...event.awardTitles].join(' ').toLocaleLowerCase().includes(search.value.trim().toLocaleLowerCase())))
 const groups = computed(() => groupTimeline(visibleEvents.value))
-const divisions = event => event.awardTitles.filter(title => title.startsWith(`${event.title}·`)).map(title => title.slice(event.title.length + 1))
 const shortDate = event => {
   if (event.date.length < 10) return event.date.length === 7 ? `${event.date.slice(5)}月` : '日期待补'
   const start = event.date.slice(5).replace('-', '.')
@@ -113,8 +126,25 @@ input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible
 .event-topline { display: flex; gap: 12px; justify-content: space-between; flex-wrap: wrap; font-size: 11px; color: var(--el-text-color-secondary); }
 .event-topline > span:first-child { color: var(--el-color-primary); }
 h3 { font-size: 18px; line-height: 1.6; margin: 10px 0 12px; }
-.divisions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-.divisions span { font-size: 11px; padding: 3px 9px; border-radius: 5px; color: var(--el-text-color-regular); background: var(--el-fill-color); }
+.event-awards { margin: 18px 0; }
+.awards-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.awards-heading h4 { margin: 0; font-size: 12px; font-weight: 600; color: var(--el-text-color-regular); }
+.awards-heading > span, .awards-empty { font-size: 11px; color: var(--el-text-color-secondary); }
+.award-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 12px; }
+.award-division { min-width: 0; padding: 12px 14px; background: var(--el-fill-color-light); border-radius: 8px; }
+.award-division h5 { font-size: 12px; font-weight: 600; margin: 0 0 9px; padding-bottom: 8px; border-bottom: 1px solid var(--el-border-color-lighter); }
+.award-division dl { margin: 0; }
+.award-row { display: grid; grid-template-columns: 38px minmax(0, 1fr); column-gap: 10px; align-items: baseline; padding: 4px 0; font-size: 13px; line-height: 1.7; }
+.award-row dt { position: relative; color: var(--el-text-color-secondary); font-size: 11px; }
+.award-row dt.champion, .award-row dt.runner_up, .award-row dt.third_place { color: var(--el-text-color-regular); font-weight: 600; }
+.award-row dt::before { content: ''; display: inline-block; width: 3px; height: 10px; border-radius: 2px; margin-right: 6px; background: var(--el-border-color); vertical-align: -1px; }
+.award-row dt.champion::before { background: #c9a248; }
+.award-row dt.runner_up::before { background: #9daec0; }
+.award-row dt.third_place::before { background: #ba8462; }
+.award-row dd { display: flex; flex-wrap: wrap; gap: 3px 12px; margin: 0; min-width: 0; }
+.award-row dd a { color: var(--el-text-color-primary); text-underline-offset: 3px; }
+.award-row dd a:hover { color: var(--el-color-primary); }
+.awards-empty { margin: 16px 0; }
 .event-sources { font-size: 12px; color: var(--el-text-color-secondary); line-height: 1.8; }
 .event-sources summary { width: fit-content; }
 .event-sources p { margin-bottom: 4px; }

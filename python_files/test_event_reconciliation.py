@@ -12,7 +12,7 @@ def fixture():
                      '历史数据': f'{days},500', '更新时间': '2025年·测试赛', '峰值时间': '', '冠军': '2025年·测试赛·木枪'},
                     {'姓名': '乙', '地区': '上海', '昵称': '', 'elo分': '400', 'Elo峰值': '400',
                      '历史数据': f'{days},400', '更新时间': '', '峰值时间': ''}]}
-    snapshot = {'players': [{'id': 1, 'name': '甲', 'region': '上海'}, {'id': 2, 'name': '乙', 'region': '上海'}],
+    snapshot = {'players': [{'id': 1, 'name': '甲', 'region': '上海', 'achievements': {'champion': ['2025年·测试赛·木枪']}}, {'id': 2, 'name': '乙', 'region': '上海'}],
                 'elo_history': [{'id': 10, 'player_id': 1, 'date': '2025-05-02', 'new_elo': 500},
                                 {'id': 11, 'player_id': 2, 'date': '2025-05-02', 'new_elo': 400}]}
     decisions = {'events': [{'id': 'cup', 'title': '2025年·测试赛', 'labels': ['2025年·测试赛'],
@@ -44,6 +44,18 @@ class EventReconciliationTests(unittest.TestCase):
         self.assertEqual(catalog['ratingLinks'], [])
         self.assertEqual(len(report['missingAwardHistory']), 1)
         self.assertEqual(len(report['anomalies']), 1)
+        self.assertEqual(catalog['events'][0]['awards'], [
+            {'playerId': 1, 'name': '甲', 'kind': 'champion', 'title': '2025年·测试赛·木枪'}])
+
+    def test_event_awards_include_manual_profile_honors_without_history_or_txt_rows(self):
+        raw, snapshot, decisions = fixture()
+        snapshot['players'].append({'id': 3, 'name': '丙', 'region': '上海',
+                                    'achievements': {'champion': ['2025年·测试赛·木枪'], 'top8': ['2025年·测试赛·木枪']}})
+        catalog, report = reconcile(raw, snapshot, decisions)
+        self.assertEqual([(a['playerId'], a['kind']) for a in catalog['events'][0]['awards']],
+                         [(1, 'champion'), (3, 'champion'), (3, 'top8')])
+        self.assertEqual(report['summary']['awards'], 3)
+        self.assertNotIn(3, [link['playerId'] for link in catalog['ratingLinks']])
 
     def test_changed_score_or_ambiguous_identity_stops_generation(self):
         raw, snapshot, decisions = fixture()
