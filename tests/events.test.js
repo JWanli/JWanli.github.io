@@ -29,6 +29,24 @@ test('one rating point can cover several events without inventing scores or mixi
   assert.equal(playerAwards({ top6: ['尚未整理的新赛事'] }, catalog)[0].event, null)
 })
 
+test('confirmed exchange scores stay on the curve while honors independently link to events', () => {
+  const raw = { version: 1, events: [event()], ratingLinks: [], exchangeRatings: [
+    { playerId: 1, historyId: 20, date: '2021-03-12', source: { label: '维护者确认交流记分' } }
+  ] }
+  const catalog = validateEventCatalog(raw)
+  const history = [['2021-03-12', 408, 20]]
+  const achievements = { champion: ['2025年·测试赛·木枪'] }
+  const points = associateHistory(history, 1, achievements, catalog)
+  assert.equal(points.length, 1)
+  assert.equal(points[0].elo, 408)
+  assert.equal(points[0].events.length, 0)
+  assert.match(historyTooltip(points[0]), /认可的交流记分/)
+  assert.doesNotMatch(historyTooltip(points[0]), /关联待补充|测试赛/)
+  assert.equal(playerAwards(achievements, catalog)[0].event.id, 'cup')
+  assert.equal(associateHistory(history, 2, achievements, catalog)[0].exchange, null)
+  assert.equal(associateHistory([['2021-03-13', 408, 20]], 1, achievements, catalog)[0].exchange, null)
+})
+
 test('merged divisions retain award labels and old event links', () => {
   const raw = data()
   raw.events[0] = { ...event(), title: '2025年·测试赛', legacyIds: ['old-wood'], awardTitles: ['2025年·测试赛·木枪', '2025年·测试赛·碳枪'] }
@@ -56,7 +74,10 @@ test('catalog rejects ambiguous aliases, duplicate links, unsafe sources and inv
     raw => { raw.events[0].date = '2025-02-30' },
     raw => { raw.events[0].endDate = '2024' },
     raw => { raw.events[0].sources[0].url = 'javascript:alert(1)' },
-    raw => { raw.ratingLinks[0].source = null }
+    raw => { raw.ratingLinks[0].source = null },
+    raw => { raw.exchangeRatings = [link()] },
+    raw => { raw.exchangeRatings = [{ ...link(), historyId: 20 }, { ...link(), historyId: 20 }] },
+    raw => { raw.exchangeRatings = [{ ...link(), historyId: 20, date: '2021-02-30' }] }
   ]) {
     const raw = data(); mutate(raw)
     assert.throws(() => validateEventCatalog(raw))

@@ -6,7 +6,8 @@ const catalog = {
     { id: 'spring-cup', title: '2025年·测试赛', series: '测试赛', date: '2025-03-01', awardTitles: ['2025年·测试赛·木枪'], sources: [{ label: '测试成绩单', url: 'https://example.org/results' }] },
     { id: 'summer-cup', title: '2024年·测试赛', series: '测试赛', date: '2024-08-01', awardTitles: ['2024年·测试赛'], sources: [{ label: '已收录荣誉' }] }
   ],
-  ratingLinks: [{ eventId: 'spring-cup', playerId: 1, historyId: 12, date: '2025-03-05', source: { label: '核对后的结算记录' } }]
+  ratingLinks: [{ eventId: 'spring-cup', playerId: 1, historyId: 12, date: '2025-03-05', source: { label: '核对后的结算记录' } }],
+  exchangeRatings: [{ playerId: 1, historyId: 11, date: '2025-01-01', source: { label: '测试交流记分' } }]
 }
 async function profileFixture(page) {
   await page.route('**/rest/v1/**', async route => {
@@ -53,7 +54,8 @@ test('only the chart tooltip shows the competition and division award; original 
   await expect(page.locator('.chart')).toContainText('2025年·测试赛')
   await expect(page.locator('.chart')).toContainText('木枪 · 冠军')
   await hoverPoint(page, false)
-  await expect(page.locator('.chart')).toContainText('赛事关联待补充')
+  await expect(page.locator('.chart')).toContainText('认可的交流记分')
+  await expect(page.locator('.chart')).not.toContainText('测试赛')
   await page.locator('.achieve-item a').click()
   await expect(page).toHaveURL(/#\/events\?event=spring-cup$/)
   await expect(page.getByRole('article')).toHaveCount(1)

@@ -55,6 +55,23 @@ class EventReconciliationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '身份不是唯一'):
             reconcile(raw, snapshot, decisions)
 
+    def test_exchange_classification_requires_reviewed_existing_unlinked_points(self):
+        raw, snapshot, decisions = fixture()
+        decisions['exchangeRatings'] = [{'playerId': 1, 'historyId': 10, 'date': '2025-05-02',
+                                         'source': {'label': '维护者确认'}}]
+        with self.assertRaisesRegex(ValueError, '与赛事关联冲突'):
+            reconcile(raw, snapshot, decisions)
+        decisions['events'][0]['ratingDates'] = ['2025-05-03']
+        catalog, report = reconcile(raw, snapshot, decisions)
+        self.assertEqual(len(catalog['events']), 1)
+        self.assertEqual(catalog['ratingLinks'], [])
+        self.assertEqual(catalog['exchangeRatings'], decisions['exchangeRatings'])
+        self.assertEqual(report['unmatchedHistory'], [{'playerId': 2, 'historyId': 11, 'date': '2025-05-02'}])
+        self.assertEqual(len(report['missingAwardHistory']), 1)
+        decisions['exchangeRatings'][0]['historyId'] = 999
+        with self.assertRaisesRegex(ValueError, '不存在'):
+            reconcile(raw, snapshot, decisions)
+
     def test_multiday_event_keeps_each_real_record_and_detects_stale_labels(self):
         raw, snapshot, decisions = fixture()
         days = (ANCHOR_DATE - date(2025, 5, 3)).days

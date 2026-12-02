@@ -26,7 +26,7 @@ const validSource = source => source && text(source.label) && (!source.url || sa
 export function validateEventCatalog(data) {
   const fail = message => { throw new Error(`赛事资料：${message}`) }
   if (data?.version !== 1 || !Array.isArray(data.events) || !Array.isArray(data.ratingLinks)) fail('格式不正确')
-  const byId = new Map(), byAwardTitle = new Map(), linksByPlayer = new Map()
+  const byId = new Map(), byAwardTitle = new Map(), linksByPlayer = new Map(), exchangesByPlayer = new Map()
   for (const event of data.events) {
     if (!/^[a-z0-9][a-z0-9-]*$/.test(event.id || '') || byId.has(event.id)) fail('赛事 ID 缺失或重复')
     if (!text(event.title) || !validDate(event.date)) fail(`${event.id} 的名称或日期无效`)
@@ -54,7 +54,16 @@ export function validateEventCatalog(data) {
     if (!linksByPlayer.has(link.playerId)) linksByPlayer.set(link.playerId, [])
     linksByPlayer.get(link.playerId).push(link)
   }
-  return { ...data, byId, byAwardTitle, linksByPlayer }
+  if (data.exchangeRatings !== undefined && !Array.isArray(data.exchangeRatings)) fail('交流记分格式不正确')
+  const exchangeIds = new Set(), competitionIds = new Set(data.ratingLinks.map(link => link.historyId))
+  for (const row of data.exchangeRatings || []) {
+    if (!positiveId(row.playerId) || !positiveId(row.historyId) || !DAY.test(row.date) || !validDate(row.date) || !validSource(row.source)) fail('交流记分缺少有效的选手、记录、日期或来源')
+    if (exchangeIds.has(row.historyId) || competitionIds.has(row.historyId)) fail('交流记分重复或与赛事关联冲突')
+    exchangeIds.add(row.historyId)
+    if (!exchangesByPlayer.has(row.playerId)) exchangesByPlayer.set(row.playerId, [])
+    exchangesByPlayer.get(row.playerId).push(row)
+  }
+  return { ...data, byId, byAwardTitle, linksByPlayer, exchangesByPlayer }
 }
 
 export function formatEventDate(event) {
@@ -74,8 +83,10 @@ export function playerAwards(achievements = {}, catalog) {
 export function associateHistory(history, playerId, achievements, catalog) {
   const awards = playerAwards(achievements, catalog)
   const links = catalog?.linksByPlayer.get(Number(playerId)) || []
+  const exchanges = catalog?.exchangesByPlayer.get(Number(playerId)) || []
   return history.map(([date, elo, historyId]) => ({
     date, elo, historyId,
+    exchange: exchanges.find(row => row.historyId === historyId && row.date === date) || null,
     events: links.filter(link => link.historyId === historyId && link.date === date).map(link => ({
       event: catalog.byId.get(link.eventId), source: link.source,
       awards: awards.filter(award => award.event?.id === catalog.byId.get(link.eventId).id)
@@ -103,6 +114,7 @@ export function historyTooltip(point, status = 'ready') {
   if (!point) return ''
   const lines = [point.date, `等级分：${point.elo}`]
   if (status !== 'ready') lines.push(status === 'loading' ? '赛事资料加载中…' : '赛事资料暂不可用')
+  else if (point.exchange) lines.push('认可的交流记分')
   else if (!point.events.length) lines.push('赛事关联待补充')
   else for (const { event, awards } of point.events) {
     lines.push(event.title)

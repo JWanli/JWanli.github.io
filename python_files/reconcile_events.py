@@ -54,7 +54,11 @@ def reconcile(raw, snapshot, decisions):
                 else:
                     anomalies.append(item)
 
-    links, missing_awards, unmatched_points = [], [], []
+    reviewed_exchanges = decisions.get('exchangeRatings', [])
+    exchange_by_key = {(row['playerId'], row['historyId'], row['date']): row for row in reviewed_exchanges}
+    if len(exchange_by_key) != len(reviewed_exchanges):
+        raise ValueError('交流记分记录重复')
+    links, exchanges, missing_awards, unmatched_points = [], [], [], []
     for i, person in enumerate(people):
         pid = matched_people[i]['id']
         titles = {title for values in person['honors'].values() for title in values}
@@ -78,13 +82,20 @@ def reconcile(raw, snapshot, decisions):
                 links.append({'eventId': event['id'], 'playerId': pid, 'historyId': rows[0]['id'],
                               'date': date, 'method': method, 'source': source})
                 assigned.append(event['id'])
-            if not assigned:
+            exchange = exchange_by_key.get((pid, rows[0]['id'], date))
+            if exchange:
+                if assigned:
+                    raise ValueError(f'交流记分与赛事关联冲突：选手 {pid} / {date}')
+                exchanges.append(exchange)
+            elif not assigned:
                 unmatched_points.append({'playerId': pid, 'date': date, 'historyId': rows[0]['id']})
         for title in sorted(titles):
             event = by_award[title]
             if not any(d in person['history'] for d in event['ratingDates']):
                 missing_awards.append({'playerId': pid, 'name': person['payload']['name'], 'title': title})
 
+    if len(exchanges) != len(reviewed_exchanges):
+        raise ValueError('已确认的交流记分在 TXT 或快照中不存在')
     events = []
     for event in decisions['events']:
         dates = sorted(event['ratingDates'])
@@ -105,11 +116,13 @@ def reconcile(raw, snapshot, decisions):
     report = {'events': [{**event, 'evidence': evidence[event['id']],
                           'linkCount': sum(row['eventId'] == event['id'] for row in links)} for event in decisions['events']],
               'anomalies': anomalies, 'missingAwardHistory': missing_awards, 'unmatchedHistory': unmatched_points,
+              'exchangeHistory': exchanges,
               'summary': {'events': len(events), 'datedEvents': sum(bool(e['ratingDates']) for e in events),
                           'ratingLinks': len(links), 'linkedHistoryPoints': len({r['historyId'] for r in links}),
                           'historyPoints': sum(len(p['history']) for p in people),
+                          'exchangeHistoryPoints': len(exchanges), 'unmatchedHistoryPoints': len(unmatched_points),
                           'missingAwardHistory': len(missing_awards), 'anomalies': len(anomalies)}}
-    return {'version': 1, 'events': events, 'ratingLinks': links}, report
+    return {'version': 1, 'events': events, 'ratingLinks': links, 'exchangeRatings': exchanges}, report
 
 
 def main():
