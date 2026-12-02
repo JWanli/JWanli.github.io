@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { validateEventCatalog, associateHistory, playerAwards, historyTooltip, createEventRepository, validDate, safeSourceUrl } from '../src/data/events.js'
+import { validateEventCatalog, associateHistory, playerAwards, historyTooltip, createEventRepository, validDate, safeSourceUrl, groupTimeline } from '../src/data/events.js'
 
 const event = (id = 'cup', title = '2025年·测试赛·木枪') => ({ id, title, date: '2025', awardTitles: [title], sources: [{ label: '赛事记录' }] })
 const link = (eventId = 'cup') => ({ eventId, playerId: 1, historyId: 10, date: '2025-05-02', source: { label: '核对过的成绩单' } })
@@ -25,8 +25,26 @@ test('one rating point can cover several events without inventing scores or mixi
   assert.equal(points.length, 1)
   assert.equal(points[0].events.length, 2)
   assert.equal(points[0].events[1].awards.length, 0)
-  assert.match(historyTooltip(points[0]), /暂无已收录获奖信息/)
+  assert.ok(!historyTooltip(points[0]).includes('暂无已收录获奖信息'))
   assert.equal(playerAwards({ top6: ['尚未整理的新赛事'] }, catalog)[0].event, null)
+})
+
+test('merged divisions retain award labels and old event links', () => {
+  const raw = data()
+  raw.events[0] = { ...event(), title: '2025年·测试赛', legacyIds: ['old-wood'], awardTitles: ['2025年·测试赛·木枪', '2025年·测试赛·碳枪'] }
+  const catalog = validateEventCatalog(raw)
+  assert.equal(catalog.byId.get('old-wood').id, 'cup')
+  const points = associateHistory([['2025-05-02', 500, 10]], 1, { champion: ['2025年·测试赛·木枪'], third_place: ['2025年·测试赛·碳枪'] }, catalog)
+  assert.match(historyTooltip(points[0]), /木枪 · 冠军；碳枪 · 季军/)
+})
+
+test('timeline orders editions by latest date within years, leaving uncertain dates last', () => {
+  const groups = groupTimeline([
+    { title: '未定日期', date: '2024' }, { title: '春季', date: '2024-03-10' },
+    { title: '冬季', date: '2024-12-20', endDate: '2024-12-21' }, { title: '新年', date: '2025-01-01' }
+  ])
+  assert.deepEqual(groups.map(g => g.year), ['2025', '2024'])
+  assert.deepEqual(groups[1].events.map(e => e.title), ['冬季', '春季', '未定日期'])
 })
 
 test('catalog rejects ambiguous aliases, duplicate links, unsafe sources and invalid dates', () => {

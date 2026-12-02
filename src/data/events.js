@@ -30,6 +30,7 @@ export function validateEventCatalog(data) {
   for (const event of data.events) {
     if (!/^[a-z0-9][a-z0-9-]*$/.test(event.id || '') || byId.has(event.id)) fail('赛事 ID 缺失或重复')
     if (!text(event.title) || !validDate(event.date)) fail(`${event.id} 的名称或日期无效`)
+    if (event.series !== undefined && !text(event.series)) fail('赛事系列名称无效')
     if (event.endDate && (!validDate(event.endDate) || event.endDate.length !== event.date.length || event.endDate < event.date)) fail(`${event.id} 的结束日期无效`)
     if (!Array.isArray(event.awardTitles) || !event.awardTitles.length) fail(`${event.id} 缺少原始荣誉名称`)
     if (!Array.isArray(event.sources) || !event.sources.length || !event.sources.every(validSource)) fail(`${event.id} 缺少有效来源`)
@@ -37,11 +38,16 @@ export function validateEventCatalog(data) {
       if (!text(title) || byAwardTitle.has(title)) fail('原始荣誉名称缺失或重复归属')
       byAwardTitle.set(title, event)
     }
-    byId.set(event.id, event)
+    if (event.ratingDates && (!Array.isArray(event.ratingDates) || event.ratingDates.some(date => !DAY.test(date) || !validDate(date)) || new Set(event.ratingDates).size !== event.ratingDates.length)) fail('赛事记录日期无效或重复')
+    for (const id of [event.id, ...(event.legacyIds || [])]) {
+      if (!/^[a-z0-9][a-z0-9-]*$/.test(id) || byId.has(id)) fail('赛事 ID 或旧链接重复')
+      byId.set(id, event)
+    }
   }
   const seen = new Set()
   for (const link of data.ratingLinks) {
     if (!byId.has(link.eventId) || !positiveId(link.playerId) || !positiveId(link.historyId) || !DAY.test(link.date) || !validDate(link.date) || !validSource(link.source)) fail('等级分关联缺少有效的赛事、选手、记录、日期或来源')
+    if (byId.get(link.eventId).ratingDates && !byId.get(link.eventId).ratingDates.includes(link.date)) fail('关联日期不属于赛事记录日期')
     const key = `${link.playerId}:${link.historyId}:${link.eventId}`
     if (seen.has(key)) fail('等级分关联重复')
     seen.add(key)
@@ -72,9 +78,24 @@ export function associateHistory(history, playerId, achievements, catalog) {
     date, elo, historyId,
     events: links.filter(link => link.historyId === historyId && link.date === date).map(link => ({
       event: catalog.byId.get(link.eventId), source: link.source,
-      awards: awards.filter(award => award.event?.id === link.eventId)
+      awards: awards.filter(award => award.event?.id === catalog.byId.get(link.eventId).id)
     }))
   }))
+}
+
+export function awardCaption(award) {
+  const prefix = `${award.event?.title}·`
+  return award.title.startsWith(prefix) ? `${award.title.slice(prefix.length)} · ${award.label}` : award.label
+}
+
+export function groupTimeline(events) {
+  const years = new Map()
+  for (const event of [...events].sort((a, b) => (b.endDate || b.date).localeCompare(a.endDate || a.date) || a.title.localeCompare(b.title, 'zh-CN'))) {
+    const year = event.date.slice(0, 4)
+    if (!years.has(year)) years.set(year, [])
+    years.get(year).push(event)
+  }
+  return [...years].sort(([a], [b]) => b.localeCompare(a)).map(([year, events]) => ({ year, events }))
 }
 
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char])
@@ -84,8 +105,8 @@ export function historyTooltip(point, status = 'ready') {
   if (status !== 'ready') lines.push(status === 'loading' ? '赛事资料加载中…' : '赛事资料暂不可用')
   else if (!point.events.length) lines.push('赛事关联待补充')
   else for (const { event, awards } of point.events) {
-    lines.push(event.title, `赛事日期：${formatEventDate(event)}`,
-      awards.length ? `获奖：${[...new Set(awards.map(a => a.label))].join('、')}` : '暂无已收录获奖信息')
+    lines.push(event.title)
+    if (awards.length) lines.push(`获奖：${[...new Set(awards.map(awardCaption))].join('；')}`)
   }
   return lines.map(escapeHtml).join('<br/>')
 }

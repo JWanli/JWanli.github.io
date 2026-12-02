@@ -65,10 +65,12 @@
             </template>
             <el-empty v-if="!historyCount" description="暂无等级分历史" />
             <div v-else class="chart-container">
-              <v-chart ref="chart" class="chart" :option="chartOption" autoresize @showTip="onChartPoint" @click="onChartPoint" />
+              <v-chart class="chart" :option="chartOption" autoresize />
             </div>
-            <RatingEventDetails v-if="historyCount" :points="ratingPoints" :selected-index="selectedPoint"
-              :status="eventStatus" @select="selectPoint" @retry="reloadEvents" />
+            <p v-if="eventStatus === 'error' && historyCount" class="event-load-error" role="alert">
+              赛事资料暂不可用，曲线可正常查看。
+              <button type="button" @click="reloadEvents">重试</button>
+            </p>
           </el-card>
         </div>
 
@@ -111,7 +113,6 @@ import { ref, shallowRef, watch, onBeforeUnmount, computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { fetchPlayerProfile } from '../data/ratings.js'
 import { AWARD_LABELS, loadEventCatalog, associateHistory, playerAwards, historyTooltip } from '../data/events.js'
-import RatingEventDetails from '../components/RatingEventDetails.vue'
 import { ArrowLeft } from '@element-plus/icons-vue'
 import { useWindowSize } from '@vueuse/core'
 
@@ -135,25 +136,15 @@ let requestController
 const teams = ref([]) // 存储团体列表
 const achievements = ref({}) // 存储荣誉对象
 const chartOption = ref({})
-const chart = ref(null)
 const rawHistory = ref([])
 const eventCatalog = shallowRef(null)
 const eventStatus = ref('loading')
-const selectedPoint = ref(0)
 const ratingPoints = computed(() => associateHistory(rawHistory.value, player.value?.id, achievements.value, eventCatalog.value))
 const awardGroups = computed(() => {
   const awards = playerAwards(achievements.value, eventCatalog.value)
   const appearance = { champion: ['gold', '🥇'], runner_up: ['silver', '🥈'], third_place: ['bronze', '🥉'], top4: ['semi', '🏅'], top6: ['semi', '🎗'], top8: ['normal', '🎖'] }
   return Object.entries(AWARD_LABELS).map(([kind, label]) => ({ kind, label, appearance: appearance[kind], items: awards.filter(a => a.kind === kind) })).filter(group => group.items.length)
 })
-const selectPoint = index => {
-  if (!Number.isInteger(index) || index < 0 || index >= ratingPoints.value.length) return
-  selectedPoint.value = index
-  chart.value?.dispatchAction({ type: 'showTip', seriesIndex: 0, dataIndex: index })
-}
-const onChartPoint = event => {
-  if (Number.isInteger(event.dataIndex) && event.dataIndex >= 0 && event.dataIndex < ratingPoints.value.length) selectedPoint.value = event.dataIndex
-}
 const reloadEvents = async () => {
   const version = requestVersion
   const signal = requestController?.signal
@@ -215,7 +206,6 @@ const fetchPlayerDetail = async () => {
   chartOption.value = {}
   rawHistory.value = []
   eventCatalog.value = null
-  selectedPoint.value = 0
   void reloadEvents()
   historyCount.value = 0
   loadError.value = ''
@@ -232,7 +222,6 @@ const fetchPlayerDetail = async () => {
     achievements.value = result.player.achievements || {}
     historyCount.value = result.history.length
     rawHistory.value = result.history
-    selectedPoint.value = Math.max(0, result.history.length - 1)
     setupChart(result.history, result.globalDateRange)
   } catch {
     if (version === requestVersion) loadError.value = '选手资料加载失败，请检查网络后重试。'
@@ -306,6 +295,7 @@ const setupChart = (historyPoints, globalDateRange) => {
   chartOption.value = {
     tooltip: {
       trigger: 'axis',
+      triggerOn: 'mousemove|click',
       confine: true,
       extraCssText: 'max-width: min(320px, 80vw); white-space: normal; overflow-wrap: anywhere;',
       axisPointer: { type: 'line' },
@@ -368,6 +358,8 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
+.event-load-error { color: var(--el-text-color-secondary); font-size: 12px; }
+.event-load-error button { border: 0; background: none; color: var(--el-color-primary); cursor: pointer; }
 .profile-status { text-align: center; padding: 24px; color: var(--el-color-danger); }
 .page-container {
   max-width: 1100px;

@@ -1,9 +1,10 @@
 <template>
   <div class="events-page">
     <header class="events-heading">
-      <p class="eyebrow">赛事资料</p>
-      <h1>每一份荣誉，都有来处</h1>
-      <p>整理已收录选手荣誉中的赛事与组别，逐步补充比赛日期和资料来源。</p>
+      <p class="eyebrow">DA QIANG · COMPETITIONS</p>
+      <h1>赛事时间轴</h1>
+      <p class="intro">沿着时间，回看每一次交锋。</p>
+      <p class="description">汇集已收录赛事与选手荣誉，按记录日期从近到远排列。</p>
     </header>
     <p v-if="loading" class="status" role="status">正在加载赛事资料…</p>
     <div v-else-if="error" class="status" role="alert">
@@ -12,88 +13,129 @@
     </div>
     <template v-else>
       <div v-if="selectedEventId" class="selection-bar">
-        <span>当前查看指定赛事</span>
-        <RouterLink to="/events">查看全部赛事 →</RouterLink>
+        <span>当前查看指定赛事</span><RouterLink to="/events">返回完整时间轴 →</RouterLink>
       </div>
       <form v-else class="filters" role="search" @submit.prevent>
-        <label>搜索赛事<input v-model="search" type="search" placeholder="赛事名称、组别" /></label>
+        <label class="search-field">搜索赛事<input v-model="search" type="search" placeholder="赛事名称、组别" /></label>
+        <div class="year-filter"><label for="events-series">赛事系列</label><select id="events-series" v-model="series"><option value="">全部系列</option><option v-for="item in seriesNames" :key="item" :value="item">{{ item }}</option></select></div>
         <div class="year-filter"><label for="events-year">年份</label><select id="events-year" v-model="year"><option value="">全部年份</option><option v-for="item in years" :key="item" :value="item">{{ item }} 年</option></select></div>
       </form>
-      <p class="catalog-note">日期精确到年或月的条目会保留原有精度。等级分记录仅在对应关系核实后关联赛事。</p>
-      <p role="status" class="result-count">共 {{ visibleEvents.length }} 个赛事与组别条目</p>
+      <div class="timeline-summary"><span role="status">{{ visibleEvents.length }} 届赛事</span><span>最新在上 · 按年归档</span></div>
       <div v-if="!visibleEvents.length" class="status">
         <p>{{ selectedEventId ? '未找到这项赛事资料。' : '没有符合条件的赛事。' }}</p>
-        <button v-if="!selectedEventId" type="button" @click="search = ''; year = ''">清除筛选</button>
+        <button v-if="!selectedEventId" type="button" @click="search = ''; year = ''; series = ''">清除筛选</button>
       </div>
-      <div v-else class="event-grid">
-        <article v-for="event in visibleEvents" :key="event.id" class="event-card">
-          <div class="event-date"><span>{{ formatEventDate(event) }}</span><span v-if="event.date.length < 10" class="pending">日期待补充</span></div>
-          <h2>{{ event.title }}</h2>
-          <p v-if="event.summary">{{ event.summary }}</p>
-          <p v-if="event.location">地点：{{ event.location }}</p>
-          <ul class="sources" aria-label="资料来源">
-            <li v-for="(source, index) in event.sources" :key="index">来源：<a v-if="source.url" :href="safeSourceUrl(source.url)" target="_blank" rel="noopener noreferrer">{{ source.label }}</a><span v-else>{{ source.label }}</span></li>
-          </ul>
-        </article>
+      <div v-else class="timeline">
+        <section v-for="group in groups" :key="group.year" class="year-section" :aria-labelledby="`year-${group.year}`">
+          <header class="year-heading"><h2 :id="`year-${group.year}`">{{ group.year }}</h2><span>{{ group.events.length }} 届赛事</span></header>
+          <ol class="timeline-list">
+            <li v-for="event in group.events" :key="event.id" class="timeline-item">
+              <div class="date-column"><time :datetime="event.date">{{ shortDate(event) }}</time><span v-if="event.date.length < 10">日期待核对</span></div>
+              <article class="event-card">
+                <div class="event-topline"><RouterLink v-if="event.series" :to="{ path: '/events', query: { series: event.series } }">{{ event.series }}</RouterLink><span v-else>赛事记录</span><span v-if="event.playerCount">{{ event.playerCount }} 位选手有历史记录</span></div>
+                <h3>{{ event.title.replace(/^\d{4}年·/, '') }}</h3>
+                <div v-if="divisions(event).length" class="divisions"><span v-for="division in divisions(event)" :key="division">{{ division }}</span></div>
+                <p v-if="event.summary">{{ event.summary }}</p>
+                <details class="event-sources"><summary>日期与资料来源</summary>
+                  <p>{{ event.dateBasis === 'record' ? '等级分记录日期' : '日期' }}：{{ formatEventDate(event) }}</p>
+                  <ul><li v-for="(source, index) in event.sources" :key="index"><a v-if="source.url" :href="safeSourceUrl(source.url)" target="_blank" rel="noopener noreferrer">{{ source.label }}</a><span v-else>{{ source.label }}</span></li></ul>
+                </details>
+              </article>
+            </li>
+          </ol>
+        </section>
       </div>
+      <p class="catalog-note">日期依据赛事资料及等级分历史记录核对。跨日赛事合并展示，尚不能确定日期的条目保留在对应年份。</p>
     </template>
   </div>
 </template>
 
 <script setup>
-import { ref, shallowRef, computed, onMounted, onBeforeUnmount } from 'vue'
-import { useRoute } from 'vue-router'
-import { loadEventCatalog, formatEventDate, safeSourceUrl } from '../data/events.js'
-
+import { ref, shallowRef, computed, watch, onMounted, onBeforeUnmount } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { loadEventCatalog, formatEventDate, safeSourceUrl, groupTimeline } from '../data/events.js'
 const route = useRoute()
+const router = useRouter()
 const catalog = shallowRef(null)
 const loading = ref(true), error = ref(false), search = ref(''), year = ref('')
 let controller
 const selectedEventId = computed(() => typeof route.query.event === 'string' ? route.query.event : '')
+const series = computed({ get: () => typeof route.query.series === 'string' ? route.query.series : '', set: value => router.replace({ path: '/events', query: value ? { series: value } : {} }) })
+watch(() => route.query.series, () => { year.value = ''; search.value = '' })
+const seriesNames = computed(() => [...new Set((catalog.value?.events || []).map(event => event.series).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'zh-CN')))
 const years = computed(() => [...new Set((catalog.value?.events || []).map(event => event.date.slice(0, 4)))].sort().reverse())
-const visibleEvents = computed(() => (catalog.value?.events || [])
-  .filter(event => selectedEventId.value ? event.id === selectedEventId.value
-    : (!year.value || event.date.startsWith(year.value)) && event.title.toLocaleLowerCase().includes(search.value.trim().toLocaleLowerCase()))
-  .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title, 'zh-CN')))
+const visibleEvents = computed(() => (catalog.value?.events || []).filter(event => selectedEventId.value
+  ? catalog.value.byId.get(selectedEventId.value)?.id === event.id
+  : (!year.value || event.date.startsWith(year.value)) && (!series.value || event.series === series.value) && [event.title, ...event.awardTitles].join(' ').toLocaleLowerCase().includes(search.value.trim().toLocaleLowerCase())))
+const groups = computed(() => groupTimeline(visibleEvents.value))
+const divisions = event => event.awardTitles.filter(title => title.startsWith(`${event.title}·`)).map(title => title.slice(event.title.length + 1))
+const shortDate = event => {
+  if (event.date.length < 10) return event.date.length === 7 ? `${event.date.slice(5)}月` : '日期待补'
+  const start = event.date.slice(5).replace('-', '.')
+  return event.endDate && event.endDate !== event.date ? `${start}—${event.endDate.slice(5).replace('-', '.')}` : start
+}
 async function load() {
   controller?.abort()
-  const current = new AbortController()
-  controller = current
-  loading.value = true
-  error.value = false
+  const current = new AbortController(); controller = current
+  loading.value = true; error.value = false
   try { catalog.value = await loadEventCatalog(current.signal) }
   catch { if (!current.signal.aborted) error.value = true }
   finally { if (!current.signal.aborted) loading.value = false }
 }
-onMounted(load)
+onMounted(() => { window.scrollTo({ top: 0, behavior: 'instant' }); load() })
 onBeforeUnmount(() => controller?.abort())
 </script>
 
 <style scoped>
-.events-page { max-width: 1040px; margin: 0 auto; padding: 20px; }
-.events-heading { max-width: 720px; margin-bottom: 32px; }
-.eyebrow { color: var(--el-color-primary); font-size: 14px; font-weight: 600; }
-h1 { font-size: clamp(25px, 4vw, 36px); line-height: 1.4; margin: 8px 0 12px; }
-.events-heading > p:last-child { color: var(--el-text-color-secondary); line-height: 1.8; }
-.filters { display: grid; grid-template-columns: 1fr 170px; gap: 16px; }
-label { display: grid; gap: 8px; font-size: 14px; color: var(--el-text-color-regular); }
-.year-filter { display: grid; gap: 8px; }
-input, select, button { min-width: 0; font: inherit; padding: 11px 12px; border: 1px solid var(--el-border-color); border-radius: 9px; color: var(--el-text-color-primary); background: var(--el-bg-color); }
-button { cursor: pointer; }
-input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--el-color-primary); outline-offset: 3px; }
-.catalog-note, .result-count { color: var(--el-text-color-secondary); font-size: 13px; line-height: 1.8; }
-.catalog-note { margin: 20px 0 8px; }
-.result-count { margin: 8px 0 20px; }
-.event-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.event-card { padding: 22px; background: var(--el-bg-color); border: 1px solid var(--el-border-color-lighter); border-radius: 14px; overflow-wrap: anywhere; }
-.event-date { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; color: var(--el-text-color-secondary); font-size: 12px; }
-.pending { background: var(--el-fill-color); padding: 3px 8px; border-radius: 6px; }
-h2 { font-size: 17px; line-height: 1.7; margin: 14px 0; }
-.event-card > p { font-size: 14px; line-height: 1.7; }
-.sources { list-style: none; padding: 0; margin: 0; color: var(--el-text-color-secondary); font-size: 12px; line-height: 1.8; }
+.events-page { max-width: 980px; margin: 0 auto; padding: 20px 24px 40px; }
+.events-heading { margin-bottom: 32px; }
+.eyebrow { color: var(--el-color-primary); font-size: 11px; font-weight: 700; letter-spacing: 2px; }
+h1 { font-size: clamp(30px, 4vw, 42px); letter-spacing: -1px; margin: 12px 0 16px; }
+.intro { font-size: 19px; margin: 0 0 10px; color: var(--el-text-color-regular); }
+.description { color: var(--el-text-color-secondary); font-size: 14px; line-height: 1.8; }
+.filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 230px) 120px; gap: 16px; padding: 20px; border: 1px solid var(--el-border-color-lighter); background: var(--el-bg-color); border-radius: 14px; }
+label, .year-filter { display: grid; gap: 8px; font-size: 13px; color: var(--el-text-color-regular); }
+input, select, button { min-width: 0; font: inherit; padding: 10px 12px; border: 1px solid var(--el-border-color); border-radius: 8px; color: var(--el-text-color-primary); background: var(--el-bg-color); }
+button, summary { cursor: pointer; }
+input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--el-color-primary); outline-offset: 3px; }
+.timeline-summary { display: flex; justify-content: space-between; gap: 12px; margin: 24px 0 32px; font-size: 12px; color: var(--el-text-color-secondary); }
+.year-section { margin-bottom: 38px; }
+.year-heading { display: flex; gap: 16px; align-items: baseline; margin-bottom: 22px; }
+.year-heading h2 { margin: 0; font-size: 30px; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+.year-heading > span { color: var(--el-text-color-secondary); font-size: 12px; }
+.timeline-list { position: relative; list-style: none; padding: 0; margin: 0; }
+.timeline-list::before { content: ''; position: absolute; top: 28px; bottom: 28px; left: 125px; width: 1px; background: var(--el-border-color); }
+.timeline-item { display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 44px; position: relative; margin-bottom: 16px; }
+.timeline-item::before { content: ''; position: absolute; left: 120px; top: 27px; width: 9px; height: 9px; border-radius: 50%; background: var(--el-color-primary); box-shadow: 0 0 0 5px var(--el-bg-color-page); }
+.date-column { padding-top: 23px; text-align: right; font-size: 13px; color: var(--el-text-color-primary); font-variant-numeric: tabular-nums; }
+.date-column > span { display: block; color: var(--el-text-color-secondary); margin-top: 6px; font-size: 11px; }
+.event-card { padding: 21px 24px; border: 1px solid var(--el-border-color-lighter); border-radius: 14px; background: var(--el-bg-color); overflow-wrap: anywhere; box-shadow: 0 3px 12px rgb(0 0 0 / 2%); }
+.event-topline { display: flex; gap: 12px; justify-content: space-between; flex-wrap: wrap; font-size: 11px; color: var(--el-text-color-secondary); }
+.event-topline > span:first-child { color: var(--el-color-primary); }
+h3 { font-size: 18px; line-height: 1.6; margin: 10px 0 12px; }
+.divisions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.divisions span { font-size: 11px; padding: 3px 9px; border-radius: 5px; color: var(--el-text-color-regular); background: var(--el-fill-color); }
+.event-sources { font-size: 12px; color: var(--el-text-color-secondary); line-height: 1.8; }
+.event-sources summary { width: fit-content; }
+.event-sources p { margin-bottom: 4px; }
+.event-sources ul { margin: 0; padding-left: 16px; }
 a { color: var(--el-color-primary); text-decoration: none; }
 a:hover { text-decoration: underline; }
 .status { padding: 40px 16px; text-align: center; color: var(--el-text-color-secondary); }
 .selection-bar { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
-@media (max-width: 600px) { .event-grid { grid-template-columns: 1fr; } .filters { grid-template-columns: 1fr 110px; gap: 10px; } .events-page { padding: 12px; } }
+.catalog-note { font-size: 12px; color: var(--el-text-color-secondary); line-height: 1.8; padding-top: 16px; border-top: 1px solid var(--el-border-color-lighter); }
+@media (max-width: 600px) {
+  .events-page { padding: 12px 16px 24px; }
+  .filters { grid-template-columns: minmax(0, 1fr) 100px; gap: 10px; padding: 14px; }
+  .search-field { grid-column: 1 / -1; }
+  .timeline-item { grid-template-columns: minmax(0, 1fr); padding-left: 23px; gap: 10px; }
+  .timeline-list::before { left: 4px; top: 10px; bottom: 20px; }
+  .timeline-item::before { left: 0; top: 8px; width: 9px; height: 9px; }
+  .date-column { padding: 0; text-align: left; display: flex; align-items: baseline; gap: 8px; }
+  .date-column > span { margin: 0; }
+  .event-card { padding: 17px; }
+  h3 { font-size: 16px; }
+  .event-topline { font-size: 10px; gap: 8px; }
+  .timeline-summary { font-size: 11px; }
+}
 </style>

@@ -185,7 +185,7 @@ The router uses hash history (`#/...`), which keeps direct navigation and refres
 
 ## TODO
 
-P1 is being developed on `feat/event-rating-links`: the event catalog, chart hover/tap details, and award association display are implemented. All 61 event/division labels in existing honors are cataloged; precise dates and rating-point associations still need verification. See [event data maintenance](docs/event-data.md) (Chinese). P1 is the current focus; P2 is deferred. Production continues to deploy from `main`.
+P1 is developed on `feat/event-rating-links`. Local TXT event labels and day offsets now map all 61 award labels into 54 editions, plus the documented Hong Kong invitational: 55 editions and 725 associations covering 724 historical points. Profiles show events and division awards in chart tooltips only. The vertical competition timeline supports series and year filters. See the [date audit](docs/event-date-audit.md) and [maintenance guide](docs/event-data.md) (Chinese). Historical milestones beyond competitions remain future work; production still deploys from `main`.
 
 <!-- TODO: Add the maintainer name and contact channel. -->
 <!-- TODO: Add contribution guidelines or link to CONTRIBUTING.md. -->

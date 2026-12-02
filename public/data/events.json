@@ -3,858 +3,8440 @@
   "events": [
     {
       "id": "event-a8d8cca55cf8",
+      "legacyIds": [],
       "title": "2019年·上海大枪赛",
-      "date": "2019",
+      "series": "上海大枪赛",
+      "date": "2019-10-04",
       "endDate": null,
+      "ratingDates": [
+        "2019-10-04"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2019年·上海大枪赛"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 4
     },
     {
       "id": "event-1be716e06a3a",
-      "title": "2020年·上海大枪赛·木枪",
-      "date": "2020",
-      "endDate": null,
-      "awardTitles": [
-        "2020年·上海大枪赛·木枪"
+      "legacyIds": [
+        "event-dfce796932fa"
       ],
-      "sources": [
-        {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
-        }
-      ]
-    },
-    {
-      "id": "event-dfce796932fa",
-      "title": "2020年·上海大枪赛·碳枪",
-      "date": "2020",
+      "title": "2020年·上海大枪赛",
+      "series": "上海大枪赛",
+      "date": "2020-10-04",
       "endDate": null,
+      "ratingDates": [
+        "2020-10-04"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
+        "2020年·上海大枪赛·木枪",
         "2020年·上海大枪赛·碳枪"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 9
     },
     {
       "id": "event-e8c4c53e8ebe",
+      "legacyIds": [],
       "title": "2021年·上海大枪赛",
-      "date": "2021",
+      "series": "上海大枪赛",
+      "date": "2021-10-04",
       "endDate": null,
+      "ratingDates": [
+        "2021-10-04"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2021年·上海大枪赛"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 14
     },
     {
       "id": "event-9d7ce5c4e53b",
-      "title": "2022年·上海大枪赛·木枪",
-      "date": "2022",
-      "endDate": null,
-      "awardTitles": [
-        "2022年·上海大枪赛·木枪"
+      "legacyIds": [
+        "event-0d5b697b8beb"
       ],
-      "sources": [
-        {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
-        }
-      ]
-    },
-    {
-      "id": "event-0d5b697b8beb",
-      "title": "2022年·上海大枪赛·碳枪",
-      "date": "2022",
+      "title": "2022年·上海大枪赛",
+      "series": "上海大枪赛",
+      "date": "2022-10-04",
       "endDate": null,
+      "ratingDates": [
+        "2022-10-04"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
+        "2022年·上海大枪赛·木枪",
         "2022年·上海大枪赛·碳枪"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 8
     },
     {
       "id": "event-7ba9650601f4",
+      "legacyIds": [],
       "title": "2022年·君迁杯传统大枪对抗赛",
-      "date": "2022",
+      "series": "君迁杯传统大枪对抗赛",
+      "date": "2022-11-19",
       "endDate": null,
+      "ratingDates": [
+        "2022-11-19"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2022年·君迁杯传统大枪对抗赛"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 14
     },
     {
       "id": "event-d0da77763813",
-      "title": "2023年·上海大枪赛·木枪",
-      "date": "2023",
-      "endDate": null,
-      "awardTitles": [
-        "2023年·上海大枪赛·木枪"
+      "legacyIds": [
+        "event-195852a6dedd"
       ],
-      "sources": [
-        {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
-        }
-      ]
-    },
-    {
-      "id": "event-195852a6dedd",
-      "title": "2023年·上海大枪赛·碳枪",
-      "date": "2023",
+      "title": "2023年·上海大枪赛",
+      "series": "上海大枪赛",
+      "date": "2023-10-04",
       "endDate": null,
+      "ratingDates": [
+        "2023-10-04"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
+        "2023年·上海大枪赛·木枪",
         "2023年·上海大枪赛·碳枪"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 18
     },
     {
       "id": "event-e3ad7d9c1ded",
+      "legacyIds": [],
       "title": "2023年·台湾IDO大枪赛",
-      "date": "2023",
+      "series": "台湾IDO大枪赛",
+      "date": "2023-06-11",
       "endDate": null,
+      "ratingDates": [
+        "2023-06-11"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2023年·台湾IDO大枪赛"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 5
     },
     {
       "id": "event-4daa5a31fc58",
+      "legacyIds": [],
       "title": "2023年·台湾世界杯武术锦标赛大枪赛",
-      "date": "2023",
+      "series": "台湾世界杯武术锦标赛大枪赛",
+      "date": "2023-08-05",
       "endDate": null,
+      "ratingDates": [
+        "2023-08-05"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2023年·台湾世界杯武术锦标赛大枪赛"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 4
     },
     {
       "id": "event-51522bad862d",
+      "legacyIds": [],
       "title": "2023年·台湾八极拳协会大枪技击冬赛",
-      "date": "2023",
+      "series": "台湾八极拳协会大枪技击赛",
+      "date": "2023-12-17",
       "endDate": null,
+      "ratingDates": [
+        "2023-12-17"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2023年·台湾八极拳协会大枪技击冬赛"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 10
     },
     {
       "id": "event-47a96c683036",
+      "legacyIds": [],
       "title": "2023年·台湾八极拳协会大枪技击夏赛",
-      "date": "2023",
+      "series": "台湾八极拳协会大枪技击赛",
+      "date": "2023-06-11",
       "endDate": null,
+      "ratingDates": [
+        "2023-06-11"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2023年·台湾八极拳协会大枪技击夏赛"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 1
     },
     {
       "id": "event-6a52a14e76ee",
+      "legacyIds": [],
       "title": "2023年·台湾八极拳协会大枪技击春赛",
-      "date": "2023",
+      "series": "台湾八极拳协会大枪技击赛",
+      "date": "2023-03-18",
       "endDate": null,
+      "ratingDates": [
+        "2023-03-18"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2023年·台湾八极拳协会大枪技击春赛"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
+        },
+        {
+          "label": "八极拳协会 2023 年春季菁英大枪赛公告",
+          "url": "https://bajiquan.org.tw/tag/%E5%A4%A7%E6%A7%8D-%E6%9C%A8%E6%A7%8D/"
         }
-      ]
+      ],
+      "playerCount": 1
     },
     {
       "id": "event-f847709ee5e9",
-      "title": "2023年·台湾八极拳协会大枪技击秋赛·碳枪",
-      "date": "2023",
+      "legacyIds": [],
+      "title": "2023年·台湾八极拳协会大枪技击秋赛",
+      "series": "台湾八极拳协会大枪技击赛",
+      "date": "2023-09-17",
       "endDate": null,
+      "ratingDates": [
+        "2023-09-17"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2023年·台湾八极拳协会大枪技击秋赛·碳枪"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 1
     },
     {
       "id": "event-b342006afca5",
+      "legacyIds": [],
       "title": "2023年·君迁杯传统大枪对抗赛",
-      "date": "2023",
+      "series": "君迁杯传统大枪对抗赛",
+      "date": "2023-10-14",
       "endDate": null,
+      "ratingDates": [
+        "2023-10-14"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2023年·君迁杯传统大枪对抗赛"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 16
     },
     {
       "id": "event-20660e5eeb1b",
+      "legacyIds": [],
       "title": "2023年·驭龙杯古典武艺大枪公开赛",
-      "date": "2023",
+      "series": "驭龙杯古典武艺大枪公开赛",
+      "date": "2023-09-30",
       "endDate": null,
+      "ratingDates": [
+        "2023-09-30"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2023年·驭龙杯古典武艺大枪公开赛"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 16
     },
     {
       "id": "event-34b9e2e0b206",
+      "legacyIds": [],
       "title": "2024年·上海大枪交流会（冬季赛）",
-      "date": "2024",
+      "series": "上海大枪交流会",
+      "date": "2024-12-21",
       "endDate": null,
+      "ratingDates": [
+        "2024-12-21"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2024年·上海大枪交流会（冬季赛）"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 30
     },
     {
       "id": "event-beece3516c43",
+      "legacyIds": [],
       "title": "2024年·上海大枪交流会（夏季赛）",
-      "date": "2024",
+      "series": "上海大枪交流会",
+      "date": "2024-08-17",
       "endDate": null,
+      "ratingDates": [
+        "2024-08-17"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2024年·上海大枪交流会（夏季赛）"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 12
     },
     {
       "id": "event-b5f542071395",
-      "title": "2024年·上海大枪赛·木枪",
-      "date": "2024",
-      "endDate": null,
-      "awardTitles": [
-        "2024年·上海大枪赛·木枪"
+      "legacyIds": [
+        "event-ccd878952c9d"
       ],
-      "sources": [
-        {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
-        }
-      ]
-    },
-    {
-      "id": "event-ccd878952c9d",
-      "title": "2024年·上海大枪赛·碳枪",
-      "date": "2024",
+      "title": "2024年·上海大枪赛",
+      "series": "上海大枪赛",
+      "date": "2024-10-01",
       "endDate": null,
+      "ratingDates": [
+        "2024-10-01"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
+        "2024年·上海大枪赛·木枪",
         "2024年·上海大枪赛·碳枪"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 9
     },
     {
       "id": "event-772ae7599669",
+      "legacyIds": [],
       "title": "2024年·南京国际大枪竞赛",
-      "date": "2024",
+      "series": "南京国际大枪竞赛",
+      "date": "2024-12-07",
       "endDate": null,
+      "ratingDates": [
+        "2024-12-07"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2024年·南京国际大枪竞赛"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
+        },
+        {
+          "label": "维护者补充日期（2026-12-02）；赛事成绩仅部分收录"
         }
-      ]
+      ],
+      "playerCount": 1
     },
     {
       "id": "event-10bd952a69b2",
+      "legacyIds": [],
       "title": "2024年·台湾世界杯武术锦标赛大枪赛",
-      "date": "2024",
+      "series": "台湾世界杯武术锦标赛大枪赛",
+      "date": "2024-08-24",
       "endDate": null,
+      "ratingDates": [
+        "2024-08-24"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2024年·台湾世界杯武术锦标赛大枪赛"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 8
     },
     {
       "id": "event-3447d53fcb27",
+      "legacyIds": [],
       "title": "2024年·台湾八极拳协会大枪技击冬赛",
-      "date": "2024",
+      "series": "台湾八极拳协会大枪技击赛",
+      "date": "2024-12-08",
       "endDate": null,
+      "ratingDates": [
+        "2024-12-08"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2024年·台湾八极拳协会大枪技击冬赛"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 9
     },
     {
       "id": "event-018eb124967e",
+      "legacyIds": [],
       "title": "2024年·台湾八极拳协会大枪技击夏赛",
-      "date": "2024",
+      "series": "台湾八极拳协会大枪技击赛",
+      "date": "2024-05-19",
       "endDate": null,
+      "ratingDates": [
+        "2024-05-19"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2024年·台湾八极拳协会大枪技击夏赛"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 6
     },
     {
       "id": "event-af34286c5864",
+      "legacyIds": [],
       "title": "2024年·君迁杯传统大枪对抗赛",
-      "date": "2024",
+      "series": "君迁杯传统大枪对抗赛",
+      "date": "2024-10-05",
       "endDate": null,
+      "ratingDates": [
+        "2024-10-05"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2024年·君迁杯传统大枪对抗赛"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 12
     },
     {
       "id": "event-0fc3e726ebd5",
+      "legacyIds": [],
       "title": "2024年·君迁杯月赛（4月）",
-      "date": "2024-04",
+      "series": "君迁杯月赛",
+      "date": "2024-04-05",
       "endDate": null,
+      "ratingDates": [
+        "2024-04-05"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2024年·君迁杯月赛（4月）"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 8
     },
     {
       "id": "event-432d996b7027",
+      "legacyIds": [],
       "title": "2024年·君迁杯月赛（5月）",
-      "date": "2024-05",
+      "series": "君迁杯月赛",
+      "date": "2024-05-04",
       "endDate": null,
+      "ratingDates": [
+        "2024-05-04"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2024年·君迁杯月赛（5月）"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 6
     },
     {
       "id": "event-3ab3be5dbd42",
+      "legacyIds": [],
       "title": "2024年·君迁杯月赛（6月）",
-      "date": "2024-06",
+      "series": "君迁杯月赛",
+      "date": "2024-06-08",
       "endDate": null,
+      "ratingDates": [
+        "2024-06-08"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2024年·君迁杯月赛（6月）"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 6
     },
     {
       "id": "event-62f5c0433a78",
+      "legacyIds": [],
       "title": "2024年·君迁杯月赛（7月）",
-      "date": "2024-07",
+      "series": "君迁杯月赛",
+      "date": "2024-07-06",
       "endDate": null,
+      "ratingDates": [
+        "2024-07-06"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2024年·君迁杯月赛（7月）"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 8
     },
     {
       "id": "event-2900d0509559",
+      "legacyIds": [],
       "title": "2024年·君迁杯月赛（8月）",
-      "date": "2024-08",
+      "series": "君迁杯月赛",
+      "date": "2024-08-10",
       "endDate": null,
+      "ratingDates": [
+        "2024-08-10"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2024年·君迁杯月赛（8月）"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 8
     },
     {
       "id": "event-3b3482fcc3f1",
+      "legacyIds": [],
       "title": "2024年·成都览山鉴水兵击赛长枪赛",
-      "date": "2024",
+      "series": "成都览山鉴水兵击赛",
+      "date": "2024-11-30",
       "endDate": null,
+      "ratingDates": [
+        "2024-11-30"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2024年·成都览山鉴水兵击赛长枪赛"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 5
     },
     {
       "id": "event-52b65d483739",
-      "title": "2024年·驭龙杯古典武艺大枪公开赛·木枪",
-      "date": "2024",
-      "endDate": null,
-      "awardTitles": [
-        "2024年·驭龙杯古典武艺大枪公开赛·木枪"
+      "legacyIds": [
+        "event-e37f5bb87a72"
       ],
-      "sources": [
-        {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
-        }
-      ]
-    },
-    {
-      "id": "event-e37f5bb87a72",
-      "title": "2024年·驭龙杯古典武艺大枪公开赛·碳枪",
-      "date": "2024",
+      "title": "2024年·驭龙杯古典武艺大枪公开赛",
+      "series": "驭龙杯古典武艺大枪公开赛",
+      "date": "2024-06-09",
       "endDate": null,
+      "ratingDates": [
+        "2024-06-09"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
+        "2024年·驭龙杯古典武艺大枪公开赛·木枪",
         "2024年·驭龙杯古典武艺大枪公开赛·碳枪"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 21
     },
     {
       "id": "event-4c0b6e96ab31",
+      "legacyIds": [],
       "title": "2025年·一搏成名国术会长兵大枪争霸赛",
-      "date": "2025",
+      "series": "一搏成名国术会长兵大枪争霸赛",
+      "date": "2025-10-25",
       "endDate": null,
+      "ratingDates": [
+        "2025-10-25"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2025年·一搏成名国术会长兵大枪争霸赛"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 14
     },
     {
       "id": "event-779e0a426522",
+      "legacyIds": [],
       "title": "2025年·上海大枪交流会（冬季赛）团体赛",
-      "date": "2025",
+      "series": "上海大枪交流会",
+      "date": "2025-12-13",
       "endDate": null,
+      "ratingDates": [
+        "2025-12-13"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2025年·上海大枪交流会（冬季赛）团体赛"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 32
     },
     {
       "id": "event-7c0f4a33b3fe",
+      "legacyIds": [],
       "title": "2025年·上海大枪交流会（春季赛）",
-      "date": "2025",
+      "series": "上海大枪交流会",
+      "date": "2025-03-29",
       "endDate": null,
+      "ratingDates": [
+        "2025-03-29"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2025年·上海大枪交流会（春季赛）"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 27
     },
     {
       "id": "event-13f1bb792278",
+      "legacyIds": [],
       "title": "2025年·北京市大枪公开赛",
-      "date": "2025",
+      "series": "北京藏锋杯大枪交流赛",
+      "date": "2025-08-02",
       "endDate": null,
+      "ratingDates": [
+        "2025-08-02"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2025年·北京市大枪公开赛"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 16
     },
     {
       "id": "event-5b6910c4f246",
+      "legacyIds": [],
       "title": "2025年·台湾IDO大枪赛",
-      "date": "2025",
+      "series": "台湾IDO大枪赛",
+      "date": "2025-06-22",
       "endDate": null,
+      "ratingDates": [
+        "2025-06-22"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2025年·台湾IDO大枪赛"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 14
     },
     {
       "id": "event-ee74b910503e",
+      "legacyIds": [],
       "title": "2025年·台湾世界杯武术锦标赛大枪赛",
-      "date": "2025",
+      "series": "台湾世界杯武术锦标赛大枪赛",
+      "date": "2025-08-31",
       "endDate": null,
+      "ratingDates": [
+        "2025-08-31"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2025年·台湾世界杯武术锦标赛大枪赛"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 12
     },
     {
       "id": "event-71adf2731657",
+      "legacyIds": [],
       "title": "2025年·台湾中正杯大枪技击赛",
-      "date": "2025",
+      "series": "台湾中正杯大枪技击赛",
+      "date": "2025-04-05",
       "endDate": null,
+      "ratingDates": [
+        "2025-04-05"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2025年·台湾中正杯大枪技击赛"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 8
     },
     {
       "id": "event-4d54cfbc60c2",
+      "legacyIds": [],
       "title": "2025年·台湾八极拳协会大枪技击赛",
-      "date": "2025",
+      "series": "台湾八极拳协会大枪技击赛",
+      "date": "2025-12-07",
       "endDate": null,
+      "ratingDates": [
+        "2025-12-07"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2025年·台湾八极拳协会大枪技击赛"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 12
     },
     {
       "id": "event-83eda77368d8",
+      "legacyIds": [],
       "title": "2025年·君迁杯传统大枪对抗赛",
-      "date": "2025",
+      "series": "君迁杯传统大枪对抗赛",
+      "date": "2025-10-07",
       "endDate": null,
+      "ratingDates": [
+        "2025-10-07"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2025年·君迁杯传统大枪对抗赛"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 10
     },
     {
       "id": "event-9fe8121f913b",
+      "legacyIds": [],
       "title": "2025年·君迁杯传统大枪对抗赛预选赛",
-      "date": "2025",
+      "series": "君迁杯传统大枪对抗赛",
+      "date": "2025-07-05",
       "endDate": null,
+      "ratingDates": [
+        "2025-07-05"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2025年·君迁杯传统大枪对抗赛预选赛"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 17
     },
     {
       "id": "event-dc933323d635",
+      "legacyIds": [],
       "title": "2025年·宁波IDO国际大枪邀请赛",
-      "date": "2025",
+      "series": "宁波IDO国际大枪邀请赛",
+      "date": "2025-08-16",
       "endDate": null,
+      "ratingDates": [
+        "2025-08-16"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2025年·宁波IDO国际大枪邀请赛"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 10
     },
     {
       "id": "event-0d7846f25681",
+      "legacyIds": [],
       "title": "2025年·成都览山鉴水兵击赛长枪赛",
-      "date": "2025",
+      "series": "成都览山鉴水兵击赛",
+      "date": "2025-05-11",
       "endDate": null,
+      "ratingDates": [
+        "2025-05-11"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2025年·成都览山鉴水兵击赛长枪赛"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 6
     },
     {
       "id": "event-4f108b272db3",
+      "legacyIds": [],
       "title": "2025年·戚继光杯国际大枪竞赛",
-      "date": "2025",
+      "series": "戚继光杯国际大枪竞赛",
+      "date": "2025-03-22",
       "endDate": null,
+      "ratingDates": [
+        "2025-03-22"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2025年·戚继光杯国际大枪竞赛"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 23
     },
     {
       "id": "event-6237bd45920a",
+      "legacyIds": [],
       "title": "2025年·长三角中国武道文化节大枪赛",
-      "date": "2025",
+      "series": "长三角中国武道文化节大枪赛",
+      "date": "2025-10-18",
       "endDate": null,
+      "ratingDates": [
+        "2025-10-18"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2025年·长三角中国武道文化节大枪赛"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 8
     },
     {
       "id": "event-d035c8032886",
-      "title": "2025年·驭龙杯古典武艺大枪公开赛·木枪",
-      "date": "2025",
-      "endDate": null,
-      "awardTitles": [
-        "2025年·驭龙杯古典武艺大枪公开赛·木枪"
+      "legacyIds": [
+        "event-351e2727dcb3"
       ],
-      "sources": [
-        {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
-        }
-      ]
-    },
-    {
-      "id": "event-351e2727dcb3",
-      "title": "2025年·驭龙杯古典武艺大枪公开赛·碳枪",
-      "date": "2025",
-      "endDate": null,
+      "title": "2025年·驭龙杯古典武艺大枪公开赛",
+      "series": "驭龙杯古典武艺大枪公开赛",
+      "date": "2025-06-01",
+      "endDate": "2025-06-02",
+      "ratingDates": [
+        "2025-06-01",
+        "2025-06-02"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
+        "2025年·驭龙杯古典武艺大枪公开赛·木枪",
         "2025年·驭龙杯古典武艺大枪公开赛·碳枪"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 33
     },
     {
       "id": "event-ee05895e5015",
+      "legacyIds": [],
       "title": "2026年·“打金章”擂台赛大枪技击项目",
-      "date": "2026",
+      "series": "“打金章”擂台赛大枪技击项目",
+      "date": "2026-08-09",
       "endDate": null,
+      "ratingDates": [
+        "2026-08-09"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2026年·“打金章”擂台赛大枪技击项目"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 20
     },
     {
       "id": "event-b736dd398725",
+      "legacyIds": [],
       "title": "2026年·一搏成名国术会长兵大枪争霸赛",
-      "date": "2026",
+      "series": "一搏成名国术会长兵大枪争霸赛",
+      "date": "2026-03-22",
       "endDate": null,
+      "ratingDates": [
+        "2026-03-22"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2026年·一搏成名国术会长兵大枪争霸赛"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 19
     },
     {
       "id": "event-a8928162fbf0",
+      "legacyIds": [],
       "title": "2026年·上海大枪交流会（夏季赛）",
-      "date": "2026",
+      "series": "上海大枪交流会",
+      "date": "2026-08-22",
       "endDate": null,
+      "ratingDates": [
+        "2026-08-22"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2026年·上海大枪交流会（夏季赛）"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 32
     },
     {
       "id": "event-95a8ef104ee0",
+      "legacyIds": [],
       "title": "2026年·北京藏锋杯大枪交流赛",
-      "date": "2026",
+      "series": "北京藏锋杯大枪交流赛",
+      "date": "2026-08-08",
       "endDate": null,
+      "ratingDates": [
+        "2026-08-08"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2026年·北京藏锋杯大枪交流赛"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 14
     },
     {
       "id": "event-5892d7d67566",
+      "legacyIds": [],
       "title": "2026年·华步杯大枪赛",
-      "date": "2026",
+      "series": "华步杯大枪赛",
+      "date": "2026-06-07",
       "endDate": null,
+      "ratingDates": [
+        "2026-06-07"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2026年·华步杯大枪赛"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 8
     },
     {
       "id": "event-cad0d7489a27",
+      "legacyIds": [],
       "title": "2026年·台湾八极拳协会大枪技击赛",
-      "date": "2026",
+      "series": "台湾八极拳协会大枪技击赛",
+      "date": "2026-05-17",
       "endDate": null,
+      "ratingDates": [
+        "2026-05-17"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2026年·台湾八极拳协会大枪技击赛"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 18
     },
     {
       "id": "event-195f1ceba725",
+      "legacyIds": [],
       "title": "2026年·成都览山鉴水兵击赛大枪赛",
-      "date": "2026",
+      "series": "成都览山鉴水兵击赛",
+      "date": "2026-05-01",
       "endDate": null,
+      "ratingDates": [
+        "2026-05-01"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2026年·成都览山鉴水兵击赛大枪赛"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 11
     },
     {
       "id": "event-27aa161eaff7",
+      "legacyIds": [],
       "title": "2026年·戚继光杯国际大枪竞赛",
-      "date": "2026",
+      "series": "戚继光杯国际大枪竞赛",
+      "date": "2026-04-27",
       "endDate": null,
+      "ratingDates": [
+        "2026-04-27"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2026年·戚继光杯国际大枪竞赛"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 16
     },
     {
       "id": "event-40a4206c6c8a",
+      "legacyIds": [],
       "title": "2026年·钢铁友谊杯国际剑术公开赛大枪赛",
-      "date": "2026",
+      "series": "钢铁友谊杯国际剑术公开赛大枪赛",
+      "date": "2026-03-06",
       "endDate": null,
+      "ratingDates": [
+        "2026-03-06"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
         "2026年·钢铁友谊杯国际剑术公开赛大枪赛"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 12
     },
     {
       "id": "event-65a3898ec0dd",
-      "title": "2026年·驭龙杯古典武艺大枪公开赛·木枪",
-      "date": "2026",
-      "endDate": null,
-      "awardTitles": [
-        "2026年·驭龙杯古典武艺大枪公开赛·木枪"
+      "legacyIds": [
+        "event-04874ccfac46"
       ],
-      "sources": [
-        {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
-        }
-      ]
-    },
-    {
-      "id": "event-04874ccfac46",
-      "title": "2026年·驭龙杯古典武艺大枪公开赛·碳枪",
-      "date": "2026",
-      "endDate": null,
+      "title": "2026年·驭龙杯古典武艺大枪公开赛",
+      "series": "驭龙杯古典武艺大枪公开赛",
+      "date": "2026-06-20",
+      "endDate": "2026-06-21",
+      "ratingDates": [
+        "2026-06-20",
+        "2026-06-21"
+      ],
+      "dateBasis": "record",
       "awardTitles": [
+        "2026年·驭龙杯古典武艺大枪公开赛·木枪",
         "2026年·驭龙杯古典武艺大枪公开赛·碳枪"
       ],
       "sources": [
         {
-          "label": "已收录选手荣誉记录（2026-12-02 整理）"
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
-      ]
+      ],
+      "playerCount": 32
+    },
+    {
+      "id": "event-262f5d3ab8e8",
+      "legacyIds": [],
+      "title": "2024年·香港大枪竞技邀请赛",
+      "series": "香港大枪竞技邀请赛",
+      "date": "2024-06-10",
+      "endDate": null,
+      "ratingDates": [
+        "2024-06-10"
+      ],
+      "dateBasis": "record",
+      "awardTitles": [
+        "2024年·香港大枪竞技邀请赛"
+      ],
+      "sources": [
+        {
+          "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
+        }
+      ],
+      "playerCount": 4
     }
   ],
-  "ratingLinks": []
+  "ratingLinks": [
+    {
+      "eventId": "event-9d7ce5c4e53b",
+      "playerId": 303,
+      "historyId": 689,
+      "date": "2022-10-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-7ba9650601f4",
+      "playerId": 303,
+      "historyId": 690,
+      "date": "2022-11-19",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-20660e5eeb1b",
+      "playerId": 303,
+      "historyId": 691,
+      "date": "2023-09-30",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-b342006afca5",
+      "playerId": 303,
+      "historyId": 692,
+      "date": "2023-10-14",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-0fc3e726ebd5",
+      "playerId": 303,
+      "historyId": 693,
+      "date": "2024-04-05",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-beece3516c43",
+      "playerId": 303,
+      "historyId": 694,
+      "date": "2024-08-17",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-af34286c5864",
+      "playerId": 303,
+      "historyId": 695,
+      "date": "2024-10-05",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-d035c8032886",
+      "playerId": 303,
+      "historyId": 696,
+      "date": "2025-06-01",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-9fe8121f913b",
+      "playerId": 303,
+      "historyId": 697,
+      "date": "2025-07-05",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-13f1bb792278",
+      "playerId": 303,
+      "historyId": 698,
+      "date": "2025-08-02",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-83eda77368d8",
+      "playerId": 303,
+      "historyId": 699,
+      "date": "2025-10-07",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-b736dd398725",
+      "playerId": 303,
+      "historyId": 700,
+      "date": "2026-03-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-20660e5eeb1b",
+      "playerId": 304,
+      "historyId": 701,
+      "date": "2023-09-30",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-018eb124967e",
+      "playerId": 304,
+      "historyId": 702,
+      "date": "2024-05-19",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-3ab3be5dbd42",
+      "playerId": 304,
+      "historyId": 703,
+      "date": "2024-06-08",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-b5f542071395",
+      "playerId": 304,
+      "historyId": 704,
+      "date": "2024-10-01",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-7c0f4a33b3fe",
+      "playerId": 304,
+      "historyId": 705,
+      "date": "2025-03-29",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-d035c8032886",
+      "playerId": 304,
+      "historyId": 706,
+      "date": "2025-06-02",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-83eda77368d8",
+      "playerId": 304,
+      "historyId": 707,
+      "date": "2025-10-07",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 304,
+      "historyId": 708,
+      "date": "2026-06-20",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 304,
+      "historyId": 709,
+      "date": "2026-06-21",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-e8c4c53e8ebe",
+      "playerId": 305,
+      "historyId": 710,
+      "date": "2021-10-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-9d7ce5c4e53b",
+      "playerId": 305,
+      "historyId": 711,
+      "date": "2022-10-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-7ba9650601f4",
+      "playerId": 305,
+      "historyId": 712,
+      "date": "2022-11-19",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-b342006afca5",
+      "playerId": 305,
+      "historyId": 713,
+      "date": "2023-10-14",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-0fc3e726ebd5",
+      "playerId": 305,
+      "historyId": 714,
+      "date": "2024-04-05",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-432d996b7027",
+      "playerId": 305,
+      "historyId": 715,
+      "date": "2024-05-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-3ab3be5dbd42",
+      "playerId": 305,
+      "historyId": 716,
+      "date": "2024-06-08",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-beece3516c43",
+      "playerId": 305,
+      "historyId": 717,
+      "date": "2024-08-17",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-af34286c5864",
+      "playerId": 305,
+      "historyId": 718,
+      "date": "2024-10-05",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-d035c8032886",
+      "playerId": 305,
+      "historyId": 719,
+      "date": "2025-06-01",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-20660e5eeb1b",
+      "playerId": 306,
+      "historyId": 720,
+      "date": "2023-09-30",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-d0da77763813",
+      "playerId": 306,
+      "historyId": 721,
+      "date": "2023-10-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-b342006afca5",
+      "playerId": 306,
+      "historyId": 722,
+      "date": "2023-10-14",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-52b65d483739",
+      "playerId": 306,
+      "historyId": 723,
+      "date": "2024-06-09",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-af34286c5864",
+      "playerId": 306,
+      "historyId": 724,
+      "date": "2024-10-05",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-34b9e2e0b206",
+      "playerId": 306,
+      "historyId": 725,
+      "date": "2024-12-21",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-7c0f4a33b3fe",
+      "playerId": 306,
+      "historyId": 726,
+      "date": "2025-03-29",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-d035c8032886",
+      "playerId": 306,
+      "historyId": 727,
+      "date": "2025-06-01",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 306,
+      "historyId": 728,
+      "date": "2026-06-20",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 306,
+      "historyId": 729,
+      "date": "2026-06-21",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-a8928162fbf0",
+      "playerId": 306,
+      "historyId": 730,
+      "date": "2026-08-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-e8c4c53e8ebe",
+      "playerId": 307,
+      "historyId": 731,
+      "date": "2021-10-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-9d7ce5c4e53b",
+      "playerId": 307,
+      "historyId": 732,
+      "date": "2022-10-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-7ba9650601f4",
+      "playerId": 307,
+      "historyId": 733,
+      "date": "2022-11-19",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-b342006afca5",
+      "playerId": 307,
+      "historyId": 734,
+      "date": "2023-10-14",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-0fc3e726ebd5",
+      "playerId": 307,
+      "historyId": 735,
+      "date": "2024-04-05",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-432d996b7027",
+      "playerId": 307,
+      "historyId": 736,
+      "date": "2024-05-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-52b65d483739",
+      "playerId": 307,
+      "historyId": 737,
+      "date": "2024-06-09",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-af34286c5864",
+      "playerId": 307,
+      "historyId": 738,
+      "date": "2024-10-05",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-7c0f4a33b3fe",
+      "playerId": 307,
+      "historyId": 739,
+      "date": "2025-03-29",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-d035c8032886",
+      "playerId": 307,
+      "historyId": 740,
+      "date": "2025-06-01",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-9fe8121f913b",
+      "playerId": 307,
+      "historyId": 741,
+      "date": "2025-07-05",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-83eda77368d8",
+      "playerId": 307,
+      "historyId": 742,
+      "date": "2025-10-07",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-e8c4c53e8ebe",
+      "playerId": 308,
+      "historyId": 743,
+      "date": "2021-10-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-7ba9650601f4",
+      "playerId": 308,
+      "historyId": 744,
+      "date": "2022-11-19",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-52b65d483739",
+      "playerId": 308,
+      "historyId": 745,
+      "date": "2024-06-09",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 308,
+      "historyId": 746,
+      "date": "2026-06-20",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 308,
+      "historyId": 747,
+      "date": "2026-06-21",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-95a8ef104ee0",
+      "playerId": 308,
+      "historyId": 748,
+      "date": "2026-08-08",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-20660e5eeb1b",
+      "playerId": 309,
+      "historyId": 749,
+      "date": "2023-09-30",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-d0da77763813",
+      "playerId": 309,
+      "historyId": 750,
+      "date": "2023-10-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-432d996b7027",
+      "playerId": 309,
+      "historyId": 751,
+      "date": "2024-05-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-52b65d483739",
+      "playerId": 309,
+      "historyId": 752,
+      "date": "2024-06-09",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-62f5c0433a78",
+      "playerId": 309,
+      "historyId": 753,
+      "date": "2024-07-06",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-beece3516c43",
+      "playerId": 309,
+      "historyId": 754,
+      "date": "2024-08-17",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-af34286c5864",
+      "playerId": 309,
+      "historyId": 755,
+      "date": "2024-10-05",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-34b9e2e0b206",
+      "playerId": 309,
+      "historyId": 756,
+      "date": "2024-12-21",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-d035c8032886",
+      "playerId": 309,
+      "historyId": 757,
+      "date": "2025-06-02",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-83eda77368d8",
+      "playerId": 309,
+      "historyId": 758,
+      "date": "2025-10-07",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-779e0a426522",
+      "playerId": 309,
+      "historyId": 759,
+      "date": "2025-12-13",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-7ba9650601f4",
+      "playerId": 310,
+      "historyId": 760,
+      "date": "2022-11-19",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-d0da77763813",
+      "playerId": 310,
+      "historyId": 761,
+      "date": "2023-10-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-b342006afca5",
+      "playerId": 310,
+      "historyId": 762,
+      "date": "2023-10-14",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-52b65d483739",
+      "playerId": 310,
+      "historyId": 763,
+      "date": "2024-06-09",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-2900d0509559",
+      "playerId": 310,
+      "historyId": 764,
+      "date": "2024-08-10",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-af34286c5864",
+      "playerId": 310,
+      "historyId": 765,
+      "date": "2024-10-05",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-7c0f4a33b3fe",
+      "playerId": 310,
+      "historyId": 766,
+      "date": "2025-03-29",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 310,
+      "historyId": 767,
+      "date": "2026-06-20",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 310,
+      "historyId": 768,
+      "date": "2026-06-21",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-ee05895e5015",
+      "playerId": 310,
+      "historyId": 769,
+      "date": "2026-08-09",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-e8c4c53e8ebe",
+      "playerId": 311,
+      "historyId": 770,
+      "date": "2021-10-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-b342006afca5",
+      "playerId": 312,
+      "historyId": 772,
+      "date": "2023-10-14",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-51522bad862d",
+      "playerId": 312,
+      "historyId": 773,
+      "date": "2023-12-17",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-10bd952a69b2",
+      "playerId": 312,
+      "historyId": 774,
+      "date": "2024-08-24",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-3447d53fcb27",
+      "playerId": 312,
+      "historyId": 775,
+      "date": "2024-12-08",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-71adf2731657",
+      "playerId": 312,
+      "historyId": 776,
+      "date": "2025-04-05",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-5b6910c4f246",
+      "playerId": 312,
+      "historyId": 777,
+      "date": "2025-06-22",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-4d54cfbc60c2",
+      "playerId": 312,
+      "historyId": 778,
+      "date": "2025-12-07",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-cad0d7489a27",
+      "playerId": 312,
+      "historyId": 779,
+      "date": "2026-05-17",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-e8c4c53e8ebe",
+      "playerId": 313,
+      "historyId": 780,
+      "date": "2021-10-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-7ba9650601f4",
+      "playerId": 313,
+      "historyId": 781,
+      "date": "2022-11-19",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-af34286c5864",
+      "playerId": 313,
+      "historyId": 782,
+      "date": "2024-10-05",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-34b9e2e0b206",
+      "playerId": 313,
+      "historyId": 783,
+      "date": "2024-12-21",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-4f108b272db3",
+      "playerId": 313,
+      "historyId": 784,
+      "date": "2025-03-22",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-40a4206c6c8a",
+      "playerId": 313,
+      "historyId": 785,
+      "date": "2026-03-06",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-27aa161eaff7",
+      "playerId": 313,
+      "historyId": 786,
+      "date": "2026-04-27",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-7ba9650601f4",
+      "playerId": 314,
+      "historyId": 787,
+      "date": "2022-11-19",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-b342006afca5",
+      "playerId": 314,
+      "historyId": 788,
+      "date": "2023-10-14",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-3ab3be5dbd42",
+      "playerId": 314,
+      "historyId": 789,
+      "date": "2024-06-08",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-52b65d483739",
+      "playerId": 314,
+      "historyId": 790,
+      "date": "2024-06-09",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-af34286c5864",
+      "playerId": 314,
+      "historyId": 791,
+      "date": "2024-10-05",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-7c0f4a33b3fe",
+      "playerId": 314,
+      "historyId": 792,
+      "date": "2025-03-29",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-71adf2731657",
+      "playerId": 314,
+      "historyId": 793,
+      "date": "2025-04-05",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-ee74b910503e",
+      "playerId": 314,
+      "historyId": 794,
+      "date": "2025-08-31",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-4d54cfbc60c2",
+      "playerId": 314,
+      "historyId": 795,
+      "date": "2025-12-07",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-779e0a426522",
+      "playerId": 314,
+      "historyId": 796,
+      "date": "2025-12-13",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-b736dd398725",
+      "playerId": 314,
+      "historyId": 797,
+      "date": "2026-03-22",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-cad0d7489a27",
+      "playerId": 314,
+      "historyId": 798,
+      "date": "2026-05-17",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 314,
+      "historyId": 799,
+      "date": "2026-06-20",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 314,
+      "historyId": 800,
+      "date": "2026-06-21",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-6a52a14e76ee",
+      "playerId": 315,
+      "historyId": 801,
+      "date": "2023-03-18",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-b342006afca5",
+      "playerId": 315,
+      "historyId": 802,
+      "date": "2023-10-14",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-2900d0509559",
+      "playerId": 315,
+      "historyId": 803,
+      "date": "2024-08-10",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-af34286c5864",
+      "playerId": 315,
+      "historyId": 804,
+      "date": "2024-10-05",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-9fe8121f913b",
+      "playerId": 315,
+      "historyId": 805,
+      "date": "2025-07-05",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-83eda77368d8",
+      "playerId": 315,
+      "historyId": 806,
+      "date": "2025-10-07",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-cad0d7489a27",
+      "playerId": 315,
+      "historyId": 807,
+      "date": "2026-05-17",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-d0da77763813",
+      "playerId": 316,
+      "historyId": 808,
+      "date": "2023-10-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-b342006afca5",
+      "playerId": 316,
+      "historyId": 809,
+      "date": "2023-10-14",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-b5f542071395",
+      "playerId": 316,
+      "historyId": 810,
+      "date": "2024-10-01",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-34b9e2e0b206",
+      "playerId": 316,
+      "historyId": 811,
+      "date": "2024-12-21",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-7c0f4a33b3fe",
+      "playerId": 316,
+      "historyId": 812,
+      "date": "2025-03-29",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-d035c8032886",
+      "playerId": 316,
+      "historyId": 813,
+      "date": "2025-06-01",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-b736dd398725",
+      "playerId": 316,
+      "historyId": 814,
+      "date": "2026-03-22",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-a8928162fbf0",
+      "playerId": 316,
+      "historyId": 815,
+      "date": "2026-08-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-d0da77763813",
+      "playerId": 317,
+      "historyId": 816,
+      "date": "2023-10-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-b342006afca5",
+      "playerId": 317,
+      "historyId": 817,
+      "date": "2023-10-14",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-beece3516c43",
+      "playerId": 317,
+      "historyId": 818,
+      "date": "2024-08-17",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-34b9e2e0b206",
+      "playerId": 317,
+      "historyId": 819,
+      "date": "2024-12-21",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-4f108b272db3",
+      "playerId": 318,
+      "historyId": 820,
+      "date": "2025-03-22",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-d035c8032886",
+      "playerId": 318,
+      "historyId": 821,
+      "date": "2025-06-01",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-27aa161eaff7",
+      "playerId": 318,
+      "historyId": 822,
+      "date": "2026-04-27",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-9d7ce5c4e53b",
+      "playerId": 319,
+      "historyId": 825,
+      "date": "2022-10-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-b342006afca5",
+      "playerId": 319,
+      "historyId": 826,
+      "date": "2023-10-14",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-52b65d483739",
+      "playerId": 319,
+      "historyId": 827,
+      "date": "2024-06-09",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-34b9e2e0b206",
+      "playerId": 319,
+      "historyId": 828,
+      "date": "2024-12-21",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-7c0f4a33b3fe",
+      "playerId": 319,
+      "historyId": 829,
+      "date": "2025-03-29",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-6237bd45920a",
+      "playerId": 319,
+      "historyId": 830,
+      "date": "2025-10-18",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-779e0a426522",
+      "playerId": 319,
+      "historyId": 831,
+      "date": "2025-12-13",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-0fc3e726ebd5",
+      "playerId": 320,
+      "historyId": 832,
+      "date": "2024-04-05",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-432d996b7027",
+      "playerId": 320,
+      "historyId": 833,
+      "date": "2024-05-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-52b65d483739",
+      "playerId": 320,
+      "historyId": 834,
+      "date": "2024-06-09",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-d035c8032886",
+      "playerId": 320,
+      "historyId": 835,
+      "date": "2025-06-01",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-13f1bb792278",
+      "playerId": 320,
+      "historyId": 836,
+      "date": "2025-08-02",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-83eda77368d8",
+      "playerId": 320,
+      "historyId": 837,
+      "date": "2025-10-07",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 320,
+      "historyId": 838,
+      "date": "2026-06-20",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 320,
+      "historyId": 839,
+      "date": "2026-06-21",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-10bd952a69b2",
+      "playerId": 321,
+      "historyId": 840,
+      "date": "2024-08-24",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-4f108b272db3",
+      "playerId": 321,
+      "historyId": 841,
+      "date": "2025-03-22",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-5b6910c4f246",
+      "playerId": 321,
+      "historyId": 842,
+      "date": "2025-06-22",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-ee74b910503e",
+      "playerId": 321,
+      "historyId": 843,
+      "date": "2025-08-31",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-83eda77368d8",
+      "playerId": 321,
+      "historyId": 844,
+      "date": "2025-10-07",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-27aa161eaff7",
+      "playerId": 321,
+      "historyId": 845,
+      "date": "2026-04-27",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-cad0d7489a27",
+      "playerId": 321,
+      "historyId": 846,
+      "date": "2026-05-17",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-e3ad7d9c1ded",
+      "playerId": 322,
+      "historyId": 847,
+      "date": "2023-06-11",
+      "method": "award",
+      "source": {
+        "label": "TXT 同日记录与该赛事荣誉对应"
+      }
+    },
+    {
+      "eventId": "event-b342006afca5",
+      "playerId": 322,
+      "historyId": 848,
+      "date": "2023-10-14",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-af34286c5864",
+      "playerId": 322,
+      "historyId": 849,
+      "date": "2024-10-05",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-7ba9650601f4",
+      "playerId": 323,
+      "historyId": 850,
+      "date": "2022-11-19",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-20660e5eeb1b",
+      "playerId": 323,
+      "historyId": 851,
+      "date": "2023-09-30",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-b342006afca5",
+      "playerId": 323,
+      "historyId": 852,
+      "date": "2023-10-14",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-d035c8032886",
+      "playerId": 324,
+      "historyId": 853,
+      "date": "2025-06-02",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-83eda77368d8",
+      "playerId": 324,
+      "historyId": 854,
+      "date": "2025-10-07",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-779e0a426522",
+      "playerId": 324,
+      "historyId": 855,
+      "date": "2025-12-13",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 324,
+      "historyId": 856,
+      "date": "2026-06-20",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 324,
+      "historyId": 857,
+      "date": "2026-06-21",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-e8c4c53e8ebe",
+      "playerId": 325,
+      "historyId": 860,
+      "date": "2021-10-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-7ba9650601f4",
+      "playerId": 325,
+      "historyId": 861,
+      "date": "2022-11-19",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-beece3516c43",
+      "playerId": 325,
+      "historyId": 862,
+      "date": "2024-08-17",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-b5f542071395",
+      "playerId": 325,
+      "historyId": 863,
+      "date": "2024-10-01",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-7c0f4a33b3fe",
+      "playerId": 325,
+      "historyId": 864,
+      "date": "2025-03-29",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-779e0a426522",
+      "playerId": 325,
+      "historyId": 865,
+      "date": "2025-12-13",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-a8928162fbf0",
+      "playerId": 325,
+      "historyId": 866,
+      "date": "2026-08-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-3b3482fcc3f1",
+      "playerId": 326,
+      "historyId": 867,
+      "date": "2024-11-30",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 326,
+      "historyId": 870,
+      "date": "2026-06-20",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-beece3516c43",
+      "playerId": 327,
+      "historyId": 873,
+      "date": "2024-08-17",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-b5f542071395",
+      "playerId": 327,
+      "historyId": 874,
+      "date": "2024-10-01",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-34b9e2e0b206",
+      "playerId": 327,
+      "historyId": 875,
+      "date": "2024-12-21",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-7c0f4a33b3fe",
+      "playerId": 327,
+      "historyId": 876,
+      "date": "2025-03-29",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-779e0a426522",
+      "playerId": 327,
+      "historyId": 877,
+      "date": "2025-12-13",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-a8928162fbf0",
+      "playerId": 327,
+      "historyId": 878,
+      "date": "2026-08-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-0d7846f25681",
+      "playerId": 328,
+      "historyId": 879,
+      "date": "2025-05-11",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-d035c8032886",
+      "playerId": 328,
+      "historyId": 880,
+      "date": "2025-06-01",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-4c0b6e96ab31",
+      "playerId": 328,
+      "historyId": 881,
+      "date": "2025-10-25",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-779e0a426522",
+      "playerId": 328,
+      "historyId": 882,
+      "date": "2025-12-13",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-b736dd398725",
+      "playerId": 328,
+      "historyId": 883,
+      "date": "2026-03-22",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 328,
+      "historyId": 884,
+      "date": "2026-06-20",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 328,
+      "historyId": 885,
+      "date": "2026-06-21",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-3b3482fcc3f1",
+      "playerId": 329,
+      "historyId": 886,
+      "date": "2024-11-30",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-4f108b272db3",
+      "playerId": 329,
+      "historyId": 887,
+      "date": "2025-03-22",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-d035c8032886",
+      "playerId": 329,
+      "historyId": 888,
+      "date": "2025-06-02",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-9fe8121f913b",
+      "playerId": 329,
+      "historyId": 889,
+      "date": "2025-07-05",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-13f1bb792278",
+      "playerId": 329,
+      "historyId": 890,
+      "date": "2025-08-02",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-27aa161eaff7",
+      "playerId": 329,
+      "historyId": 891,
+      "date": "2026-04-27",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-20660e5eeb1b",
+      "playerId": 330,
+      "historyId": 892,
+      "date": "2023-09-30",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-b342006afca5",
+      "playerId": 330,
+      "historyId": 893,
+      "date": "2023-10-14",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-1be716e06a3a",
+      "playerId": 331,
+      "historyId": 894,
+      "date": "2020-10-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-9d7ce5c4e53b",
+      "playerId": 331,
+      "historyId": 896,
+      "date": "2022-10-04",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-d0da77763813",
+      "playerId": 331,
+      "historyId": 897,
+      "date": "2023-10-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-52b65d483739",
+      "playerId": 331,
+      "historyId": 898,
+      "date": "2024-06-09",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-95a8ef104ee0",
+      "playerId": 331,
+      "historyId": 899,
+      "date": "2026-08-08",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-0fc3e726ebd5",
+      "playerId": 332,
+      "historyId": 900,
+      "date": "2024-04-05",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-3ab3be5dbd42",
+      "playerId": 332,
+      "historyId": 901,
+      "date": "2024-06-08",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-62f5c0433a78",
+      "playerId": 332,
+      "historyId": 902,
+      "date": "2024-07-06",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-2900d0509559",
+      "playerId": 332,
+      "historyId": 903,
+      "date": "2024-08-10",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-af34286c5864",
+      "playerId": 332,
+      "historyId": 904,
+      "date": "2024-10-05",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-13f1bb792278",
+      "playerId": 333,
+      "historyId": 905,
+      "date": "2025-08-02",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-95a8ef104ee0",
+      "playerId": 333,
+      "historyId": 906,
+      "date": "2026-08-08",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-e3ad7d9c1ded",
+      "playerId": 334,
+      "historyId": 907,
+      "date": "2023-06-11",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-5b6910c4f246",
+      "playerId": 334,
+      "historyId": 908,
+      "date": "2025-06-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-27aa161eaff7",
+      "playerId": 335,
+      "historyId": 909,
+      "date": "2026-04-27",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-27aa161eaff7",
+      "playerId": 336,
+      "historyId": 910,
+      "date": "2026-04-27",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-a8d8cca55cf8",
+      "playerId": 337,
+      "historyId": 911,
+      "date": "2019-10-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-b342006afca5",
+      "playerId": 337,
+      "historyId": 912,
+      "date": "2023-10-14",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-6237bd45920a",
+      "playerId": 337,
+      "historyId": 913,
+      "date": "2025-10-18",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-d035c8032886",
+      "playerId": 338,
+      "historyId": 914,
+      "date": "2025-06-01",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-e3ad7d9c1ded",
+      "playerId": 339,
+      "historyId": 915,
+      "date": "2023-06-11",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-beece3516c43",
+      "playerId": 340,
+      "historyId": 916,
+      "date": "2024-08-17",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-34b9e2e0b206",
+      "playerId": 340,
+      "historyId": 917,
+      "date": "2024-12-21",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-7c0f4a33b3fe",
+      "playerId": 340,
+      "historyId": 918,
+      "date": "2025-03-29",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-779e0a426522",
+      "playerId": 340,
+      "historyId": 919,
+      "date": "2025-12-13",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-a8928162fbf0",
+      "playerId": 340,
+      "historyId": 920,
+      "date": "2026-08-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 341,
+      "historyId": 921,
+      "date": "2026-06-20",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-262f5d3ab8e8",
+      "playerId": 342,
+      "historyId": 922,
+      "date": "2024-06-10",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-9d7ce5c4e53b",
+      "playerId": 343,
+      "historyId": 924,
+      "date": "2022-10-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-d0da77763813",
+      "playerId": 343,
+      "historyId": 925,
+      "date": "2023-10-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-beece3516c43",
+      "playerId": 343,
+      "historyId": 926,
+      "date": "2024-08-17",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-b5f542071395",
+      "playerId": 343,
+      "historyId": 927,
+      "date": "2024-10-01",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-34b9e2e0b206",
+      "playerId": 343,
+      "historyId": 928,
+      "date": "2024-12-21",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-7c0f4a33b3fe",
+      "playerId": 343,
+      "historyId": 929,
+      "date": "2025-03-29",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-a8928162fbf0",
+      "playerId": 343,
+      "historyId": 930,
+      "date": "2026-08-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-0fc3e726ebd5",
+      "playerId": 344,
+      "historyId": 931,
+      "date": "2024-04-05",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-432d996b7027",
+      "playerId": 344,
+      "historyId": 932,
+      "date": "2024-05-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-3ab3be5dbd42",
+      "playerId": 344,
+      "historyId": 933,
+      "date": "2024-06-08",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-62f5c0433a78",
+      "playerId": 344,
+      "historyId": 934,
+      "date": "2024-07-06",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-2900d0509559",
+      "playerId": 344,
+      "historyId": 935,
+      "date": "2024-08-10",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-af34286c5864",
+      "playerId": 344,
+      "historyId": 936,
+      "date": "2024-10-05",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-4f108b272db3",
+      "playerId": 345,
+      "historyId": 937,
+      "date": "2025-03-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-b342006afca5",
+      "playerId": 346,
+      "historyId": 938,
+      "date": "2023-10-14",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-432d996b7027",
+      "playerId": 346,
+      "historyId": 939,
+      "date": "2024-05-04",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-3ab3be5dbd42",
+      "playerId": 346,
+      "historyId": 940,
+      "date": "2024-06-08",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-62f5c0433a78",
+      "playerId": 346,
+      "historyId": 941,
+      "date": "2024-07-06",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-dc933323d635",
+      "playerId": 347,
+      "historyId": 942,
+      "date": "2025-08-16",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-27aa161eaff7",
+      "playerId": 348,
+      "historyId": 943,
+      "date": "2026-04-27",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-d035c8032886",
+      "playerId": 349,
+      "historyId": 944,
+      "date": "2025-06-01",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-9fe8121f913b",
+      "playerId": 349,
+      "historyId": 945,
+      "date": "2025-07-05",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-13f1bb792278",
+      "playerId": 349,
+      "historyId": 946,
+      "date": "2025-08-02",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-83eda77368d8",
+      "playerId": 349,
+      "historyId": 947,
+      "date": "2025-10-07",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 349,
+      "historyId": 948,
+      "date": "2026-06-20",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 349,
+      "historyId": 949,
+      "date": "2026-06-21",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-95a8ef104ee0",
+      "playerId": 349,
+      "historyId": 950,
+      "date": "2026-08-08",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-5892d7d67566",
+      "playerId": 350,
+      "historyId": 951,
+      "date": "2026-06-07",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-a8928162fbf0",
+      "playerId": 350,
+      "historyId": 952,
+      "date": "2026-08-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-51522bad862d",
+      "playerId": 351,
+      "historyId": 953,
+      "date": "2023-12-17",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-10bd952a69b2",
+      "playerId": 351,
+      "historyId": 954,
+      "date": "2024-08-24",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-3447d53fcb27",
+      "playerId": 351,
+      "historyId": 955,
+      "date": "2024-12-08",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-34b9e2e0b206",
+      "playerId": 352,
+      "historyId": 956,
+      "date": "2024-12-21",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-a8928162fbf0",
+      "playerId": 352,
+      "historyId": 957,
+      "date": "2026-08-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-d0da77763813",
+      "playerId": 353,
+      "historyId": 958,
+      "date": "2023-10-04",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-5b6910c4f246",
+      "playerId": 354,
+      "historyId": 959,
+      "date": "2025-06-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 355,
+      "historyId": 960,
+      "date": "2026-06-20",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 355,
+      "historyId": 961,
+      "date": "2026-06-21",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-9fe8121f913b",
+      "playerId": 356,
+      "historyId": 962,
+      "date": "2025-07-05",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-13f1bb792278",
+      "playerId": 357,
+      "historyId": 963,
+      "date": "2025-08-02",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-b736dd398725",
+      "playerId": 357,
+      "historyId": 964,
+      "date": "2026-03-22",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-27aa161eaff7",
+      "playerId": 357,
+      "historyId": 965,
+      "date": "2026-04-27",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 357,
+      "historyId": 966,
+      "date": "2026-06-20",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 357,
+      "historyId": 967,
+      "date": "2026-06-21",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-95a8ef104ee0",
+      "playerId": 357,
+      "historyId": 968,
+      "date": "2026-08-08",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-34b9e2e0b206",
+      "playerId": 358,
+      "historyId": 969,
+      "date": "2024-12-21",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-7c0f4a33b3fe",
+      "playerId": 358,
+      "historyId": 970,
+      "date": "2025-03-29",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-9fe8121f913b",
+      "playerId": 358,
+      "historyId": 971,
+      "date": "2025-07-05",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-779e0a426522",
+      "playerId": 358,
+      "historyId": 972,
+      "date": "2025-12-13",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-5892d7d67566",
+      "playerId": 358,
+      "historyId": 973,
+      "date": "2026-06-07",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-d035c8032886",
+      "playerId": 359,
+      "historyId": 974,
+      "date": "2025-06-01",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 359,
+      "historyId": 975,
+      "date": "2026-06-20",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 359,
+      "historyId": 976,
+      "date": "2026-06-21",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-13f1bb792278",
+      "playerId": 360,
+      "historyId": 977,
+      "date": "2025-08-02",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-40a4206c6c8a",
+      "playerId": 360,
+      "historyId": 978,
+      "date": "2026-03-06",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-20660e5eeb1b",
+      "playerId": 361,
+      "historyId": 979,
+      "date": "2023-09-30",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-3b3482fcc3f1",
+      "playerId": 361,
+      "historyId": 980,
+      "date": "2024-11-30",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-d035c8032886",
+      "playerId": 361,
+      "historyId": 981,
+      "date": "2025-06-01",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-e8c4c53e8ebe",
+      "playerId": 362,
+      "historyId": 983,
+      "date": "2021-10-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-9d7ce5c4e53b",
+      "playerId": 362,
+      "historyId": 984,
+      "date": "2022-10-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-52b65d483739",
+      "playerId": 362,
+      "historyId": 985,
+      "date": "2024-06-09",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-b5f542071395",
+      "playerId": 362,
+      "historyId": 986,
+      "date": "2024-10-01",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-d035c8032886",
+      "playerId": 362,
+      "historyId": 987,
+      "date": "2025-06-01",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-779e0a426522",
+      "playerId": 362,
+      "historyId": 988,
+      "date": "2025-12-13",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-d035c8032886",
+      "playerId": 363,
+      "historyId": 989,
+      "date": "2025-06-02",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 363,
+      "historyId": 990,
+      "date": "2026-06-20",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 363,
+      "historyId": 991,
+      "date": "2026-06-21",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-ee05895e5015",
+      "playerId": 363,
+      "historyId": 992,
+      "date": "2026-08-09",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-4daa5a31fc58",
+      "playerId": 364,
+      "historyId": 993,
+      "date": "2023-08-05",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-5b6910c4f246",
+      "playerId": 364,
+      "historyId": 994,
+      "date": "2025-06-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-d035c8032886",
+      "playerId": 365,
+      "historyId": 995,
+      "date": "2025-06-01",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-ee05895e5015",
+      "playerId": 365,
+      "historyId": 996,
+      "date": "2026-08-09",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-7c0f4a33b3fe",
+      "playerId": 366,
+      "historyId": 997,
+      "date": "2025-03-29",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-779e0a426522",
+      "playerId": 366,
+      "historyId": 998,
+      "date": "2025-12-13",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-40a4206c6c8a",
+      "playerId": 366,
+      "historyId": 999,
+      "date": "2026-03-06",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-a8928162fbf0",
+      "playerId": 366,
+      "historyId": 1000,
+      "date": "2026-08-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-4f108b272db3",
+      "playerId": 367,
+      "historyId": 1001,
+      "date": "2025-03-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-e8c4c53e8ebe",
+      "playerId": 368,
+      "historyId": 1002,
+      "date": "2021-10-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-52b65d483739",
+      "playerId": 368,
+      "historyId": 1003,
+      "date": "2024-06-09",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-d035c8032886",
+      "playerId": 368,
+      "historyId": 1004,
+      "date": "2025-06-01",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-7c0f4a33b3fe",
+      "playerId": 369,
+      "historyId": 1005,
+      "date": "2025-03-29",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-5892d7d67566",
+      "playerId": 369,
+      "historyId": 1006,
+      "date": "2026-06-07",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-e3ad7d9c1ded",
+      "playerId": 370,
+      "historyId": 1007,
+      "date": "2023-06-11",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-47a96c683036",
+      "playerId": 370,
+      "historyId": 1007,
+      "date": "2023-06-11",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-4c0b6e96ab31",
+      "playerId": 371,
+      "historyId": 1008,
+      "date": "2025-10-25",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-27aa161eaff7",
+      "playerId": 372,
+      "historyId": 1009,
+      "date": "2026-04-27",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-62f5c0433a78",
+      "playerId": 373,
+      "historyId": 1010,
+      "date": "2024-07-06",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-2900d0509559",
+      "playerId": 373,
+      "historyId": 1011,
+      "date": "2024-08-10",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-52b65d483739",
+      "playerId": 374,
+      "historyId": 1012,
+      "date": "2024-06-09",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-beece3516c43",
+      "playerId": 374,
+      "historyId": 1013,
+      "date": "2024-08-17",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-34b9e2e0b206",
+      "playerId": 374,
+      "historyId": 1014,
+      "date": "2024-12-21",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-7c0f4a33b3fe",
+      "playerId": 374,
+      "historyId": 1015,
+      "date": "2025-03-29",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-a8928162fbf0",
+      "playerId": 374,
+      "historyId": 1016,
+      "date": "2026-08-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-20660e5eeb1b",
+      "playerId": 375,
+      "historyId": 1017,
+      "date": "2023-09-30",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-52b65d483739",
+      "playerId": 375,
+      "historyId": 1018,
+      "date": "2024-06-09",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-9fe8121f913b",
+      "playerId": 375,
+      "historyId": 1019,
+      "date": "2025-07-05",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-9fe8121f913b",
+      "playerId": 376,
+      "historyId": 1020,
+      "date": "2025-07-05",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-83eda77368d8",
+      "playerId": 376,
+      "historyId": 1021,
+      "date": "2025-10-07",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 376,
+      "historyId": 1022,
+      "date": "2026-06-20",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-34b9e2e0b206",
+      "playerId": 378,
+      "historyId": 1025,
+      "date": "2024-12-21",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-34b9e2e0b206",
+      "playerId": 379,
+      "historyId": 1026,
+      "date": "2024-12-21",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-4f108b272db3",
+      "playerId": 379,
+      "historyId": 1027,
+      "date": "2025-03-22",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-7c0f4a33b3fe",
+      "playerId": 379,
+      "historyId": 1028,
+      "date": "2025-03-29",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-4d54cfbc60c2",
+      "playerId": 380,
+      "historyId": 1029,
+      "date": "2025-12-07",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-4daa5a31fc58",
+      "playerId": 381,
+      "historyId": 1030,
+      "date": "2023-08-05",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-10bd952a69b2",
+      "playerId": 381,
+      "historyId": 1031,
+      "date": "2024-08-24",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-772ae7599669",
+      "playerId": 381,
+      "historyId": 1032,
+      "date": "2024-12-07",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-4f108b272db3",
+      "playerId": 381,
+      "historyId": 1033,
+      "date": "2025-03-22",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-5b6910c4f246",
+      "playerId": 381,
+      "historyId": 1034,
+      "date": "2025-06-22",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-cad0d7489a27",
+      "playerId": 381,
+      "historyId": 1035,
+      "date": "2026-05-17",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-7c0f4a33b3fe",
+      "playerId": 382,
+      "historyId": 1036,
+      "date": "2025-03-29",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-779e0a426522",
+      "playerId": 382,
+      "historyId": 1037,
+      "date": "2025-12-13",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-40a4206c6c8a",
+      "playerId": 382,
+      "historyId": 1038,
+      "date": "2026-03-06",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-a8928162fbf0",
+      "playerId": 382,
+      "historyId": 1039,
+      "date": "2026-08-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-7ba9650601f4",
+      "playerId": 383,
+      "historyId": 1040,
+      "date": "2022-11-19",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-0fc3e726ebd5",
+      "playerId": 383,
+      "historyId": 1041,
+      "date": "2024-04-05",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-52b65d483739",
+      "playerId": 383,
+      "historyId": 1042,
+      "date": "2024-06-09",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-b5f542071395",
+      "playerId": 383,
+      "historyId": 1043,
+      "date": "2024-10-01",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-d035c8032886",
+      "playerId": 384,
+      "historyId": 1044,
+      "date": "2025-06-01",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-4f108b272db3",
+      "playerId": 385,
+      "historyId": 1045,
+      "date": "2025-03-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-a8928162fbf0",
+      "playerId": 386,
+      "historyId": 1046,
+      "date": "2026-08-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-51522bad862d",
+      "playerId": 387,
+      "historyId": 1047,
+      "date": "2023-12-17",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-018eb124967e",
+      "playerId": 387,
+      "historyId": 1048,
+      "date": "2024-05-19",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-3447d53fcb27",
+      "playerId": 387,
+      "historyId": 1049,
+      "date": "2024-12-08",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-71adf2731657",
+      "playerId": 387,
+      "historyId": 1050,
+      "date": "2025-04-05",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-5b6910c4f246",
+      "playerId": 387,
+      "historyId": 1051,
+      "date": "2025-06-22",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-ee74b910503e",
+      "playerId": 387,
+      "historyId": 1052,
+      "date": "2025-08-31",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-cad0d7489a27",
+      "playerId": 387,
+      "historyId": 1053,
+      "date": "2026-05-17",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-4f108b272db3",
+      "playerId": 388,
+      "historyId": 1054,
+      "date": "2025-03-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-ee05895e5015",
+      "playerId": 389,
+      "historyId": 1055,
+      "date": "2026-08-09",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-13f1bb792278",
+      "playerId": 390,
+      "historyId": 1056,
+      "date": "2025-08-02",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-4f108b272db3",
+      "playerId": 391,
+      "historyId": 1057,
+      "date": "2025-03-22",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-d035c8032886",
+      "playerId": 392,
+      "historyId": 1058,
+      "date": "2025-06-01",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-4f108b272db3",
+      "playerId": 393,
+      "historyId": 1059,
+      "date": "2025-03-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-34b9e2e0b206",
+      "playerId": 394,
+      "historyId": 1060,
+      "date": "2024-12-21",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-4f108b272db3",
+      "playerId": 395,
+      "historyId": 1061,
+      "date": "2025-03-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-71adf2731657",
+      "playerId": 396,
+      "historyId": 1062,
+      "date": "2025-04-05",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-ee74b910503e",
+      "playerId": 396,
+      "historyId": 1063,
+      "date": "2025-08-31",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-a8d8cca55cf8",
+      "playerId": 397,
+      "historyId": 1064,
+      "date": "2019-10-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-7ba9650601f4",
+      "playerId": 397,
+      "historyId": 1065,
+      "date": "2022-11-19",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-ee05895e5015",
+      "playerId": 398,
+      "historyId": 1066,
+      "date": "2026-08-09",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-d0da77763813",
+      "playerId": 399,
+      "historyId": 1067,
+      "date": "2023-10-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-beece3516c43",
+      "playerId": 399,
+      "historyId": 1068,
+      "date": "2024-08-17",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-4daa5a31fc58",
+      "playerId": 400,
+      "historyId": 1069,
+      "date": "2023-08-05",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-10bd952a69b2",
+      "playerId": 400,
+      "historyId": 1070,
+      "date": "2024-08-24",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-5b6910c4f246",
+      "playerId": 400,
+      "historyId": 1071,
+      "date": "2025-06-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-51522bad862d",
+      "playerId": 401,
+      "historyId": 1072,
+      "date": "2023-12-17",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-40a4206c6c8a",
+      "playerId": 402,
+      "historyId": 1073,
+      "date": "2026-03-06",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-a8928162fbf0",
+      "playerId": 402,
+      "historyId": 1074,
+      "date": "2026-08-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-34b9e2e0b206",
+      "playerId": 403,
+      "historyId": 1075,
+      "date": "2024-12-21",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-7c0f4a33b3fe",
+      "playerId": 403,
+      "historyId": 1076,
+      "date": "2025-03-29",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-779e0a426522",
+      "playerId": 403,
+      "historyId": 1077,
+      "date": "2025-12-13",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-40a4206c6c8a",
+      "playerId": 403,
+      "historyId": 1078,
+      "date": "2026-03-06",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-ee05895e5015",
+      "playerId": 403,
+      "historyId": 1079,
+      "date": "2026-08-09",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-a8928162fbf0",
+      "playerId": 403,
+      "historyId": 1080,
+      "date": "2026-08-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-cad0d7489a27",
+      "playerId": 404,
+      "historyId": 1081,
+      "date": "2026-05-17",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-dc933323d635",
+      "playerId": 405,
+      "historyId": 1082,
+      "date": "2025-08-16",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-34b9e2e0b206",
+      "playerId": 406,
+      "historyId": 1083,
+      "date": "2024-12-21",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-7c0f4a33b3fe",
+      "playerId": 406,
+      "historyId": 1084,
+      "date": "2025-03-29",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-9fe8121f913b",
+      "playerId": 406,
+      "historyId": 1085,
+      "date": "2025-07-05",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-dc933323d635",
+      "playerId": 406,
+      "historyId": 1086,
+      "date": "2025-08-16",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-779e0a426522",
+      "playerId": 406,
+      "historyId": 1087,
+      "date": "2025-12-13",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-a8928162fbf0",
+      "playerId": 406,
+      "historyId": 1088,
+      "date": "2026-08-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-262f5d3ab8e8",
+      "playerId": 407,
+      "historyId": 1089,
+      "date": "2024-06-10",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-4f108b272db3",
+      "playerId": 407,
+      "historyId": 1090,
+      "date": "2025-03-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-e8c4c53e8ebe",
+      "playerId": 408,
+      "historyId": 1091,
+      "date": "2021-10-04",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-1be716e06a3a",
+      "playerId": 409,
+      "historyId": 1092,
+      "date": "2020-10-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-d0da77763813",
+      "playerId": 409,
+      "historyId": 1093,
+      "date": "2023-10-04",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-beece3516c43",
+      "playerId": 409,
+      "historyId": 1094,
+      "date": "2024-08-17",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-34b9e2e0b206",
+      "playerId": 409,
+      "historyId": 1095,
+      "date": "2024-12-21",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-dc933323d635",
+      "playerId": 409,
+      "historyId": 1096,
+      "date": "2025-08-16",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-779e0a426522",
+      "playerId": 409,
+      "historyId": 1097,
+      "date": "2025-12-13",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-a8928162fbf0",
+      "playerId": 409,
+      "historyId": 1098,
+      "date": "2026-08-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-1be716e06a3a",
+      "playerId": 410,
+      "historyId": 1099,
+      "date": "2020-10-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-9d7ce5c4e53b",
+      "playerId": 410,
+      "historyId": 1100,
+      "date": "2022-10-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-b5f542071395",
+      "playerId": 410,
+      "historyId": 1101,
+      "date": "2024-10-01",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-3447d53fcb27",
+      "playerId": 411,
+      "historyId": 1102,
+      "date": "2024-12-08",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-71adf2731657",
+      "playerId": 411,
+      "historyId": 1103,
+      "date": "2025-04-05",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-ee74b910503e",
+      "playerId": 411,
+      "historyId": 1104,
+      "date": "2025-08-31",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-4d54cfbc60c2",
+      "playerId": 411,
+      "historyId": 1105,
+      "date": "2025-12-07",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-cad0d7489a27",
+      "playerId": 411,
+      "historyId": 1106,
+      "date": "2026-05-17",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-0d7846f25681",
+      "playerId": 412,
+      "historyId": 1107,
+      "date": "2025-05-11",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-d035c8032886",
+      "playerId": 412,
+      "historyId": 1108,
+      "date": "2025-06-02",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-4c0b6e96ab31",
+      "playerId": 412,
+      "historyId": 1109,
+      "date": "2025-10-25",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-779e0a426522",
+      "playerId": 412,
+      "historyId": 1110,
+      "date": "2025-12-13",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 412,
+      "historyId": 1111,
+      "date": "2026-06-20",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 412,
+      "historyId": 1112,
+      "date": "2026-06-21",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-ee05895e5015",
+      "playerId": 412,
+      "historyId": 1113,
+      "date": "2026-08-09",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-d0da77763813",
+      "playerId": 413,
+      "historyId": 1114,
+      "date": "2023-10-04",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-9fe8121f913b",
+      "playerId": 414,
+      "historyId": 1115,
+      "date": "2025-07-05",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 414,
+      "historyId": 1116,
+      "date": "2026-06-20",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 414,
+      "historyId": 1117,
+      "date": "2026-06-21",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 415,
+      "historyId": 1118,
+      "date": "2026-06-20",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 415,
+      "historyId": 1119,
+      "date": "2026-06-21",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-ee05895e5015",
+      "playerId": 415,
+      "historyId": 1120,
+      "date": "2026-08-09",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-20660e5eeb1b",
+      "playerId": 416,
+      "historyId": 1121,
+      "date": "2023-09-30",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-52b65d483739",
+      "playerId": 416,
+      "historyId": 1122,
+      "date": "2024-06-09",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-3b3482fcc3f1",
+      "playerId": 417,
+      "historyId": 1123,
+      "date": "2024-11-30",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-4c0b6e96ab31",
+      "playerId": 417,
+      "historyId": 1124,
+      "date": "2025-10-25",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-195f1ceba725",
+      "playerId": 417,
+      "historyId": 1125,
+      "date": "2026-05-01",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-7c0f4a33b3fe",
+      "playerId": 418,
+      "historyId": 1126,
+      "date": "2025-03-29",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-d035c8032886",
+      "playerId": 418,
+      "historyId": 1127,
+      "date": "2025-06-02",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-779e0a426522",
+      "playerId": 418,
+      "historyId": 1128,
+      "date": "2025-12-13",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-779e0a426522",
+      "playerId": 419,
+      "historyId": 1129,
+      "date": "2025-12-13",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-95a8ef104ee0",
+      "playerId": 419,
+      "historyId": 1130,
+      "date": "2026-08-08",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-34b9e2e0b206",
+      "playerId": 420,
+      "historyId": 1131,
+      "date": "2024-12-21",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 421,
+      "historyId": 1132,
+      "date": "2026-06-20",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 421,
+      "historyId": 1133,
+      "date": "2026-06-21",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-52b65d483739",
+      "playerId": 422,
+      "historyId": 1134,
+      "date": "2024-06-09",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-13f1bb792278",
+      "playerId": 422,
+      "historyId": 1135,
+      "date": "2025-08-02",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-95a8ef104ee0",
+      "playerId": 422,
+      "historyId": 1136,
+      "date": "2026-08-08",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-34b9e2e0b206",
+      "playerId": 423,
+      "historyId": 1138,
+      "date": "2024-12-21",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-7c0f4a33b3fe",
+      "playerId": 423,
+      "historyId": 1139,
+      "date": "2025-03-29",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-ee05895e5015",
+      "playerId": 424,
+      "historyId": 1140,
+      "date": "2026-08-09",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-e3ad7d9c1ded",
+      "playerId": 425,
+      "historyId": 1141,
+      "date": "2023-06-11",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-5b6910c4f246",
+      "playerId": 425,
+      "historyId": 1142,
+      "date": "2025-06-22",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-cad0d7489a27",
+      "playerId": 425,
+      "historyId": 1143,
+      "date": "2026-05-17",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-34b9e2e0b206",
+      "playerId": 426,
+      "historyId": 1144,
+      "date": "2024-12-21",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-a8928162fbf0",
+      "playerId": 427,
+      "historyId": 1145,
+      "date": "2026-08-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-34b9e2e0b206",
+      "playerId": 428,
+      "historyId": 1146,
+      "date": "2024-12-21",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-9fe8121f913b",
+      "playerId": 429,
+      "historyId": 1147,
+      "date": "2025-07-05",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-13f1bb792278",
+      "playerId": 429,
+      "historyId": 1148,
+      "date": "2025-08-02",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-a8928162fbf0",
+      "playerId": 430,
+      "historyId": 1149,
+      "date": "2026-08-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-10bd952a69b2",
+      "playerId": 431,
+      "historyId": 1150,
+      "date": "2024-08-24",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-4f108b272db3",
+      "playerId": 431,
+      "historyId": 1151,
+      "date": "2025-03-22",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-5b6910c4f246",
+      "playerId": 431,
+      "historyId": 1152,
+      "date": "2025-06-22",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-ee74b910503e",
+      "playerId": 431,
+      "historyId": 1153,
+      "date": "2025-08-31",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-cad0d7489a27",
+      "playerId": 431,
+      "historyId": 1154,
+      "date": "2026-05-17",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-779e0a426522",
+      "playerId": 432,
+      "historyId": 1155,
+      "date": "2025-12-13",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-20660e5eeb1b",
+      "playerId": 433,
+      "historyId": 1156,
+      "date": "2023-09-30",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-d0da77763813",
+      "playerId": 434,
+      "historyId": 1157,
+      "date": "2023-10-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-beece3516c43",
+      "playerId": 434,
+      "historyId": 1158,
+      "date": "2024-08-17",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-34b9e2e0b206",
+      "playerId": 434,
+      "historyId": 1159,
+      "date": "2024-12-21",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-7c0f4a33b3fe",
+      "playerId": 434,
+      "historyId": 1160,
+      "date": "2025-03-29",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-779e0a426522",
+      "playerId": 434,
+      "historyId": 1161,
+      "date": "2025-12-13",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-a8928162fbf0",
+      "playerId": 434,
+      "historyId": 1162,
+      "date": "2026-08-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-1be716e06a3a",
+      "playerId": 435,
+      "historyId": 1163,
+      "date": "2020-10-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-20660e5eeb1b",
+      "playerId": 435,
+      "historyId": 1164,
+      "date": "2023-09-30",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-52b65d483739",
+      "playerId": 435,
+      "historyId": 1165,
+      "date": "2024-06-09",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-34b9e2e0b206",
+      "playerId": 436,
+      "historyId": 1166,
+      "date": "2024-12-21",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-dc933323d635",
+      "playerId": 436,
+      "historyId": 1167,
+      "date": "2025-08-16",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-b736dd398725",
+      "playerId": 436,
+      "historyId": 1168,
+      "date": "2026-03-22",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 436,
+      "historyId": 1169,
+      "date": "2026-06-20",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 436,
+      "historyId": 1170,
+      "date": "2026-06-21",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-20660e5eeb1b",
+      "playerId": 437,
+      "historyId": 1171,
+      "date": "2023-09-30",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-4c0b6e96ab31",
+      "playerId": 438,
+      "historyId": 1172,
+      "date": "2025-10-25",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-51522bad862d",
+      "playerId": 439,
+      "historyId": 1173,
+      "date": "2023-12-17",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-7ba9650601f4",
+      "playerId": 440,
+      "historyId": 1174,
+      "date": "2022-11-19",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-27aa161eaff7",
+      "playerId": 441,
+      "historyId": 1175,
+      "date": "2026-04-27",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-27aa161eaff7",
+      "playerId": 442,
+      "historyId": 1176,
+      "date": "2026-04-27",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-95a8ef104ee0",
+      "playerId": 443,
+      "historyId": 1177,
+      "date": "2026-08-08",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-779e0a426522",
+      "playerId": 444,
+      "historyId": 1178,
+      "date": "2025-12-13",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-a8928162fbf0",
+      "playerId": 444,
+      "historyId": 1179,
+      "date": "2026-08-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-779e0a426522",
+      "playerId": 445,
+      "historyId": 1180,
+      "date": "2025-12-13",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-a8928162fbf0",
+      "playerId": 446,
+      "historyId": 1181,
+      "date": "2026-08-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-7c0f4a33b3fe",
+      "playerId": 447,
+      "historyId": 1182,
+      "date": "2025-03-29",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-1be716e06a3a",
+      "playerId": 448,
+      "historyId": 1183,
+      "date": "2020-10-04",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-5892d7d67566",
+      "playerId": 449,
+      "historyId": 1184,
+      "date": "2026-06-07",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 450,
+      "historyId": 1185,
+      "date": "2026-06-20",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 450,
+      "historyId": 1186,
+      "date": "2026-06-21",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-9fe8121f913b",
+      "playerId": 451,
+      "historyId": 1187,
+      "date": "2025-07-05",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-51522bad862d",
+      "playerId": 452,
+      "historyId": 1188,
+      "date": "2023-12-17",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-3447d53fcb27",
+      "playerId": 452,
+      "historyId": 1189,
+      "date": "2024-12-08",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-4d54cfbc60c2",
+      "playerId": 452,
+      "historyId": 1190,
+      "date": "2025-12-07",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-cad0d7489a27",
+      "playerId": 452,
+      "historyId": 1191,
+      "date": "2026-05-17",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-a8928162fbf0",
+      "playerId": 453,
+      "historyId": 1192,
+      "date": "2026-08-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-ee05895e5015",
+      "playerId": 454,
+      "historyId": 1193,
+      "date": "2026-08-09",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-018eb124967e",
+      "playerId": 455,
+      "historyId": 1194,
+      "date": "2024-05-19",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-3447d53fcb27",
+      "playerId": 455,
+      "historyId": 1195,
+      "date": "2024-12-08",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-5b6910c4f246",
+      "playerId": 455,
+      "historyId": 1196,
+      "date": "2025-06-22",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-4d54cfbc60c2",
+      "playerId": 455,
+      "historyId": 1197,
+      "date": "2025-12-07",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-27aa161eaff7",
+      "playerId": 456,
+      "historyId": 1198,
+      "date": "2026-04-27",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-0d7846f25681",
+      "playerId": 457,
+      "historyId": 1199,
+      "date": "2025-05-11",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-13f1bb792278",
+      "playerId": 457,
+      "historyId": 1200,
+      "date": "2025-08-02",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 457,
+      "historyId": 1201,
+      "date": "2026-06-20",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 457,
+      "historyId": 1202,
+      "date": "2026-06-21",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-7ba9650601f4",
+      "playerId": 458,
+      "historyId": 1204,
+      "date": "2022-11-19",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-e8c4c53e8ebe",
+      "playerId": 459,
+      "historyId": 1205,
+      "date": "2021-10-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-6237bd45920a",
+      "playerId": 459,
+      "historyId": 1206,
+      "date": "2025-10-18",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-40a4206c6c8a",
+      "playerId": 459,
+      "historyId": 1207,
+      "date": "2026-03-06",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-b736dd398725",
+      "playerId": 459,
+      "historyId": 1208,
+      "date": "2026-03-22",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-a8928162fbf0",
+      "playerId": 459,
+      "historyId": 1209,
+      "date": "2026-08-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-5892d7d67566",
+      "playerId": 460,
+      "historyId": 1210,
+      "date": "2026-06-07",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-4c0b6e96ab31",
+      "playerId": 461,
+      "historyId": 1211,
+      "date": "2025-10-25",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-ee05895e5015",
+      "playerId": 461,
+      "historyId": 1212,
+      "date": "2026-08-09",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-a8928162fbf0",
+      "playerId": 462,
+      "historyId": 1213,
+      "date": "2026-08-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-0d7846f25681",
+      "playerId": 463,
+      "historyId": 1214,
+      "date": "2025-05-11",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-4c0b6e96ab31",
+      "playerId": 463,
+      "historyId": 1215,
+      "date": "2025-10-25",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-6237bd45920a",
+      "playerId": 464,
+      "historyId": 1216,
+      "date": "2025-10-18",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-779e0a426522",
+      "playerId": 464,
+      "historyId": 1217,
+      "date": "2025-12-13",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-b736dd398725",
+      "playerId": 464,
+      "historyId": 1218,
+      "date": "2026-03-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-7c0f4a33b3fe",
+      "playerId": 465,
+      "historyId": 1219,
+      "date": "2025-03-29",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-a8928162fbf0",
+      "playerId": 466,
+      "historyId": 1220,
+      "date": "2026-08-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-779e0a426522",
+      "playerId": 467,
+      "historyId": 1221,
+      "date": "2025-12-13",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-40a4206c6c8a",
+      "playerId": 467,
+      "historyId": 1222,
+      "date": "2026-03-06",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-ee05895e5015",
+      "playerId": 467,
+      "historyId": 1223,
+      "date": "2026-08-09",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-a8928162fbf0",
+      "playerId": 467,
+      "historyId": 1224,
+      "date": "2026-08-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-d035c8032886",
+      "playerId": 468,
+      "historyId": 1225,
+      "date": "2025-06-02",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 468,
+      "historyId": 1226,
+      "date": "2026-06-20",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 468,
+      "historyId": 1227,
+      "date": "2026-06-21",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-ee05895e5015",
+      "playerId": 468,
+      "historyId": 1228,
+      "date": "2026-08-09",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-40a4206c6c8a",
+      "playerId": 469,
+      "historyId": 1229,
+      "date": "2026-03-06",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-7c0f4a33b3fe",
+      "playerId": 470,
+      "historyId": 1230,
+      "date": "2025-03-29",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-b5f542071395",
+      "playerId": 471,
+      "historyId": 1231,
+      "date": "2024-10-01",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-51522bad862d",
+      "playerId": 472,
+      "historyId": 1232,
+      "date": "2023-12-17",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-018eb124967e",
+      "playerId": 472,
+      "historyId": 1233,
+      "date": "2024-05-19",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-3447d53fcb27",
+      "playerId": 472,
+      "historyId": 1234,
+      "date": "2024-12-08",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-4d54cfbc60c2",
+      "playerId": 472,
+      "historyId": 1235,
+      "date": "2025-12-07",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-71adf2731657",
+      "playerId": 473,
+      "historyId": 1236,
+      "date": "2025-04-05",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-34b9e2e0b206",
+      "playerId": 474,
+      "historyId": 1237,
+      "date": "2024-12-21",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-195f1ceba725",
+      "playerId": 475,
+      "historyId": 1238,
+      "date": "2026-05-01",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-51522bad862d",
+      "playerId": 476,
+      "historyId": 1239,
+      "date": "2023-12-17",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-3447d53fcb27",
+      "playerId": 476,
+      "historyId": 1240,
+      "date": "2024-12-08",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-cad0d7489a27",
+      "playerId": 476,
+      "historyId": 1241,
+      "date": "2026-05-17",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-9fe8121f913b",
+      "playerId": 478,
+      "historyId": 1243,
+      "date": "2025-07-05",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-195f1ceba725",
+      "playerId": 479,
+      "historyId": 1244,
+      "date": "2026-05-01",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-dc933323d635",
+      "playerId": 480,
+      "historyId": 1245,
+      "date": "2025-08-16",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-10bd952a69b2",
+      "playerId": 481,
+      "historyId": 1246,
+      "date": "2024-08-24",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-40a4206c6c8a",
+      "playerId": 482,
+      "historyId": 1247,
+      "date": "2026-03-06",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-34b9e2e0b206",
+      "playerId": 484,
+      "historyId": 1249,
+      "date": "2024-12-21",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-7c0f4a33b3fe",
+      "playerId": 484,
+      "historyId": 1250,
+      "date": "2025-03-29",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-6237bd45920a",
+      "playerId": 484,
+      "historyId": 1251,
+      "date": "2025-10-18",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-779e0a426522",
+      "playerId": 484,
+      "historyId": 1252,
+      "date": "2025-12-13",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-b736dd398725",
+      "playerId": 484,
+      "historyId": 1253,
+      "date": "2026-03-22",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-a8928162fbf0",
+      "playerId": 484,
+      "historyId": 1254,
+      "date": "2026-08-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-6237bd45920a",
+      "playerId": 485,
+      "historyId": 1255,
+      "date": "2025-10-18",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-e8c4c53e8ebe",
+      "playerId": 486,
+      "historyId": 1256,
+      "date": "2021-10-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-d0da77763813",
+      "playerId": 486,
+      "historyId": 1257,
+      "date": "2023-10-04",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-5b6910c4f246",
+      "playerId": 487,
+      "historyId": 1258,
+      "date": "2025-06-22",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-cad0d7489a27",
+      "playerId": 487,
+      "historyId": 1259,
+      "date": "2026-05-17",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-f847709ee5e9",
+      "playerId": 488,
+      "historyId": 1260,
+      "date": "2023-09-17",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-0d7846f25681",
+      "playerId": 489,
+      "historyId": 1261,
+      "date": "2025-05-11",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-d035c8032886",
+      "playerId": 489,
+      "historyId": 1262,
+      "date": "2025-06-02",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-d035c8032886",
+      "playerId": 490,
+      "historyId": 1263,
+      "date": "2025-06-01",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-13f1bb792278",
+      "playerId": 491,
+      "historyId": 1264,
+      "date": "2025-08-02",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-52b65d483739",
+      "playerId": 492,
+      "historyId": 1265,
+      "date": "2024-06-09",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-779e0a426522",
+      "playerId": 492,
+      "historyId": 1266,
+      "date": "2025-12-13",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-4daa5a31fc58",
+      "playerId": 493,
+      "historyId": 1267,
+      "date": "2023-08-05",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-10bd952a69b2",
+      "playerId": 493,
+      "historyId": 1268,
+      "date": "2024-08-24",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-5b6910c4f246",
+      "playerId": 493,
+      "historyId": 1269,
+      "date": "2025-06-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-40a4206c6c8a",
+      "playerId": 494,
+      "historyId": 1270,
+      "date": "2026-03-06",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-d035c8032886",
+      "playerId": 495,
+      "historyId": 1271,
+      "date": "2025-06-02",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 496,
+      "historyId": 1272,
+      "date": "2026-06-20",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-ee05895e5015",
+      "playerId": 497,
+      "historyId": 1273,
+      "date": "2026-08-09",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-b736dd398725",
+      "playerId": 498,
+      "historyId": 1274,
+      "date": "2026-03-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-7c0f4a33b3fe",
+      "playerId": 499,
+      "historyId": 1275,
+      "date": "2025-03-29",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-51522bad862d",
+      "playerId": 500,
+      "historyId": 1276,
+      "date": "2023-12-17",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-4d54cfbc60c2",
+      "playerId": 500,
+      "historyId": 1277,
+      "date": "2025-12-07",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-4c0b6e96ab31",
+      "playerId": 501,
+      "historyId": 1278,
+      "date": "2025-10-25",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-b736dd398725",
+      "playerId": 501,
+      "historyId": 1279,
+      "date": "2026-03-22",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 501,
+      "historyId": 1280,
+      "date": "2026-06-20",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 501,
+      "historyId": 1281,
+      "date": "2026-06-21",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-27aa161eaff7",
+      "playerId": 502,
+      "historyId": 1282,
+      "date": "2026-04-27",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-d035c8032886",
+      "playerId": 503,
+      "historyId": 1283,
+      "date": "2025-06-01",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 503,
+      "historyId": 1284,
+      "date": "2026-06-20",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 503,
+      "historyId": 1285,
+      "date": "2026-06-21",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-95a8ef104ee0",
+      "playerId": 503,
+      "historyId": 1286,
+      "date": "2026-08-08",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-13f1bb792278",
+      "playerId": 504,
+      "historyId": 1287,
+      "date": "2025-08-02",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 505,
+      "historyId": 1288,
+      "date": "2026-06-20",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 505,
+      "historyId": 1289,
+      "date": "2026-06-21",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-95a8ef104ee0",
+      "playerId": 505,
+      "historyId": 1290,
+      "date": "2026-08-08",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-27aa161eaff7",
+      "playerId": 506,
+      "historyId": 1291,
+      "date": "2026-04-27",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-5892d7d67566",
+      "playerId": 507,
+      "historyId": 1292,
+      "date": "2026-06-07",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-34b9e2e0b206",
+      "playerId": 508,
+      "historyId": 1293,
+      "date": "2024-12-21",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-0d7846f25681",
+      "playerId": 509,
+      "historyId": 1294,
+      "date": "2025-05-11",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-4c0b6e96ab31",
+      "playerId": 510,
+      "historyId": 1295,
+      "date": "2025-10-25",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-e8c4c53e8ebe",
+      "playerId": 511,
+      "historyId": 1296,
+      "date": "2021-10-04",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-018eb124967e",
+      "playerId": 512,
+      "historyId": 1297,
+      "date": "2024-05-19",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-4d54cfbc60c2",
+      "playerId": 512,
+      "historyId": 1298,
+      "date": "2025-12-07",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-3b3482fcc3f1",
+      "playerId": 513,
+      "historyId": 1299,
+      "date": "2024-11-30",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-d035c8032886",
+      "playerId": 513,
+      "historyId": 1300,
+      "date": "2025-06-02",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-34b9e2e0b206",
+      "playerId": 514,
+      "historyId": 1301,
+      "date": "2024-12-21",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-ee74b910503e",
+      "playerId": 515,
+      "historyId": 1302,
+      "date": "2025-08-31",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-62f5c0433a78",
+      "playerId": 516,
+      "historyId": 1303,
+      "date": "2024-07-06",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-2900d0509559",
+      "playerId": 516,
+      "historyId": 1304,
+      "date": "2024-08-10",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-27aa161eaff7",
+      "playerId": 517,
+      "historyId": 1305,
+      "date": "2026-04-27",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-779e0a426522",
+      "playerId": 518,
+      "historyId": 1306,
+      "date": "2025-12-13",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-b736dd398725",
+      "playerId": 518,
+      "historyId": 1307,
+      "date": "2026-03-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-b736dd398725",
+      "playerId": 519,
+      "historyId": 1308,
+      "date": "2026-03-22",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-a8928162fbf0",
+      "playerId": 519,
+      "historyId": 1309,
+      "date": "2026-08-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-4f108b272db3",
+      "playerId": 520,
+      "historyId": 1310,
+      "date": "2025-03-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-4c0b6e96ab31",
+      "playerId": 521,
+      "historyId": 1311,
+      "date": "2025-10-25",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 521,
+      "historyId": 1312,
+      "date": "2026-06-20",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 521,
+      "historyId": 1313,
+      "date": "2026-06-21",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-ee05895e5015",
+      "playerId": 521,
+      "historyId": 1314,
+      "date": "2026-08-09",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-e8c4c53e8ebe",
+      "playerId": 522,
+      "historyId": 1315,
+      "date": "2021-10-04",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-52b65d483739",
+      "playerId": 522,
+      "historyId": 1316,
+      "date": "2024-06-09",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-018eb124967e",
+      "playerId": 523,
+      "historyId": 1317,
+      "date": "2024-05-19",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-71adf2731657",
+      "playerId": 523,
+      "historyId": 1318,
+      "date": "2025-04-05",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-ee74b910503e",
+      "playerId": 523,
+      "historyId": 1319,
+      "date": "2025-08-31",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-b736dd398725",
+      "playerId": 524,
+      "historyId": 1320,
+      "date": "2026-03-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-2900d0509559",
+      "playerId": 525,
+      "historyId": 1321,
+      "date": "2024-08-10",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-34b9e2e0b206",
+      "playerId": 526,
+      "historyId": 1322,
+      "date": "2024-12-21",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-ee74b910503e",
+      "playerId": 527,
+      "historyId": 1323,
+      "date": "2025-08-31",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-4f108b272db3",
+      "playerId": 528,
+      "historyId": 1324,
+      "date": "2025-03-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-9fe8121f913b",
+      "playerId": 529,
+      "historyId": 1325,
+      "date": "2025-07-05",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-dc933323d635",
+      "playerId": 530,
+      "historyId": 1326,
+      "date": "2025-08-16",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-4c0b6e96ab31",
+      "playerId": 530,
+      "historyId": 1327,
+      "date": "2025-10-25",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-20660e5eeb1b",
+      "playerId": 531,
+      "historyId": 1328,
+      "date": "2023-09-30",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-b736dd398725",
+      "playerId": 532,
+      "historyId": 1329,
+      "date": "2026-03-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-9fe8121f913b",
+      "playerId": 533,
+      "historyId": 1330,
+      "date": "2025-07-05",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-51522bad862d",
+      "playerId": 534,
+      "historyId": 1331,
+      "date": "2023-12-17",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-3447d53fcb27",
+      "playerId": 534,
+      "historyId": 1332,
+      "date": "2024-12-08",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-13f1bb792278",
+      "playerId": 535,
+      "historyId": 1333,
+      "date": "2025-08-02",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-7ba9650601f4",
+      "playerId": 536,
+      "historyId": 1334,
+      "date": "2022-11-19",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-4f108b272db3",
+      "playerId": 536,
+      "historyId": 1335,
+      "date": "2025-03-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-779e0a426522",
+      "playerId": 537,
+      "historyId": 1336,
+      "date": "2025-12-13",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-d0da77763813",
+      "playerId": 538,
+      "historyId": 1337,
+      "date": "2023-10-04",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-779e0a426522",
+      "playerId": 539,
+      "historyId": 1338,
+      "date": "2025-12-13",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 539,
+      "historyId": 1339,
+      "date": "2026-06-20",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 539,
+      "historyId": 1340,
+      "date": "2026-06-21",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-4f108b272db3",
+      "playerId": 540,
+      "historyId": 1341,
+      "date": "2025-03-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-52b65d483739",
+      "playerId": 541,
+      "historyId": 1342,
+      "date": "2024-06-09",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-195f1ceba725",
+      "playerId": 542,
+      "historyId": 1343,
+      "date": "2026-05-01",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-0fc3e726ebd5",
+      "playerId": 543,
+      "historyId": 1344,
+      "date": "2024-04-05",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-62f5c0433a78",
+      "playerId": 543,
+      "historyId": 1345,
+      "date": "2024-07-06",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-195f1ceba725",
+      "playerId": 544,
+      "historyId": 1346,
+      "date": "2026-05-01",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-779e0a426522",
+      "playerId": 545,
+      "historyId": 1347,
+      "date": "2025-12-13",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-cad0d7489a27",
+      "playerId": 546,
+      "historyId": 1348,
+      "date": "2026-05-17",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-a8928162fbf0",
+      "playerId": 547,
+      "historyId": 1349,
+      "date": "2026-08-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-b736dd398725",
+      "playerId": 548,
+      "historyId": 1350,
+      "date": "2026-03-22",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-95a8ef104ee0",
+      "playerId": 548,
+      "historyId": 1351,
+      "date": "2026-08-08",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-5892d7d67566",
+      "playerId": 549,
+      "historyId": 1352,
+      "date": "2026-06-07",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-d0da77763813",
+      "playerId": 550,
+      "historyId": 1353,
+      "date": "2023-10-04",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-9fe8121f913b",
+      "playerId": 551,
+      "historyId": 1354,
+      "date": "2025-07-05",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 551,
+      "historyId": 1355,
+      "date": "2026-06-20",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-ee05895e5015",
+      "playerId": 552,
+      "historyId": 1356,
+      "date": "2026-08-09",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-779e0a426522",
+      "playerId": 553,
+      "historyId": 1357,
+      "date": "2025-12-13",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-a8d8cca55cf8",
+      "playerId": 554,
+      "historyId": 1358,
+      "date": "2019-10-04",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-195f1ceba725",
+      "playerId": 555,
+      "historyId": 1359,
+      "date": "2026-05-01",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-ee74b910503e",
+      "playerId": 556,
+      "historyId": 1360,
+      "date": "2025-08-31",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-d035c8032886",
+      "playerId": 557,
+      "historyId": 1361,
+      "date": "2025-06-02",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-95a8ef104ee0",
+      "playerId": 558,
+      "historyId": 1362,
+      "date": "2026-08-08",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-195f1ceba725",
+      "playerId": 559,
+      "historyId": 1363,
+      "date": "2026-05-01",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-40a4206c6c8a",
+      "playerId": 560,
+      "historyId": 1364,
+      "date": "2026-03-06",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-95a8ef104ee0",
+      "playerId": 561,
+      "historyId": 1365,
+      "date": "2026-08-08",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-52b65d483739",
+      "playerId": 562,
+      "historyId": 1366,
+      "date": "2024-06-09",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-d035c8032886",
+      "playerId": 562,
+      "historyId": 1367,
+      "date": "2025-06-01",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-5892d7d67566",
+      "playerId": 563,
+      "historyId": 1368,
+      "date": "2026-06-07",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-1be716e06a3a",
+      "playerId": 565,
+      "historyId": 1370,
+      "date": "2020-10-04",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-1be716e06a3a",
+      "playerId": 566,
+      "historyId": 1371,
+      "date": "2020-10-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-d0da77763813",
+      "playerId": 566,
+      "historyId": 1372,
+      "date": "2023-10-04",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-195f1ceba725",
+      "playerId": 567,
+      "historyId": 1373,
+      "date": "2026-05-01",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-34b9e2e0b206",
+      "playerId": 568,
+      "historyId": 1374,
+      "date": "2024-12-21",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-13f1bb792278",
+      "playerId": 571,
+      "historyId": 1377,
+      "date": "2025-08-02",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-ee74b910503e",
+      "playerId": 572,
+      "historyId": 1378,
+      "date": "2025-08-31",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-4c0b6e96ab31",
+      "playerId": 573,
+      "historyId": 1379,
+      "date": "2025-10-25",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-ee05895e5015",
+      "playerId": 573,
+      "historyId": 1380,
+      "date": "2026-08-09",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-cad0d7489a27",
+      "playerId": 575,
+      "historyId": 1382,
+      "date": "2026-05-17",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-b736dd398725",
+      "playerId": 577,
+      "historyId": 1384,
+      "date": "2026-03-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-b736dd398725",
+      "playerId": 578,
+      "historyId": 1385,
+      "date": "2026-03-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-71adf2731657",
+      "playerId": 580,
+      "historyId": 1387,
+      "date": "2025-04-05",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-195f1ceba725",
+      "playerId": 581,
+      "historyId": 1388,
+      "date": "2026-05-01",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-262f5d3ab8e8",
+      "playerId": 582,
+      "historyId": 1389,
+      "date": "2024-06-10",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-a8928162fbf0",
+      "playerId": 583,
+      "historyId": 1390,
+      "date": "2026-08-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-1be716e06a3a",
+      "playerId": 584,
+      "historyId": 1391,
+      "date": "2020-10-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-e8c4c53e8ebe",
+      "playerId": 584,
+      "historyId": 1392,
+      "date": "2021-10-04",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-d0da77763813",
+      "playerId": 584,
+      "historyId": 1393,
+      "date": "2023-10-04",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-dc933323d635",
+      "playerId": 584,
+      "historyId": 1394,
+      "date": "2025-08-16",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-ee74b910503e",
+      "playerId": 585,
+      "historyId": 1395,
+      "date": "2025-08-31",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-62f5c0433a78",
+      "playerId": 586,
+      "historyId": 1396,
+      "date": "2024-07-06",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-2900d0509559",
+      "playerId": 586,
+      "historyId": 1397,
+      "date": "2024-08-10",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-27aa161eaff7",
+      "playerId": 587,
+      "historyId": 1398,
+      "date": "2026-04-27",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-b736dd398725",
+      "playerId": 588,
+      "historyId": 1399,
+      "date": "2026-03-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-4c0b6e96ab31",
+      "playerId": 589,
+      "historyId": 1400,
+      "date": "2025-10-25",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-a8928162fbf0",
+      "playerId": 590,
+      "historyId": 1401,
+      "date": "2026-08-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-4f108b272db3",
+      "playerId": 591,
+      "historyId": 1402,
+      "date": "2025-03-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-6237bd45920a",
+      "playerId": 592,
+      "historyId": 1403,
+      "date": "2025-10-18",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-dc933323d635",
+      "playerId": 593,
+      "historyId": 1404,
+      "date": "2025-08-16",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-20660e5eeb1b",
+      "playerId": 594,
+      "historyId": 1405,
+      "date": "2023-09-30",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-20660e5eeb1b",
+      "playerId": 595,
+      "historyId": 1406,
+      "date": "2023-09-30",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-195f1ceba725",
+      "playerId": 596,
+      "historyId": 1407,
+      "date": "2026-05-01",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-dc933323d635",
+      "playerId": 597,
+      "historyId": 1408,
+      "date": "2025-08-16",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-779e0a426522",
+      "playerId": 597,
+      "historyId": 1409,
+      "date": "2025-12-13",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-195f1ceba725",
+      "playerId": 599,
+      "historyId": 1411,
+      "date": "2026-05-01",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 600,
+      "historyId": 1412,
+      "date": "2026-06-20",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-65a3898ec0dd",
+      "playerId": 600,
+      "historyId": 1413,
+      "date": "2026-06-21",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-4f108b272db3",
+      "playerId": 602,
+      "historyId": 1415,
+      "date": "2025-03-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-d035c8032886",
+      "playerId": 602,
+      "historyId": 1416,
+      "date": "2025-06-02",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-13f1bb792278",
+      "playerId": 602,
+      "historyId": 1417,
+      "date": "2025-08-02",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-cad0d7489a27",
+      "playerId": 603,
+      "historyId": 1418,
+      "date": "2026-05-17",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-ee05895e5015",
+      "playerId": 604,
+      "historyId": 1419,
+      "date": "2026-08-09",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-4c0b6e96ab31",
+      "playerId": 605,
+      "historyId": 1420,
+      "date": "2025-10-25",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-ee05895e5015",
+      "playerId": 605,
+      "historyId": 1421,
+      "date": "2026-08-09",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-cad0d7489a27",
+      "playerId": 608,
+      "historyId": 1424,
+      "date": "2026-05-17",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-6237bd45920a",
+      "playerId": 609,
+      "historyId": 1425,
+      "date": "2025-10-18",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-5b6910c4f246",
+      "playerId": 610,
+      "historyId": 1426,
+      "date": "2025-06-22",
+      "method": "cohort",
+      "source": {
+        "label": "TXT 同一天数的赛事批次对应"
+      }
+    },
+    {
+      "eventId": "event-4d54cfbc60c2",
+      "playerId": 610,
+      "historyId": 1427,
+      "date": "2025-12-07",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-20660e5eeb1b",
+      "playerId": 612,
+      "historyId": 1429,
+      "date": "2023-09-30",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-cad0d7489a27",
+      "playerId": 613,
+      "historyId": 1430,
+      "date": "2026-05-17",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-a8928162fbf0",
+      "playerId": 614,
+      "historyId": 1431,
+      "date": "2026-08-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-d0da77763813",
+      "playerId": 615,
+      "historyId": 1432,
+      "date": "2023-10-04",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-1be716e06a3a",
+      "playerId": 616,
+      "historyId": 1433,
+      "date": "2020-10-04",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-262f5d3ab8e8",
+      "playerId": 617,
+      "historyId": 1434,
+      "date": "2024-06-10",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-4f108b272db3",
+      "playerId": 618,
+      "historyId": 1435,
+      "date": "2025-03-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-ee05895e5015",
+      "playerId": 620,
+      "historyId": 1437,
+      "date": "2026-08-09",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-4f108b272db3",
+      "playerId": 621,
+      "historyId": 1438,
+      "date": "2025-03-22",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-4d54cfbc60c2",
+      "playerId": 622,
+      "historyId": 1439,
+      "date": "2025-12-07",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-95a8ef104ee0",
+      "playerId": 623,
+      "historyId": 1440,
+      "date": "2026-08-08",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-a8d8cca55cf8",
+      "playerId": 626,
+      "historyId": 1443,
+      "date": "2019-10-04",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-4d54cfbc60c2",
+      "playerId": 627,
+      "historyId": 1444,
+      "date": "2025-12-07",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签与历史天数对应"
+      }
+    }
+  ]
 }

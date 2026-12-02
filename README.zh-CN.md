@@ -183,7 +183,7 @@ Pull Request 自动运行 `.github/workflows/checks.yml`；推送 `main` 后，�
 
 ## TODO
 
-P1 正在 `feat/event-rating-links` 分支开发：已实现赛事资料页、曲线悬停／点按查看和获奖关联展示，已整理现有荣誉中的全部 61 个赛事／组别条目；精确日期与等级分对应关系仍待核对。维护与录入流程见 [赛事资料说明](docs/event-data.md)。按当前安排先推进 P1，P2 暂缓；生产站点继续由 `main` 发布。
+P1 在 `feat/event-rating-links` 分支开发：已核对本地 TXT 的赛事标签与历史天数，将全部 61 个荣誉赛事／组别归并为 54 届，另补入香港邀请赛，共 55 届；725 条关联覆盖 724 个历史点。选手页仅在曲线悬停／点按显示赛事与获奖，赛事页使用纵向时间轴，支持系列和年份筛选。见 [逐场核对表](docs/event-date-audit.md) 和 [维护说明](docs/event-data.md)。独立的历史大事件／活动仍待后续整理，生产站点继续由 `main` 发布。
 
 <!-- TODO: 补充维护者名称与联系方式。 -->
 <!-- TODO: 补充贡献说明，或链接至 CONTRIBUTING.md。 -->

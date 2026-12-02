@@ -1,0 +1,71 @@
+import copy
+import unittest
+from datetime import date
+
+from migrate_old_data import ANCHOR_DATE
+from reconcile_events import reconcile
+
+
+def fixture():
+    days = (ANCHOR_DATE - date(2025, 5, 2)).days
+    raw = {'Rank': [{'姓名': '甲', '地区': '上海', '昵称': '', 'elo分': '500', 'Elo峰值': '500',
+                     '历史数据': f'{days},500', '更新时间': '2025年·测试赛', '峰值时间': '', '冠军': '2025年·测试赛·木枪'},
+                    {'姓名': '乙', '地区': '上海', '昵称': '', 'elo分': '400', 'Elo峰值': '400',
+                     '历史数据': f'{days},400', '更新时间': '', '峰值时间': ''}]}
+    snapshot = {'players': [{'id': 1, 'name': '甲', 'region': '上海'}, {'id': 2, 'name': '乙', 'region': '上海'}],
+                'elo_history': [{'id': 10, 'player_id': 1, 'date': '2025-05-02', 'new_elo': 500},
+                                {'id': 11, 'player_id': 2, 'date': '2025-05-02', 'new_elo': 400}]}
+    decisions = {'events': [{'id': 'cup', 'title': '2025年·测试赛', 'labels': ['2025年·测试赛'],
+                             'awardTitles': ['2025年·测试赛·木枪'], 'ratingDates': ['2025-05-02']}]}
+    return raw, snapshot, decisions
+
+
+class EventReconciliationTests(unittest.TestCase):
+    def test_unique_day_cohort_includes_non_winners(self):
+        catalog, report = reconcile(*fixture())
+        self.assertEqual([x['playerId'] for x in catalog['ratingLinks']], [1, 2])
+        self.assertEqual(catalog['ratingLinks'][0]['method'], 'label')
+        self.assertEqual(catalog['ratingLinks'][1]['method'], 'cohort')
+        self.assertEqual(report['summary']['linkedHistoryPoints'], 2)
+
+    def test_shared_date_does_not_assign_every_player_to_every_event(self):
+        raw, snapshot, decisions = fixture()
+        other = copy.deepcopy(decisions['events'][0])
+        other.update(id='other', title='2025年·另一赛', labels=['2025年·另一赛'], awardTitles=['2025年·另一赛'])
+        decisions['events'].append(other)
+        catalog, report = reconcile(raw, snapshot, decisions)
+        self.assertEqual([(x['playerId'], x['eventId']) for x in catalog['ratingLinks']], [(1, 'cup')])
+        self.assertEqual(len(report['unmatchedHistory']), 1)
+
+    def test_missing_day_keeps_award_without_inventing_history(self):
+        raw, snapshot, decisions = fixture()
+        decisions['events'][0]['ratingDates'] = ['2025-05-03']
+        catalog, report = reconcile(raw, snapshot, decisions)
+        self.assertEqual(catalog['ratingLinks'], [])
+        self.assertEqual(len(report['missingAwardHistory']), 1)
+        self.assertEqual(len(report['anomalies']), 1)
+
+    def test_changed_score_or_ambiguous_identity_stops_generation(self):
+        raw, snapshot, decisions = fixture()
+        snapshot['elo_history'][0]['new_elo'] = 501
+        with self.assertRaisesRegex(ValueError, '历史不一致'):
+            reconcile(raw, snapshot, decisions)
+        raw, snapshot, decisions = fixture()
+        snapshot['players'].append({'id': 3, 'name': '甲', 'region': '上海'})
+        with self.assertRaisesRegex(ValueError, '身份不是唯一'):
+            reconcile(raw, snapshot, decisions)
+
+    def test_multiday_event_keeps_each_real_record_and_detects_stale_labels(self):
+        raw, snapshot, decisions = fixture()
+        days = (ANCHOR_DATE - date(2025, 5, 3)).days
+        raw['Rank'][0]['历史数据'] += f';{days},510'
+        snapshot['elo_history'].append({'id': 12, 'player_id': 1, 'date': '2025-05-03', 'new_elo': 510})
+        decisions['events'][0]['ratingDates'].append('2025-05-03')
+        catalog, report = reconcile(raw, snapshot, decisions)
+        self.assertEqual(catalog['events'][0]['endDate'], '2025-05-03')
+        self.assertEqual(len(catalog['ratingLinks']), 3)
+        self.assertEqual(report['anomalies'], [])
+
+
+if __name__ == '__main__':
+    unittest.main()
