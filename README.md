@@ -9,7 +9,7 @@ An Elo-based rating and leaderboard website for traditional spear (大枪) compe
 
 ## Highlights
 
-- **Rating leaderboard** — sort by Elo or activity and view region, grade, and rank movement. Published data is fetched on page entry.
+- **Rating leaderboard** — sort by Elo or activity and view region, grade, and rank movement. Published data loads on page entry, with a brief in-memory cache for repeat visits.
 - **Player profiles** — view team information, achievements, biography, peak rating, and Elo history charts.
 - **Rating guide** — explains the Elo calculation model and the meaning of leaderboard indicators.
 - **Responsive interface** — works across desktop and mobile layouts, with a light/dark theme toggle.
@@ -91,6 +91,13 @@ The tracked `.env.production` contains only public browser settings, preserving 
 
 See [database maintenance](supabase/README.md) for observed table fields, read-only audits, additive constraints, and permission verification. The constraints and public read permissions were applied and verified on 2026-12-02 with all existing records preserved. A secret Data API key cannot substitute for the `SUPABASE_DB_URL` needed for SQL access.
 
+The browser uses the PostgREST query client, without the unused auth, storage,
+and realtime clients. Independent profile queries run in parallel. Successful
+ranking pages, profiles, and chart date bounds are cached in memory for 60 seconds
+(at most 40 entries); failures and canceled requests are not cached. Reloading
+the page clears this cache. The homepage uses native navigation and loads table
+and chart components only on the routes that need them.
+
 ## Historical data maintenance
 
 `python_files/migrate_old_data.py` imports incremental changes while retaining player IDs. Routine updates do not require resetting the database.
@@ -164,7 +171,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Unit tests cover request races, retries, and public configuration. SQL tests use embedded PostgreSQL to verify constraints, rollback, and role permissions. Browser tests build production assets and check sorting, scrolling, failures, profile routes, and mobile chart zoom with mocked endpoints. Tests never mutate the live database.
+Unit tests cover request races, retries, cache expiry, parallel profile queries, complete history pagination, and public configuration. SQL tests use embedded PostgreSQL to verify constraints, rollback, and role permissions. Browser tests build production assets and check lightweight homepage loading, theme controls, footer links, cached navigation, sorting, scrolling, failures, profile routes, and mobile chart zoom with mocked endpoints. Tests never mutate the live database.
 
 Pull requests run `.github/workflows/checks.yml`. The `main` deployment runs those checks before building and publishing Pages. Python tests require no credentials or Supabase environment.
 

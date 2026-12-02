@@ -37,6 +37,41 @@ async function fixture(page, handler) {
   })
 }
 
+test('home stays lightweight and exposes accurate footer links and theme controls', async ({ page }) => {
+  const requests = []
+  page.on('request', request => requests.push(request.url()))
+  await fixture(page)
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: /大枪等级分/, level: 1 })).toBeVisible()
+  await expect(page.getByRole('contentinfo')).toContainText('数据随已收录赛事更新')
+  await expect(page.getByRole('link', { name: '项目源码', exact: true })).toHaveAttribute('href', 'https://github.com/JWanli/JWanli.github.io')
+  await expect(page.getByRole('contentinfo')).not.toContainText('Powered by')
+  expect(requests.some(url => /rest\/v1|vendor-echarts|\/assets\/Profile-|\/assets\/Leaderboard-/.test(url))).toBe(false)
+  await page.getByRole('button', { name: '切换到深色模式' }).click()
+  await expect(page.locator('html')).toHaveClass(/dark/)
+  await page.getByRole('button', { name: '切换到浅色模式' }).click()
+  await expect(page.locator('html')).not.toHaveClass(/dark/)
+  await page.screenshot({ path: 'test-results/home-desktop.png', fullPage: true })
+  await page.getByRole('link', { name: '数据与评级说明', exact: true }).click()
+  await expect(page).toHaveURL(/#\/info$/)
+})
+
+test('returning from a profile reuses the recent leaderboard', async ({ page }) => {
+  let rankingReads = 0
+  await fixture(page, async (route, url) => {
+    if (url.pathname.endsWith('/players') && !url.searchParams.has('id')) rankingReads++
+  })
+  await page.goto('/#/rank')
+  await expect(page.locator('.main-name').first()).toHaveText('选手1')
+  const before = rankingReads
+  await page.locator('.main-name').first().click()
+  await expect(page.getByRole('heading', { name: '选手1', exact: true })).toBeVisible()
+  await expect(page.getByRole('navigation', { name: '主导航' }).getByRole('link', { name: '排行榜' })).toHaveAttribute('aria-current', 'page')
+  await page.getByRole('button', { name: '返回排行榜' }).click()
+  await expect(page.locator('.main-name').first()).toHaveText('选手1')
+  expect(rankingReads).toBe(before)
+})
+
 test('ranking load failure can retry and scrolling loads each player once', async ({ page }) => {
   let fail = true
   await fixture(page, async (route, url) => {

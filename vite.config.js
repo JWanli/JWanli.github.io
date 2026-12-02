@@ -18,8 +18,8 @@ export default defineConfig(({ mode }) => {
         output: {
           manualChunks: {
             'vendor-vue': ['vue', 'vue-router'],
-            'vendor-element-plus': ['element-plus', '@element-plus/icons-vue'],
-            'vendor-supabase': ['@supabase/supabase-js'],
+            // Let component code follow the routes that use it. A shared
+            // Element Plus chunk also forces the table into the home page.
             // Keep the chart core reusable; line/tooltip/zoom features stay lazy
             // with Profile. Do not force the full echarts entry into the graph.
             'vendor-echarts': ['echarts/core', 'vue-echarts'],
