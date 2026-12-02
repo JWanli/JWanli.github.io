@@ -1,352 +1,441 @@
+"""Incrementally import daily Elo snapshots. Preview by default; never clear tables."""
+
+import argparse
 import json
 import os
 import re
+import sys
 import time
-from datetime import date, timedelta
-from dotenv import load_dotenv
-from supabase import create_client, Client
+from collections import defaultdict
+from contextlib import contextmanager, nullcontext
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
 
-# === 1. 基础配置 ===
-load_dotenv()
-SUPABASE_URL = os.environ.get("SUPABASE_URL")
-SUPABASE_KEY = os.environ.get("SUPABASE_KEY")
-
-DEFAULT_ELO_FILE = os.path.join(os.path.dirname(__file__), "asset", "elo.txt")
-
-if not SUPABASE_URL or not SUPABASE_KEY:
-    raise RuntimeError("请在 .env 文件中设置 SUPABASE_URL 和 SUPABASE_KEY")
-
-supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
-
-# 锚点日期：2050年1月1日
+SCRIPT_DIR = Path(__file__).resolve().parent
+DEFAULT_ELO_FILE = SCRIPT_DIR / "asset" / "elo.txt"
 ANCHOR_DATE = date(2050, 1, 1)
+TABLES = ("players", "teams", "player_teams", "elo_history")
+HONORS = {"冠军": "champion", "亚军": "runner_up", "季军": "third_place",
+          "四强": "top4", "六强": "top6", "八强": "top8"}
 
-# 断点续传：从第几个选手开始（0 表示从头开始）
-START_FROM_INDEX = 0
+
+def get_supabase():
+    # Offline preview and unit tests need only the Python standard library.
+    from dotenv import load_dotenv
+    from supabase import create_client
+
+    load_dotenv(SCRIPT_DIR / ".env")
+    load_dotenv(SCRIPT_DIR.parent / ".env")
+    url, key = os.environ.get("SUPABASE_URL"), os.environ.get("SUPABASE_KEY")
+    if not url or not key:
+        raise ValueError("请在 .env 中设置 SUPABASE_URL 和 SUPABASE_KEY")
+    return create_client(url, key)
+
 
 def retry_on_failure(func, max_retries=3, delay=2):
-    """
-    带重试的函数执行器
-    """
+    """Only for reads and idempotent updates, never blind insert retries."""
     for attempt in range(max_retries):
         try:
             return func()
-        except Exception as e:
-            if attempt < max_retries - 1:
-                print(f"   ⚠️ 请求失败，{delay}秒后重试 ({attempt + 1}/{max_retries}): {str(e)[:50]}")
-                time.sleep(delay)
-                delay *= 2  # 指数退避
-            else:
-                raise e
+        except Exception:
+            if attempt == max_retries - 1:
+                raise
+            time.sleep(delay)
+            delay *= 2
+
+
+def clean(value):
+    return "" if value is None else str(value).strip()
+
+
+def identity(record):
+    return (clean(record.get("name")), clean(record.get("nick_name")),
+            clean(record.get("region")))
+
+
+def normalize_rank_change(value):
+    value = clean(value)
+    return value if value in ("↑", "↓", "+") else None
+
 
 def convert_days_to_date(days_remaining):
-    """
-    将倒计时天数转换为具体日期
-    公式：2050-01-01 - 剩余天数
-    """
-    try:
-        real_date = ANCHOR_DATE - timedelta(days=int(days_remaining))
-        return real_date.isoformat()
-    except:
-        return None
+    return (ANCHOR_DATE - timedelta(days=int(days_remaining))).isoformat()
 
-# === 2. 数据读取与清洗 ===
+
+def resolve_elo_file(filepath=None):
+    explicit = filepath or os.environ.get("ELO_FILE")
+    if explicit:
+        path = Path(explicit).expanduser()
+    elif DEFAULT_ELO_FILE.is_file():
+        path = DEFAULT_ELO_FILE
+    else:
+        candidates = sorted((SCRIPT_DIR / "asset").glob("elo_*.txt"))
+        if len(candidates) != 1:
+            raise ValueError("请用 --file 或 ELO_FILE 指定数据文件；未找到唯一的 elo_*.txt")
+        path = candidates[0]
+    if not path.is_file():
+        raise ValueError(f"数据文件不存在：{path}")
+    return path
+
+
+def convert_js_to_json(text):
+    """Convert quoted JS strings; preserve escaped apostrophes and URLs."""
+    result, i = [], 0
+    while i < len(text):
+        if text.startswith("//", i):
+            end = text.find("\n", i)
+            i = len(text) if end < 0 else end
+        elif text[i] in ("'", '"'):
+            quote, chars = text[i], []
+            i += 1
+            while i < len(text) and text[i] != quote:
+                if text[i] == "\\" and i + 1 < len(text):
+                    escaped = text[i + 1]
+                    if escaped == "'":
+                        chars.append("'")
+                    else:
+                        length = 6 if escaped == "u" else 2
+                        chars.append(json.loads('"' + text[i:i + length] + '"'))
+                        i += length - 2
+                    i += 2
+                else:
+                    chars.append(text[i])
+                    i += 1
+            if i == len(text):
+                raise ValueError("数据文件包含未闭合的字符串")
+            result.append(json.dumps("".join(chars), ensure_ascii=False))
+            i += 1
+        else:
+            result.append(text[i])
+            i += 1
+    return "".join(result)
+
 
 def load_elo_txt(filepath=None):
-    """
-    读取 elo.txt 文件，去掉 JS 的定义头和注释，解析为 Python 对象
-    """
-    filepath = filepath or os.environ.get("ELO_FILE") or DEFAULT_ELO_FILE
-    with open(filepath, "r", encoding="utf-8") as f:
-        content = f.read()
-    
-    json_str = content.strip()
-    
-    # 1. 去掉 "const eloData =" 头部
-    if json_str.startswith("const eloData ="):
-        json_str = json_str.replace("const eloData =", "", 1)
-    
-    # 2. 去掉结尾分号
-    if json_str.endswith(";"):
-        json_str = json_str[:-1]
-    
-    # 3. 移除 JavaScript 单行注释 (// ...)
-    # 注意：要小心不要误删字符串内的 // (如 URL)
-    # 这里用简单方式：删除行首或逗号后的注释行
-    lines = json_str.split('\n')
-    cleaned_lines = []
-    for line in lines:
-        stripped = line.strip()
-        # 跳过纯注释行
-        if stripped.startswith('//'):
+    text = resolve_elo_file(filepath).read_text(encoding="utf-8-sig").strip()
+    text = re.sub(r"^const\s+eloData\s*=\s*", "", text).rstrip().removesuffix(";")
+    data = json.loads(convert_js_to_json(text))
+    if not isinstance(data, dict) or not isinstance(data.get("Rank"), list) or not data["Rank"]:
+        raise ValueError("数据必须包含非空 Rank 数组")
+    return data
+
+
+def normalize_player(item, row_number):
+    name, nick = clean(item.get("姓名")), clean(item.get("昵称"))
+    if not name and not nick:
+        raise ValueError(f"第 {row_number} 行缺少姓名和昵称")
+    payload = {"name": name or nick, "nick_name": nick or None,
+               "region": clean(item.get("地区")) or None}
+    for source, field, default in [("elo分", "current_elo", 0), ("Elo峰值", "max_elo", 0),
+                                   ("挂件", "grade", -1), ("活跃度", "activity", 0)]:
+        if source not in item and field == "current_elo":
+            raise ValueError(f"第 {row_number} 行缺少 elo分")
+        if source in item:
+            raw = clean(item[source]).removesuffix("%")
+            payload[field] = int(raw) if raw else default
+    if "activity" in payload and not 0 <= payload["activity"] <= 100:
+        raise ValueError(f"第 {row_number} 行活跃度必须在 0–100 之间")
+    if "升降" in item:
+        payload["rank_change"] = normalize_rank_change(item["升降"])
+    honors = {field: list(dict.fromkeys(clean(x) for x in clean(item[source]).splitlines() if clean(x)))
+              for source, field in HONORS.items() if source in item}
+    history = {}
+    for point in clean(item.get("历史数据")).split(";"):
+        if not point.strip():
             continue
-        # 移除行尾注释 (但要避免字符串内的情况，这里简化处理)
-        # 如果行内有 // 且不在引号内，则截断
-        # 简单处理：只处理明显的行尾注释
-        cleaned_lines.append(line)
-    
-    json_str = '\n'.join(cleaned_lines)
-    
-    # 4. 将单引号替换为双引号 (JS 格式 -> JSON 格式)
-    # 使用更安全的方式：只替换作为字符串定界符的单引号
-    json_str = convert_js_to_json(json_str)
-    
-    try:
-        return json.loads(json_str)
-    except json.JSONDecodeError as e:
-        print(f"❌ JSON 解析失败: {e}")
-        # 调试：打印出错位置附近的内容
-        error_pos = e.pos if hasattr(e, 'pos') else 0
-        print(f"   出错位置附近: ...{json_str[max(0,error_pos-50):error_pos+50]}...")
-        exit(1)
-
-def convert_js_to_json(js_str):
-    """
-    将 JavaScript 对象字面量转换为合法的 JSON
-    主要处理：单引号 -> 双引号
-    """
-    result = []
-    in_string = False
-    string_char = None
-    i = 0
-    
-    while i < len(js_str):
-        char = js_str[i]
-        
-        if not in_string:
-            if char == '"' or char == "'":
-                in_string = True
-                string_char = char
-                # 统一转为双引号
-                result.append('"')
-            else:
-                result.append(char)
-        else:
-            # 在字符串内
-            if char == '\\' and i + 1 < len(js_str):
-                # 转义字符，保留
-                next_char = js_str[i + 1]
-                if next_char == string_char:
-                    # \' 或 \" -> 如果是单引号字符串中的 \'，需要转为 \"
-                    if string_char == "'":
-                        result.append('\\"')
-                    else:
-                        result.append('\\"')
-                    i += 2
-                    continue
-                else:
-                    result.append(char)
-            elif char == string_char:
-                # 字符串结束
-                in_string = False
-                string_char = None
-                result.append('"')
-            elif char == '"' and string_char == "'":
-                # 单引号字符串中的双引号需要转义
-                result.append('\\"')
-            else:
-                result.append(char)
-        
-        i += 1
-    
-    return ''.join(result)
-
-# === 3. 核心迁移逻辑 ===
-
-# 缓存 team_name -> team_id，减少数据库查询
-CACHE_TEAMS = {}
-
-def get_or_create_team_id(team_name):
-    team_name = team_name.strip()
-    if not team_name or team_name == '-':
-        return None
-        
-    if team_name in CACHE_TEAMS:
-        return CACHE_TEAMS[team_name]
-    
-    def _query():
-        return supabase.table('teams').select('id').eq('name', team_name).execute()
-    
-    res = retry_on_failure(_query)
-    if res.data:
-        tid = res.data[0]['id']
-    else:
-        # 新建
-        print(f"   ➕ 创建新团体: {team_name}")
-        def _insert():
-            return supabase.table('teams').insert({"name": team_name}).execute()
-        res_ins = retry_on_failure(_insert)
-        tid = res_ins.data[0]['id']
-    
-    CACHE_TEAMS[team_name] = tid
-    return tid
-
-def normalize_rank_change(val):
-    """
-    elo.txt 里的“升降”字段清洗：
-    只接受：↑ / ↓ / +
-    其他（空、未知）写入 NULL
-    """
-    v = (val or "").strip()
-    if v in ("↑", "↓", "+"):
-        return v
-    return None
-
-def migrate():
-    print("🚀 开始迁移历史数据...")
-    
-    data = load_elo_txt()
-    rank_list = data.get("Rank", [])
-    
-    print(f"📄 读取到 {len(rank_list)} 位选手数据。")
-    
-    if START_FROM_INDEX > 0:
-        print(f"⏩ 跳过前 {START_FROM_INDEX} 位选手，从第 {START_FROM_INDEX + 1} 位开始")
-    
-    for idx, item in enumerate(rank_list):
-        # 断点续传：跳过已处理的
-        if idx < START_FROM_INDEX:
-            continue
-            
-        name = item.get("姓名", "").strip()
-        nick = item.get("昵称", "").strip()
-        
-        # 如果姓名和昵称都为空，跳过
-        if not name and not nick: 
-            continue
-        
-        display_name = name if name else nick
-        print(f"🔄 [{idx+1}/{len(rank_list)}] 处理选手: {display_name}")
-        
-        # 添加小延迟，避免请求过快
-        time.sleep(0.1)
-        
         try:
-            # --- A. 准备选手基础信息 ---
-            achievements = {
-                "champion": [x.strip() for x in item.get("冠军", "").split('\n') if x.strip()],
-                "runner_up": [x.strip() for x in item.get("亚军", "").split('\n') if x.strip()],
-                "third_place": [x.strip() for x in item.get("季军", "").split('\n') if x.strip()],
-                "top4": [x.strip() for x in item.get("四强", "").split('\n') if x.strip()],
-                "top6": [x.strip() for x in item.get("六强", "").split('\n') if x.strip()],
-                "top8": [x.strip() for x in item.get("八强", "").split('\n') if x.strip()]
-            }
-            
-            grade_str = item.get("挂件", "-1")
-            try:
-                grade_val = int(grade_str) if grade_str else -1
-            except:
-                grade_val = -1
+            days, score = point.split(",")
+            when, score = convert_days_to_date(days), int(score)
+        except (ValueError, OverflowError) as exc:
+            raise ValueError(f"第 {row_number} 行历史数据格式错误：{point!r}") from exc
+        if when in history and history[when] != score:
+            raise ValueError(f"第 {row_number} 行在 {when} 有多个不同分数，无法确定每日快照")
+        history[when] = score
+    teams = list(dict.fromkeys(clean(x) for x in re.split(r"[、,;，]", clean(item.get("团体")))
+                               if clean(x) and clean(x) != "-"))
+    return {"row": row_number, "payload": payload, "honors": honors,
+            "history": history, "teams": teams}
 
-            activity_str = item.get("活跃度", "0").replace("%", "") 
-            try:
-                activity_val = int(activity_str)
-            except:
-                activity_val = 0 
 
-            # 关键：如果没有姓名，用昵称填充 name 字段
-            actual_name = name if name else nick
+def load_identity_map(path):
+    if not path:
+        return {}
+    entries = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(entries, list):
+        raise ValueError("身份映射必须是 JSON 数组")
+    result = {}
+    for entry in entries:
+        if not isinstance(entry, dict) or not clean(entry.get("name")) or "player_id" not in entry:
+            raise ValueError("每条身份映射必须包含 name 和 player_id")
+        key = identity(entry)
+        if key in result:
+            raise ValueError(f"身份映射重复：{key}")
+        result[key] = entry["player_id"]
+    return result
 
-            # 升降：↑/↓/+ -> 写入 players.rank_change
-            rank_change = normalize_rank_change(item.get("升降"))
 
-            player_data = {
-                "name": actual_name,
-                "nick_name": nick if nick else None,
-                "region": item.get("地区") if item.get("地区") else None,
-                "current_elo": int(item.get("elo分") or 0),
-                "max_elo": int(item.get("Elo峰值") or 0),
-                "bio": None, 
-                "achievements": achievements,
-                "grade": grade_val,
-                "activity": activity_val,
-                "rank_change": rank_change,
-            }
-            
-            # 写入 Player (先查是否存在，增加联合匹配条件以防同名选手被跳过覆盖)
-            def _query_player():
-                return supabase.table('players').select('id') \
-                    .eq('name', actual_name) \
-                    .eq('current_elo', player_data['current_elo']) \
-                    .eq('max_elo', player_data['max_elo']) \
-                    .eq('activity', player_data['activity']) \
-                    .execute()
-            
-            res_p = retry_on_failure(_query_player)
-            
-            if res_p.data:
-                pid = res_p.data[0]['id']
-                def _update_player():
-                    return supabase.table('players').update(player_data).eq('id', pid).execute()
-                retry_on_failure(_update_player)
+def validate_snapshot(snapshot):
+    for table in TABLES:
+        if not isinstance(snapshot.get(table), list):
+            raise ValueError(f"快照缺少表 {table}")
+        ids = [row["id"] for row in snapshot[table]]
+        if len(ids) != len(set(ids)):
+            raise ValueError(f"快照中 {table} 有重复 ID")
+
+
+def build_plan(data, snapshot, identity_map=None, rank_only=False):
+    """Pure preflight: validate every row and identity before any write."""
+    validate_snapshot(snapshot)
+    overrides = identity_map or {}
+    source = [normalize_player(item, i + 1) for i, item in enumerate(data["Rank"])]
+    if rank_only and any("升降" not in item for item in data["Rank"]):
+        raise ValueError("排名变化回填要求每条输入都有升降字段")
+    source_keys = [identity(row["payload"]) for row in source]
+    if len(source_keys) != len(set(source_keys)):
+        raise ValueError("输入文件有重复的姓名＋昵称＋地区，请先核对选手身份")
+    if set(overrides) - set(source_keys):
+        raise ValueError("身份映射中有不属于本次输入的选手，请核对映射文件")
+
+    players = {row["id"]: row for row in snapshot["players"]}
+    exact, by_name, by_nick = defaultdict(list), defaultdict(list), defaultdict(list)
+    for player in players.values():
+        exact[identity(player)].append(player["id"])
+        by_name[clean(player["name"])].append(player["id"])
+        if clean(player.get("nick_name")):
+            by_nick[clean(player["nick_name"])].append(player["id"])
+    teams = defaultdict(list)
+    for team in snapshot["teams"]:
+        teams[clean(team["name"])].append(team["id"])
+    histories = defaultdict(list)
+    for history in snapshot["elo_history"]:
+        histories[history["player_id"]].append(history)
+    links = {(row["player_id"], row["team_id"]) for row in snapshot["player_teams"]}
+    operations, conflicts, claimed, unchanged = [], [], set(), 0
+
+    def add(table, action, values, record_id=None, ref=None):
+        operations.append({"table": table, "action": action, "values": values,
+                           "id": record_id, "ref": ref})
+
+    for row in source:
+        payload = row["payload"].copy()
+        key = identity(payload)
+        candidates = exact[key]
+        pid = None
+        problem = None
+        if key in overrides and overrides[key] is not None:
+            pid = overrides[key]
+            if pid not in players:
+                problem = "映射的 player_id 不存在"
+        elif len(candidates) == 1:
+            pid = candidates[0]
+        elif len(candidates) > 1:
+            problem = "数据库有多个完全相同的身份，请指定 player_id"
+        else:
+            # Also catch a nickname becoming a real name, or the reverse.
+            candidates = sorted(set(by_name[key[0]] + by_nick[key[0]] +
+                                    (by_nick[key[1]] + by_name[key[1]] if key[1] else [])))
+            if candidates and key not in overrides:
+                problem = "存在同名或同昵称选手，请映射 player_id；确认是新人可填 null"
+        if problem is None and pid is not None and pid in claimed:
+            problem = "本次输入的多个选手映射到同一个 player_id"
+        if problem:
+            conflicts.append({"row": row["row"], "identity": key,
+                              "candidate_ids": candidates, "reason": problem})
+            continue
+        if pid is not None:
+            claimed.add(pid)
+        existing = players.get(pid, {})
+        if rank_only:
+            if not existing:
+                conflicts.append({"row": row["row"], "identity": key, "candidate_ids": [],
+                                  "reason": "排名变化回填不能创建选手，请先完成增量导入"})
+            elif existing.get("rank_change") != payload["rank_change"]:
+                add("players", "update", {"rank_change": payload["rank_change"]}, pid)
             else:
-                def _insert_player():
-                    return supabase.table('players').insert(player_data).execute()
-                res_ins = retry_on_failure(_insert_player)
-                pid = res_ins.data[0]['id']
-                
-            # --- B. 处理团体 (Teams) ---
-            team_str = item.get("团体", "")
-            if team_str and team_str != '-':
-                team_names = re.split(r'[、,;，]', team_str)
-                for t_name in team_names:
-                    t_name = t_name.strip()
-                    if not t_name or t_name == '-':
-                        continue
-                    tid = get_or_create_team_id(t_name)
-                    if tid:
-                        try:
-                            def _link_team():
-                                return supabase.table('player_teams').insert({"player_id": pid, "team_id": tid}).execute()
-                            retry_on_failure(_link_team)
-                        except:
-                            pass
-                            
-            # --- C. 处理 Elo 历史 ---
-            hist_str = item.get("历史数据", "")
-            if hist_str:
-                hist_items = hist_str.split(';')
-                history_rows = []
-                
-                for h_item in hist_items:
-                    if ',' not in h_item: 
-                        continue
-                    parts = h_item.split(',')
-                    if len(parts) != 2:
-                        continue
-                    days, score = parts
-                    
-                    match_date = convert_days_to_date(days)
-                    if not match_date: 
-                        continue
-                    
-                    history_rows.append({
-                        "player_id": pid,
-                        "new_elo": int(score),
-                        "date": match_date,
-                        "source": "import", 
-                        "match_id": None
-                    })
-                
-                if history_rows:
-                    history_rows.sort(key=lambda x: x['date'])
-                    
-                    def _insert_history():
-                        return supabase.table('elo_history').insert(history_rows).execute()
-                    retry_on_failure(_insert_history)
-                    
-                    last_active_date = history_rows[-1]['date']
-                    
-                    def _update_last_active():
-                        return supabase.table('players').update({"last_active_date": last_active_date}).eq('id', pid).execute()
-                    retry_on_failure(_update_last_active)
-                    
-        except Exception as e:
-            print(f"   ❌ 处理失败: {e}")
-            print(f"   💡 提示: 修改 START_FROM_INDEX = {idx} 后重新运行可断点续传")
-            raise
-                
-    print("✅ 所有历史数据迁移完成！")
+                unchanged += 1
+            continue
+        existing_history = histories.get(pid, [])
+        last_date = max([clean(existing.get("last_active_date"))] +
+                        [clean(h["date"]) for h in existing_history])
+        incoming_date = max(row["history"], default="")
+        if existing and last_date and (not incoming_date or incoming_date < last_date):
+            conflicts.append({"row": row["row"], "identity": key, "candidate_ids": [pid],
+                              "reason": "输入历史早于数据库（或缺少历史），拒绝回退当前状态"})
+            continue
+
+        imported = defaultdict(list)
+        for h in existing_history:
+            if h.get("source") == "import" and h.get("match_id") is None:
+                imported[h["date"]].append(h)
+        if any(len(imported[when]) > 1 for when in row["history"]):
+            conflicts.append({"row": row["row"], "identity": key, "candidate_ids": [pid],
+                              "reason": "数据库同一日期存在多条导入历史，需先核对，未自动删除"})
+            continue
+
+        # Preserve manual profile fields; merge honors and memberships.
+        honors = dict(existing.get("achievements") or {})
+        for field, values in row["honors"].items():
+            honors[field] = list(dict.fromkeys((honors.get(field) or []) + values))
+        if row["honors"]:
+            payload["achievements"] = honors
+        payload["max_elo"] = max([existing.get("max_elo") or 0, payload.get("max_elo", 0),
+                                  payload["current_elo"]] + list(row["history"].values()))
+        if incoming_date or last_date:
+            payload["last_active_date"] = max(incoming_date, last_date)
+        player_ref = f"player:{row['row']}"
+        player_id = pid if pid is not None else {"$ref": player_ref}
+        if existing:
+            changed = {k: v for k, v in payload.items() if existing.get(k) != v}
+            if changed:
+                add("players", "update", changed, pid)
+            else:
+                unchanged += 1
+        else:
+            add("players", "insert", payload, ref=player_ref)
+
+        for name in row["teams"]:
+            if len(teams[name]) > 1:
+                conflicts.append({"row": row["row"], "identity": key,
+                                  "reason": f"数据库存在同名团体：{name}"})
+                continue
+            if not teams[name]:
+                team_ref = f"team:{len(teams)}"
+                team_id = {"$ref": team_ref}
+                teams[name].append(team_id)
+                add("teams", "insert", {"name": name}, ref=team_ref)
+            team_id = teams[name][0]
+            if isinstance(player_id, dict) or isinstance(team_id, dict) or (pid, team_id) not in links:
+                add("player_teams", "insert", {"player_id": player_id, "team_id": team_id})
+
+        for when, score in sorted(row["history"].items()):
+            if imported[when]:
+                previous = imported[when][0]
+                if previous["new_elo"] != score:
+                    add("elo_history", "update", {"new_elo": score}, previous["id"])
+            else:
+                add("elo_history", "insert", {"player_id": player_id, "date": when,
+                                              "new_elo": score, "source": "import", "match_id": None})
+
+    summary = {f"{table}.{action}": sum(op["table"] == table and op["action"] == action
+                                        for op in operations)
+               for table in TABLES for action in ("insert", "update")}
+    summary.update(source_players=len(source), unchanged_players=unchanged, conflicts=len(conflicts))
+    return {"summary": summary, "conflicts": conflicts, "operations": operations}
+
+
+def read_snapshot(client, page_size=500):
+    snapshot = {}
+    for table in TABLES:
+        rows, offset = [], 0
+        while True:
+            page = retry_on_failure(lambda: client.table(table).select("*").order("id")
+                                    .range(offset, offset + page_size - 1).execute()).data
+            if not isinstance(page, list):
+                raise ValueError(f"无法读取 {table}")
+            if not page:
+                break
+            rows.extend(page)
+            # The server may cap below the requested page size.
+            offset += len(page)
+        snapshot[table] = rows
+    validate_snapshot(snapshot)
+    return snapshot
+
+
+def apply_plan(client, plan):
+    if plan["conflicts"]:
+        raise ValueError("存在待确认项，未执行任何写入")
+    refs = {}
+    for op in plan["operations"]:
+        values = {k: refs[v["$ref"]] if isinstance(v, dict) and "$ref" in v else v
+                  for k, v in op["values"].items()}
+        if op["action"] == "insert":
+            # An insert timeout may happen AFTER commit. Stop; a fresh preview
+            # will find committed records. Never blindly repeat an insert.
+            response = client.table(op["table"]).insert(values).execute()
+        else:
+            response = retry_on_failure(lambda: client.table(op["table"]).update(values)
+                                        .eq("id", op["id"]).execute())
+        if not isinstance(response.data, list) or len(response.data) != 1:
+            raise RuntimeError(f"{op['table']} {op['action']} 未返回唯一记录；请重新预览以核实状态")
+        if op["ref"]:
+            refs[op["ref"]] = response.data[0]["id"]
+
+
+def write_json(path, value):
+    Path(path).write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+@contextmanager
+def local_import_lock():
+    """Serialize local writers, including rank backfill, before taking a snapshot."""
+    import fcntl
+    folder = SCRIPT_DIR / "asset"
+    folder.mkdir(parents=True, exist_ok=True)
+    with (folder / ".import.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as exc:
+            raise RuntimeError("本地已有导入任务正在执行，请等待完成后重新预览") from exc
+        try:
+            yield
+        finally:
+            fcntl.flock(lock, fcntl.LOCK_UN)
+
+
+def migrate(argv=None, rank_only=False):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--file", help="源 elo.txt 文件（也可设置 ELO_FILE）")
+    parser.add_argument("--snapshot", help="本地数据库备份 JSON，用于离线预览")
+    parser.add_argument("--identity-map", help="明确指定选手身份的 JSON 数组")
+    parser.add_argument("--report", help="保存详细变更和冲突 JSON")
+    parser.add_argument("--apply", action="store_true", help="保存备份后写入数据库；默认只预览")
+    args = parser.parse_args(argv)
+    if args.snapshot and args.apply:
+        parser.error("--snapshot 只能预览；正式执行必须重新读取数据库")
+    with local_import_lock() if args.apply else nullcontext():
+        return run_import(args, rank_only)
+
+
+def run_import(args, rank_only=False):
+    client = None if args.snapshot else get_supabase()
+    source_path = resolve_elo_file(args.file)
+    data = load_elo_txt(source_path)
+    snapshot = (json.loads(Path(args.snapshot).read_text(encoding="utf-8"))
+                if args.snapshot else read_snapshot(client))
+    plan = build_plan(data, snapshot, load_identity_map(args.identity_map), rank_only=rank_only)
+    print(f"数据文件：{source_path}")
+    print(json.dumps(plan["summary"], ensure_ascii=False, indent=2))
+    if args.report:
+        write_json(args.report, plan)
+        print(f"详细报告：{args.report}")
+    if plan["conflicts"]:
+        print(json.dumps(plan["conflicts"], ensure_ascii=False, indent=2))
+        print("存在待确认项，未执行任何写入。")
+        return 2
+    if not args.apply:
+        print("预览完成，未写入数据库。添加 --apply 才会执行。")
+        return 0
+    if not plan["operations"]:
+        print("数据已一致，无需更新。")
+        return 0
+    backup_dir = SCRIPT_DIR / "asset"
+    backup_dir.mkdir(parents=True, exist_ok=True)
+    backup = backup_dir / f"db_backup_{datetime.now(timezone.utc):%Y%m%dT%H%M%S%fZ}_before_incremental.json"
+    write_json(backup, snapshot)
+    print(f"写入前备份：{backup}")
+    try:
+        apply_plan(client, plan)
+    except Exception:
+        print("导入中断，部分操作可能已完成。不要清空数据或重放旧计划；重新运行预览后继续。", file=sys.stderr)
+        raise
+    print("增量更新完成。")
+    return 0
+
 
 if __name__ == "__main__":
-    migrate()
+    try:
+        sys.exit(migrate())
+    except Exception as exc:
+        print(f"导入失败：{exc}", file=sys.stderr)
+        sys.exit(1)

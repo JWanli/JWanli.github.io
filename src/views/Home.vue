@@ -23,7 +23,7 @@
       <div class="intro-box action-card" @click="$router.push('/rank')">
         <div class="action-content">
           <h3>🚀 查看综合排行榜</h3>
-          <p>点击浏览当前所有选手的实时排名、段位及地区分布。</p>
+          <p>点击浏览当前已收录选手的排名、段位及地区分布。</p>
         </div>
         <div class="action-icon">➜</div>
       </div>

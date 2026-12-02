@@ -21,8 +21,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
   # 第一步：构建 (Build)
   build:
+    needs: checks
     runs-on: ubuntu-latest
     steps:
       - name: Checkout (下载代码)
@@ -31,14 +34,20 @@ jobs:
       - name: Setup Node (安装 Node.js)
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: 'npm'
           
       - name: Install dependencies (安装依赖)
         run: npm ci
         
       - name: Build (编译打包)
-        run: npm run build
+        env:
+          CONFIG_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          CONFIG_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          if [ -n "$CONFIG_SUPABASE_URL" ]; then export VITE_SUPABASE_URL="$CONFIG_SUPABASE_URL"; fi
+          if [ -n "$CONFIG_SUPABASE_ANON_KEY" ]; then export VITE_SUPABASE_ANON_KEY="$CONFIG_SUPABASE_ANON_KEY"; fi
+          npm run build
         
       - name: Upload artifact (上传构建结果)
         uses: actions/upload-pages-artifact@v3

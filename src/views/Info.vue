@@ -15,14 +15,15 @@
               </div>
             </template>
             <div class="card-body">
+              <p class="text-body">数据随赛事资料收录和等级分导入而更新。进入页面时读取已发布数据；页面停留期间不会自动刷新。</p>
               <ul class="bullet-list">
                 <li class="text-body"><strong>【地区】</strong>通常为城市，也可能为省、县，总之以选手自我认同的地区名称作显示。</li>
-                <li class="text-body"><strong>【位序】</strong>对应右上角的优先排序，默认分数优先（显示为 分数▼），点击后切换至活跃优先（显示为 活跃▼）。</li>
+                <li class="text-body"><strong>【位序】</strong>对应当前排序后的列表位置。默认按分数从高到低排列，点击“分数”或“活跃”表头可切换升序、降序；取消排序后恢复分数降序。</li>
                 <li class="text-body"><strong>【选手名】</strong>为选手实名+昵称（灰色），无实名选手直接显示昵称。</li>
                 <li class="text-body"><strong>【Elo】</strong>Elo等级分为国际通用的竞技预测评分系统，大枪等级分采用的具体算法包含若干修正，详见后文“公式汇总”部分。</li>
                 <li class="text-body"><strong>【活跃】</strong>刻画选手在长时段内参赛情况的数值，也可看作对Elo分的可靠性测量，详见后文“公式汇总”部分。</li>
-                <li class="text-body">&nbsp;点击任意选手行，可展开选手详细信息，包括所在团队、更新时间、Elo峰值、峰值时间以及赛事成绩等。</li>
-                <li class="text-body">&nbsp;选手名前方的 &nbsp; <span class="inline-change" aria-hidden="true"><span class="rank-change-up">↑</span> <span class="rank-change-down">↓</span> <span class="rank-change-new">+</span></span> 图标代表其位序在最新更新中发生了变动（上升、下降、新入榜），<span class="rank-change-up">↑</span> <span class="rank-change-down">↓</span> 仅在右上角排序为 分数 优先（显示为：分数▼）时才会显示。注意：被动改变位序（因他人位序变化）不会显示图标。</li>
+                <li class="text-body">&nbsp;点击任意选手行，可进入选手详情页，查看所属团体、当前与历史最高等级分、历史曲线、赛事荣誉和简介。</li>
+                <li class="text-body">&nbsp;选手名前方的 &nbsp; <span class="inline-change" aria-hidden="true"><span class="rank-change-up">↑</span> <span class="rank-change-down">↓</span> <span class="rank-change-new">+</span></span> 图标代表其位序在最新更新中发生了变动（上升、下降、新入榜），<span class="rank-change-up">↑</span> <span class="rank-change-down">↓</span> 仅在按分数降序排列时显示，新入榜标记在其他排序下也会显示。注意：被动改变位序（因他人位序变化）不会显示图标。</li>
                 <li class="text-body">&nbsp;选手荣誉称号（显示在选手名称后方的彩色图标）含义取决于认证称号的组织团体，如：枪法武艺联盟（枪武联）的武艺共识评价（已录入），国际大枪机构（IDO）的枪士制度（待录入）。</li>
               </ul>
             </div>

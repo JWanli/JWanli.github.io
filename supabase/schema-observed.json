@@ -1,0 +1,859 @@
+{
+  "observed_at": "2026-12-02T07:56:53.141Z",
+  "scope": "Public schema catalog for the four application tables; no row data.",
+  "catalog": {
+    "grants": [
+      {
+        "role": "postgres",
+        "table": "player_teams",
+        "privilege": "INSERT"
+      },
+      {
+        "role": "postgres",
+        "table": "player_teams",
+        "privilege": "SELECT"
+      },
+      {
+        "role": "postgres",
+        "table": "player_teams",
+        "privilege": "UPDATE"
+      },
+      {
+        "role": "postgres",
+        "table": "player_teams",
+        "privilege": "DELETE"
+      },
+      {
+        "role": "postgres",
+        "table": "player_teams",
+        "privilege": "TRUNCATE"
+      },
+      {
+        "role": "postgres",
+        "table": "player_teams",
+        "privilege": "REFERENCES"
+      },
+      {
+        "role": "postgres",
+        "table": "player_teams",
+        "privilege": "TRIGGER"
+      },
+      {
+        "role": "anon",
+        "table": "player_teams",
+        "privilege": "SELECT"
+      },
+      {
+        "role": "authenticated",
+        "table": "player_teams",
+        "privilege": "SELECT"
+      },
+      {
+        "role": "service_role",
+        "table": "player_teams",
+        "privilege": "INSERT"
+      },
+      {
+        "role": "service_role",
+        "table": "player_teams",
+        "privilege": "SELECT"
+      },
+      {
+        "role": "service_role",
+        "table": "player_teams",
+        "privilege": "UPDATE"
+      },
+      {
+        "role": "service_role",
+        "table": "player_teams",
+        "privilege": "DELETE"
+      },
+      {
+        "role": "service_role",
+        "table": "player_teams",
+        "privilege": "TRUNCATE"
+      },
+      {
+        "role": "service_role",
+        "table": "player_teams",
+        "privilege": "REFERENCES"
+      },
+      {
+        "role": "service_role",
+        "table": "player_teams",
+        "privilege": "TRIGGER"
+      },
+      {
+        "role": "postgres",
+        "table": "elo_history",
+        "privilege": "INSERT"
+      },
+      {
+        "role": "postgres",
+        "table": "elo_history",
+        "privilege": "SELECT"
+      },
+      {
+        "role": "postgres",
+        "table": "elo_history",
+        "privilege": "UPDATE"
+      },
+      {
+        "role": "postgres",
+        "table": "elo_history",
+        "privilege": "DELETE"
+      },
+      {
+        "role": "postgres",
+        "table": "elo_history",
+        "privilege": "TRUNCATE"
+      },
+      {
+        "role": "postgres",
+        "table": "elo_history",
+        "privilege": "REFERENCES"
+      },
+      {
+        "role": "postgres",
+        "table": "elo_history",
+        "privilege": "TRIGGER"
+      },
+      {
+        "role": "anon",
+        "table": "elo_history",
+        "privilege": "SELECT"
+      },
+      {
+        "role": "authenticated",
+        "table": "elo_history",
+        "privilege": "SELECT"
+      },
+      {
+        "role": "service_role",
+        "table": "elo_history",
+        "privilege": "INSERT"
+      },
+      {
+        "role": "service_role",
+        "table": "elo_history",
+        "privilege": "SELECT"
+      },
+      {
+        "role": "service_role",
+        "table": "elo_history",
+        "privilege": "UPDATE"
+      },
+      {
+        "role": "service_role",
+        "table": "elo_history",
+        "privilege": "DELETE"
+      },
+      {
+        "role": "service_role",
+        "table": "elo_history",
+        "privilege": "TRUNCATE"
+      },
+      {
+        "role": "service_role",
+        "table": "elo_history",
+        "privilege": "REFERENCES"
+      },
+      {
+        "role": "service_role",
+        "table": "elo_history",
+        "privilege": "TRIGGER"
+      },
+      {
+        "role": "postgres",
+        "table": "teams",
+        "privilege": "INSERT"
+      },
+      {
+        "role": "postgres",
+        "table": "teams",
+        "privilege": "SELECT"
+      },
+      {
+        "role": "postgres",
+        "table": "teams",
+        "privilege": "UPDATE"
+      },
+      {
+        "role": "postgres",
+        "table": "teams",
+        "privilege": "DELETE"
+      },
+      {
+        "role": "postgres",
+        "table": "teams",
+        "privilege": "TRUNCATE"
+      },
+      {
+        "role": "postgres",
+        "table": "teams",
+        "privilege": "REFERENCES"
+      },
+      {
+        "role": "postgres",
+        "table": "teams",
+        "privilege": "TRIGGER"
+      },
+      {
+        "role": "anon",
+        "table": "teams",
+        "privilege": "SELECT"
+      },
+      {
+        "role": "authenticated",
+        "table": "teams",
+        "privilege": "SELECT"
+      },
+      {
+        "role": "service_role",
+        "table": "teams",
+        "privilege": "INSERT"
+      },
+      {
+        "role": "service_role",
+        "table": "teams",
+        "privilege": "SELECT"
+      },
+      {
+        "role": "service_role",
+        "table": "teams",
+        "privilege": "UPDATE"
+      },
+      {
+        "role": "service_role",
+        "table": "teams",
+        "privilege": "DELETE"
+      },
+      {
+        "role": "service_role",
+        "table": "teams",
+        "privilege": "TRUNCATE"
+      },
+      {
+        "role": "service_role",
+        "table": "teams",
+        "privilege": "REFERENCES"
+      },
+      {
+        "role": "service_role",
+        "table": "teams",
+        "privilege": "TRIGGER"
+      },
+      {
+        "role": "postgres",
+        "table": "players",
+        "privilege": "INSERT"
+      },
+      {
+        "role": "postgres",
+        "table": "players",
+        "privilege": "SELECT"
+      },
+      {
+        "role": "postgres",
+        "table": "players",
+        "privilege": "UPDATE"
+      },
+      {
+        "role": "postgres",
+        "table": "players",
+        "privilege": "DELETE"
+      },
+      {
+        "role": "postgres",
+        "table": "players",
+        "privilege": "TRUNCATE"
+      },
+      {
+        "role": "postgres",
+        "table": "players",
+        "privilege": "REFERENCES"
+      },
+      {
+        "role": "postgres",
+        "table": "players",
+        "privilege": "TRIGGER"
+      },
+      {
+        "role": "anon",
+        "table": "players",
+        "privilege": "SELECT"
+      },
+      {
+        "role": "authenticated",
+        "table": "players",
+        "privilege": "SELECT"
+      },
+      {
+        "role": "service_role",
+        "table": "players",
+        "privilege": "INSERT"
+      },
+      {
+        "role": "service_role",
+        "table": "players",
+        "privilege": "SELECT"
+      },
+      {
+        "role": "service_role",
+        "table": "players",
+        "privilege": "UPDATE"
+      },
+      {
+        "role": "service_role",
+        "table": "players",
+        "privilege": "DELETE"
+      },
+      {
+        "role": "service_role",
+        "table": "players",
+        "privilege": "TRUNCATE"
+      },
+      {
+        "role": "service_role",
+        "table": "players",
+        "privilege": "REFERENCES"
+      },
+      {
+        "role": "service_role",
+        "table": "players",
+        "privilege": "TRIGGER"
+      }
+    ],
+    "tables": [
+      {
+        "name": "elo_history",
+        "schema": "public",
+        "rls_forced": false,
+        "rls_enabled": true
+      },
+      {
+        "name": "player_teams",
+        "schema": "public",
+        "rls_forced": false,
+        "rls_enabled": true
+      },
+      {
+        "name": "players",
+        "schema": "public",
+        "rls_forced": false,
+        "rls_enabled": true
+      },
+      {
+        "name": "teams",
+        "schema": "public",
+        "rls_forced": false,
+        "rls_enabled": true
+      }
+    ],
+    "columns": [
+      {
+        "name": "id",
+        "type": "bigint",
+        "table": "teams",
+        "default": null,
+        "identity": "YES",
+        "nullable": "NO"
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "table": "teams",
+        "default": null,
+        "identity": "NO",
+        "nullable": "NO"
+      },
+      {
+        "name": "id",
+        "type": "bigint",
+        "table": "player_teams",
+        "default": null,
+        "identity": "YES",
+        "nullable": "NO"
+      },
+      {
+        "name": "player_id",
+        "type": "bigint",
+        "table": "player_teams",
+        "default": null,
+        "identity": "NO",
+        "nullable": "YES"
+      },
+      {
+        "name": "team_id",
+        "type": "bigint",
+        "table": "player_teams",
+        "default": null,
+        "identity": "NO",
+        "nullable": "YES"
+      },
+      {
+        "name": "id",
+        "type": "bigint",
+        "table": "players",
+        "default": null,
+        "identity": "YES",
+        "nullable": "NO"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "table": "players",
+        "default": "now()",
+        "identity": "NO",
+        "nullable": "YES"
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "table": "players",
+        "default": null,
+        "identity": "NO",
+        "nullable": "YES"
+      },
+      {
+        "name": "nick_name",
+        "type": "text",
+        "table": "players",
+        "default": null,
+        "identity": "NO",
+        "nullable": "YES"
+      },
+      {
+        "name": "region",
+        "type": "text",
+        "table": "players",
+        "default": null,
+        "identity": "NO",
+        "nullable": "YES"
+      },
+      {
+        "name": "avatar_url",
+        "type": "text",
+        "table": "players",
+        "default": null,
+        "identity": "NO",
+        "nullable": "YES"
+      },
+      {
+        "name": "bio",
+        "type": "text",
+        "table": "players",
+        "default": null,
+        "identity": "NO",
+        "nullable": "YES"
+      },
+      {
+        "name": "current_elo",
+        "type": "integer",
+        "table": "players",
+        "default": "1000",
+        "identity": "NO",
+        "nullable": "YES"
+      },
+      {
+        "name": "max_elo",
+        "type": "integer",
+        "table": "players",
+        "default": null,
+        "identity": "NO",
+        "nullable": "YES"
+      },
+      {
+        "name": "last_active_date",
+        "type": "date",
+        "table": "players",
+        "default": null,
+        "identity": "NO",
+        "nullable": "YES"
+      },
+      {
+        "name": "achievements",
+        "type": "jsonb",
+        "table": "players",
+        "default": "'{}'::jsonb",
+        "identity": "NO",
+        "nullable": "YES"
+      },
+      {
+        "name": "activity",
+        "type": "integer",
+        "table": "players",
+        "default": "0",
+        "identity": "NO",
+        "nullable": "YES"
+      },
+      {
+        "name": "grade",
+        "type": "integer",
+        "table": "players",
+        "default": "0",
+        "identity": "NO",
+        "nullable": "YES"
+      },
+      {
+        "name": "rank_change",
+        "type": "text",
+        "table": "players",
+        "default": null,
+        "identity": "NO",
+        "nullable": "YES"
+      },
+      {
+        "name": "id",
+        "type": "bigint",
+        "table": "elo_history",
+        "default": null,
+        "identity": "YES",
+        "nullable": "NO"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "table": "elo_history",
+        "default": "now()",
+        "identity": "NO",
+        "nullable": "YES"
+      },
+      {
+        "name": "player_id",
+        "type": "bigint",
+        "table": "elo_history",
+        "default": null,
+        "identity": "NO",
+        "nullable": "YES"
+      },
+      {
+        "name": "match_id",
+        "type": "bigint",
+        "table": "elo_history",
+        "default": null,
+        "identity": "NO",
+        "nullable": "YES"
+      },
+      {
+        "name": "old_elo",
+        "type": "integer",
+        "table": "elo_history",
+        "default": null,
+        "identity": "NO",
+        "nullable": "YES"
+      },
+      {
+        "name": "new_elo",
+        "type": "integer",
+        "table": "elo_history",
+        "default": null,
+        "identity": "NO",
+        "nullable": "YES"
+      },
+      {
+        "name": "change_val",
+        "type": "integer",
+        "table": "elo_history",
+        "default": null,
+        "identity": "NO",
+        "nullable": "YES"
+      },
+      {
+        "name": "date",
+        "type": "date",
+        "table": "elo_history",
+        "default": null,
+        "identity": "NO",
+        "nullable": "NO"
+      },
+      {
+        "name": "source",
+        "type": "text",
+        "table": "elo_history",
+        "default": "'calc'::text",
+        "identity": "NO",
+        "nullable": "YES"
+      }
+    ],
+    "indexes": [
+      {
+        "indexdef": "CREATE UNIQUE INDEX player_teams_pkey ON public.player_teams USING btree (id)",
+        "indexname": "player_teams_pkey",
+        "tablename": "player_teams",
+        "schemaname": "public",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX player_teams_player_id_team_id_key ON public.player_teams USING btree (player_id, team_id)",
+        "indexname": "player_teams_player_id_team_id_key",
+        "tablename": "player_teams",
+        "schemaname": "public",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX elo_history_pkey ON public.elo_history USING btree (id)",
+        "indexname": "elo_history_pkey",
+        "tablename": "elo_history",
+        "schemaname": "public",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX dq_history_import_daily_unique ON public.elo_history USING btree (player_id, date) WHERE ((source = 'import'::text) AND (match_id IS NULL))",
+        "indexname": "dq_history_import_daily_unique",
+        "tablename": "elo_history",
+        "schemaname": "public",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE INDEX dq_history_player_date ON public.elo_history USING btree (player_id, date, id)",
+        "indexname": "dq_history_player_date",
+        "tablename": "elo_history",
+        "schemaname": "public",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX teams_pkey ON public.teams USING btree (id)",
+        "indexname": "teams_pkey",
+        "tablename": "teams",
+        "schemaname": "public",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX teams_name_key ON public.teams USING btree (name)",
+        "indexname": "teams_name_key",
+        "tablename": "teams",
+        "schemaname": "public",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX dq_teams_name_unique ON public.teams USING btree (btrim(name))",
+        "indexname": "dq_teams_name_unique",
+        "tablename": "teams",
+        "schemaname": "public",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE UNIQUE INDEX players_pkey ON public.players USING btree (id)",
+        "indexname": "players_pkey",
+        "tablename": "players",
+        "schemaname": "public",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE INDEX dq_players_elo_order ON public.players USING btree (current_elo DESC NULLS LAST, id)",
+        "indexname": "dq_players_elo_order",
+        "tablename": "players",
+        "schemaname": "public",
+        "tablespace": null
+      },
+      {
+        "indexdef": "CREATE INDEX dq_players_activity_order ON public.players USING btree (activity DESC NULLS LAST, current_elo DESC NULLS LAST, id)",
+        "indexname": "dq_players_activity_order",
+        "tablename": "players",
+        "schemaname": "public",
+        "tablespace": null
+      }
+    ],
+    "policies": [
+      {
+        "cmd": "SELECT",
+        "qual": "true",
+        "roles": [
+          "public"
+        ],
+        "tablename": "player_teams",
+        "permissive": "PERMISSIVE",
+        "policyname": "Enable read access for all users",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "true",
+        "roles": [
+          "public"
+        ],
+        "tablename": "elo_history",
+        "permissive": "PERMISSIVE",
+        "policyname": "Public Read History",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "true",
+        "roles": [
+          "public"
+        ],
+        "tablename": "teams",
+        "permissive": "PERMISSIVE",
+        "policyname": "Enable read access for all users",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "true",
+        "roles": [
+          "public"
+        ],
+        "tablename": "players",
+        "permissive": "PERMISSIVE",
+        "policyname": "Public Read Players",
+        "schemaname": "public",
+        "with_check": null
+      }
+    ],
+    "constraints": [
+      {
+        "name": "elo_history_match_id_fkey",
+        "table": "elo_history",
+        "definition": "FOREIGN KEY (match_id) REFERENCES matches(id) ON DELETE CASCADE"
+      },
+      {
+        "name": "elo_history_pkey",
+        "table": "elo_history",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "elo_history_player_id_fkey",
+        "table": "elo_history",
+        "definition": "FOREIGN KEY (player_id) REFERENCES players(id) ON DELETE CASCADE"
+      },
+      {
+        "name": "player_teams_pkey",
+        "table": "player_teams",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "player_teams_player_id_fkey",
+        "table": "player_teams",
+        "definition": "FOREIGN KEY (player_id) REFERENCES players(id) ON DELETE CASCADE"
+      },
+      {
+        "name": "player_teams_player_id_team_id_key",
+        "table": "player_teams",
+        "definition": "UNIQUE (player_id, team_id)"
+      },
+      {
+        "name": "player_teams_team_id_fkey",
+        "table": "player_teams",
+        "definition": "FOREIGN KEY (team_id) REFERENCES teams(id) ON DELETE CASCADE"
+      },
+      {
+        "name": "players_pkey",
+        "table": "players",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "teams_name_key",
+        "table": "teams",
+        "definition": "UNIQUE (name)"
+      },
+      {
+        "name": "teams_pkey",
+        "table": "teams",
+        "definition": "PRIMARY KEY (id)"
+      }
+    ],
+    "effective_access": [
+      {
+        "role": "authenticated",
+        "table": "elo_history",
+        "delete": false,
+        "insert": false,
+        "select": true,
+        "update": false
+      },
+      {
+        "role": "anon",
+        "table": "elo_history",
+        "delete": false,
+        "insert": false,
+        "select": true,
+        "update": false
+      },
+      {
+        "role": "service_role",
+        "table": "elo_history",
+        "delete": true,
+        "insert": true,
+        "select": true,
+        "update": true
+      },
+      {
+        "role": "authenticated",
+        "table": "player_teams",
+        "delete": false,
+        "insert": false,
+        "select": true,
+        "update": false
+      },
+      {
+        "role": "anon",
+        "table": "player_teams",
+        "delete": false,
+        "insert": false,
+        "select": true,
+        "update": false
+      },
+      {
+        "role": "service_role",
+        "table": "player_teams",
+        "delete": true,
+        "insert": true,
+        "select": true,
+        "update": true
+      },
+      {
+        "role": "authenticated",
+        "table": "players",
+        "delete": false,
+        "insert": false,
+        "select": true,
+        "update": false
+      },
+      {
+        "role": "anon",
+        "table": "players",
+        "delete": false,
+        "insert": false,
+        "select": true,
+        "update": false
+      },
+      {
+        "role": "service_role",
+        "table": "players",
+        "delete": true,
+        "insert": true,
+        "select": true,
+        "update": true
+      },
+      {
+        "role": "authenticated",
+        "table": "teams",
+        "delete": false,
+        "insert": false,
+        "select": true,
+        "update": false
+      },
+      {
+        "role": "anon",
+        "table": "teams",
+        "delete": false,
+        "insert": false,
+        "select": true,
+        "update": false
+      },
+      {
+        "role": "service_role",
+        "table": "teams",
+        "delete": true,
+        "insert": true,
+        "select": true,
+        "update": true
+      }
+    ]
+  }
+}

@@ -2,12 +2,13 @@
   <div class="leaderboard-container">
     <div class="header">
       <h2 class="title">🏆 综合排行榜</h2>
-      <p class="subtitle">实时更新 • 实力见证</p>
+      <p class="subtitle">按已收录赛事更新 • 实力见证</p>
     </div>
 
     <div class="table-frame">
       <el-table 
-        v-loading="loading" 
+        ref="rankingTable"
+        :empty-text="loading ? '正在加载排名…' : loadError ? '暂时无法获取排名' : '暂无排名数据'"
         :data="tableData" 
         style="width: 100%" 
         stripe
@@ -55,7 +56,7 @@
             <div class="player-cell">
               <div class="name-info">
                 <span class="main-name">{{ scope.row.name }}</span>
-                <span v-if="scope.row.nick_name" class="sub-name">
+                <span v-if="scope.row.nick_name && scope.row.nick_name !== scope.row.name" class="sub-name">
                   {{ scope.row.nick_name }}
                 </span>
               </div>
@@ -133,6 +134,10 @@
 
       </el-table>
 
+      <div v-if="loadError" class="load-error" role="alert">
+        <p>{{ loadError }}</p>
+        <el-button type="primary" plain :loading="loadingMore" @click="retryLoad">重试加载</el-button>
+      </div>
       <div class="load-more" :class="{ done: !hasMore && tableData.length }">
         <span v-if="loadingMore">加载中…</span>
         <span v-else-if="!hasMore && tableData.length">已加载全部</span>
@@ -143,20 +148,17 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onBeforeUnmount, computed } from 'vue' 
+import { ref, onMounted, onBeforeUnmount, computed, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
-import { supabase } from '../supabase'
+import { fetchLeaderboardPage } from '../data/ratings.js'
+import { useLeaderboard } from '../composables/useLeaderboard.js'
 import { useWindowSize } from '@vueuse/core'
 
 const router = useRouter()
-const loading = ref(true)
-const tableData = ref([])
+const rankingTable = ref(null)
+const pager = useLeaderboard(fetchLeaderboardPage)
+const { rows: tableData, loading, loadingMore, hasMore, error: loadError } = pager
 
-// “流水屏”体验：不显示分页，但仍然分批拉取并追加
-const pageSize = ref(60)
-const pageIndex = ref(0)
-const hasMore = ref(true)
-const loadingMore = ref(false)
 const sentinel = ref(null)
 let observer = null
 let sentinelIntersecting = false
@@ -172,16 +174,16 @@ const { width } = useWindowSize()
 // 1. isMobile: 严格限制在 < 768px (手机)，这样 iPad 会进入桌面排版
 const isMobile = computed(() => width.value < 768) 
 
-// 2. isTablet: 定义 768px ~ 1100px 为平板或小屏笔记本区间
-// 在这个区间内，我们隐藏次要信息(如昵称)，保证主要信息不换行
-const isTablet = computed(() => width.value >= 768 && width.value < 1100)
-
 const showRankChange = computed(() => sortProp.value === 'current_elo' && sortOrder.value === 'descending')
 
 // 处理表格排序
 const handleSortChange = ({ prop, order }) => {
   // 点击第三次清空排序时，回到默认：按 Elo 降序
   if (!order) {
+    if (rankingTable.value) {
+      rankingTable.value.sort('current_elo', 'descending')
+      return
+    }
     sortProp.value = 'current_elo'
     sortOrder.value = 'descending'
   } else {
@@ -197,95 +199,17 @@ const handleRowClick = (row) => {
   goToProfile(row.id)
 }
 
-const buildLeaderboardQuery = () => {
-  let query = supabase
-    .from('players')
-    .select('id, name, nick_name, region, current_elo, activity, grade, rank_change')
-
-  if (sortProp.value === 'activity') {
-    const asc = sortOrder.value === 'ascending'
-    query = query
-      .order('activity', { ascending: asc, nullsLast: true })
-      .order('current_elo', { ascending: false })
-      .order('id', { ascending: true })
-  } else {
-    const asc = sortOrder.value === 'ascending'
-    query = query.order(sortProp.value, { ascending: asc })
-
-    // 让排序稳定一点：非 Elo 排序时，用 Elo 作次级排序
-    if (sortProp.value !== 'current_elo') {
-      query = query.order('current_elo', { ascending: false })
-    }
-
-    // 分页查询必须有唯一且稳定的最终排序键，避免同分选手跨页重复或遗漏
-    query = query.order('id', { ascending: true })
-  }
-
-  return query
-}
-
-const fetchFirstPage = async () => {
-  loading.value = true
-  try {
-    tableData.value = []
-    pageIndex.value = 0
-    hasMore.value = true
-    await fetchMore()
-  } catch (err) {
-    console.error('获取排名失败:', err)
-  } finally {
-    loading.value = false
+const fetchMore = async (retry = false) => {
+  if (await pager.loadMore({ retry })) {
+    await nextTick()
+    if (sentinelIntersecting) maybePrefetch()
   }
 }
-
-const fetchMore = async () => {
-  if (!hasMore.value || loadingMore.value) return
-  loadingMore.value = true
-
-  try {
-    const from = pageIndex.value * pageSize.value
-    const to = from + pageSize.value - 1
-
-    const query = buildLeaderboardQuery()
-    const { data, error } = await query.range(from, to)
-    if (error) throw error
-
-    const fetchedRows = data || []
-    const existingIds = new Set(tableData.value.map(row => row.id))
-    const rows = fetchedRows
-      .filter(row => !existingIds.has(row.id))
-      .map(row => ({ ...row, __justAdded: true }))
-    tableData.value = tableData.value.concat(rows)
-    pageIndex.value += 1
-
-    if (fetchedRows.length < pageSize.value) {
-      hasMore.value = false
-    }
-
-    // 让新增数据“柔和出现”，避免数字瞬间跳变的突兀感
-    window.setTimeout(() => {
-      for (const row of rows) {
-        row.__justAdded = false
-      }
-    }, 450)
-  } catch (err) {
-    console.error('获取更多排名失败:', err)
-    // 防止滚动时无限报错
-    hasMore.value = false
-  } finally {
-    loadingMore.value = false
-
-    // 关键：如果用户滑得很快，sentinel 在加载期间一直处于可见状态，
-    // IntersectionObserver 可能不会再次触发；这里主动“补一脚”。
-    if (sentinelIntersecting && hasMore.value && !loading.value) {
-      queueMicrotask(() => fetchMore())
-    }
-  }
-}
+const retryLoad = () => fetchMore(true)
 
 // 主动预加载：快接近底部前就把下一批拉回来，避免“到底了才加载”造成卡顿/抖动
 const maybePrefetch = () => {
-  if (!hasMore.value || loadingMore.value || loading.value) return
+  if (!hasMore.value || loadingMore.value || loading.value || loadError.value) return
   const doc = document.documentElement
   const distanceToBottom = doc.scrollHeight - (window.scrollY + window.innerHeight)
   if (distanceToBottom < 1400) {
@@ -303,10 +227,11 @@ const onScroll = () => {
 }
 
 const resetAndFetch = async () => {
-  // 排序变更时：重置列表，再重新拉取第一批
-  hasMore.value = true
-  pageIndex.value = 0
-  await fetchFirstPage()
+  const loaded = await pager.reset({ prop: sortProp.value, order: sortOrder.value })
+  if (loaded) {
+    await nextTick()
+    maybePrefetch()
+  }
 }
 
 const getDisplayRank = (indexInList) => {
@@ -350,7 +275,7 @@ const getActivityColor = (val) => {
 }
 
 onMounted(() => {
-  fetchFirstPage()
+  resetAndFetch()
 
   window.addEventListener('scroll', onScroll, { passive: true })
 
@@ -370,6 +295,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  pager.dispose()
   window.removeEventListener('scroll', onScroll)
   if (observer) {
     observer.disconnect()
@@ -379,6 +305,7 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
+.load-error { text-align: center; padding: 16px; color: var(--el-color-danger); }
 .custom-table :deep(.el-table__header-wrapper th .cell) {
   font-size: 16px !important;
   font-weight: 800 !important;

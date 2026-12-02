@@ -1,9 +1,14 @@
 <template>
   <div class="page-container" v-loading="loading">
     <div class="nav-header">
-      <el-button @click="$router.back()" :icon="ArrowLeft" plain size="small">返回排行榜</el-button>
+      <el-button @click="$router.push('/rank')" :icon="ArrowLeft" plain size="small">返回排行榜</el-button>
     </div>
 
+    <div v-if="loadError" class="profile-status" role="alert">
+      <p>{{ loadError }}</p>
+      <el-button type="primary" plain @click="fetchPlayerDetail">重试加载</el-button>
+    </div>
+    <el-empty v-else-if="notFound" description="未找到这位选手" />
     <div v-if="player" class="profile-content">
       
       <el-card class="header-card" shadow="always">
@@ -21,7 +26,7 @@
               </div>
             </div>
             
-            <p v-if="player.nick_name" class="nickname">@{{ player.nick_name }}</p>
+            <p v-if="player.nick_name && player.nick_name !== player.name" class="nickname">@{{ player.nick_name }}</p>
             
             <div class="meta-row">
               <span class="meta-item">📍 {{ player.region || '未知地区' }}</span>
@@ -58,7 +63,8 @@
                 <span>📈 战力走势</span>
               </div>
             </template>
-            <div class="chart-container">
+            <el-empty v-if="!historyCount" description="暂无等级分历史" />
+            <div v-else class="chart-container">
               <v-chart class="chart" :option="chartOption" autoresize />
             </div>
           </el-card>
@@ -136,9 +142,9 @@
 </template>
 
 <script setup>
-import { ref, onMounted, computed } from 'vue'
+import { ref, watch, onBeforeUnmount, computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { supabase } from '../supabase'
+import { fetchPlayerProfile } from '../data/ratings.js'
 import { ArrowLeft } from '@element-plus/icons-vue'
 import { useWindowSize } from '@vueuse/core'
 
@@ -146,14 +152,19 @@ import { useWindowSize } from '@vueuse/core'
 import { use } from 'echarts/core'
 import { CanvasRenderer } from 'echarts/renderers'
 import { LineChart } from 'echarts/charts'
-import { GridComponent, TooltipComponent, DataZoomComponent } from 'echarts/components'
+import { GridComponent, TooltipComponent, DataZoomInsideComponent } from 'echarts/components'
 import VChart from 'vue-echarts'
 
-use([CanvasRenderer, LineChart, GridComponent, TooltipComponent, DataZoomComponent])
+use([CanvasRenderer, LineChart, GridComponent, TooltipComponent, DataZoomInsideComponent])
 
 const route = useRoute()
 const loading = ref(true)
 const player = ref(null)
+const loadError = ref('')
+const notFound = ref(false)
+const historyCount = ref(0)
+let requestVersion = 0
+let requestController
 const teams = ref([]) // 存储团体列表
 const achievements = ref({}) // 存储荣誉对象
 const chartOption = ref({})
@@ -194,79 +205,33 @@ const getLevelClass = (grade) => {
 }
 
 const fetchPlayerDetail = async () => {
-  const playerId = route.params.id
+  const version = ++requestVersion
+  requestController?.abort()
+  requestController = new AbortController()
   loading.value = true
-
+  player.value = null
+  teams.value = []
+  achievements.value = {}
+  chartOption.value = {}
+  historyCount.value = 0
+  loadError.value = ''
+  notFound.value = false
   try {
-    // 1. 获取选手详情 (包含 JSONB achievements)
-    const { data: pData, error: pError } = await supabase
-      .from('players')
-      .select('*')
-      .eq('id', playerId)
-      .single()
-    
-    if (pError) throw pError
-    player.value = pData
-    achievements.value = pData.achievements || {}
-
-    // 2. 获取选手所属团体
-    // 这是一个跨表查询：从 player_teams 表查，同时关联 teams 表取名字
-    const { data: tData, error: tError } = await supabase
-      .from('player_teams')
-      .select(`
-        teams (
-          id,
-          name
-        )
-      `)
-      .eq('player_id', playerId)
-
-    if (!tError && tData) {
-      // 整理数据结构: [{teams: {name: 'A'}}] -> [{name: 'A'}]
-      teams.value = tData.map(item => item.teams).filter(Boolean)
+    const result = await fetchPlayerProfile(route.params.id, requestController.signal)
+    if (version !== requestVersion) return
+    if (!result) {
+      notFound.value = true
+      return
     }
-
-    // 3. 获取 Elo 历史 (用于画图)
-    const { data: hData, error: hError } = await supabase
-      .from('elo_history')
-      .select('new_elo, date')
-      .eq('player_id', playerId)
-      .order('date', { ascending: true })
-    
-    if (!hError) {
-      const historyPoints = hData
-        .map(d => [d.date, d.new_elo])
-        .sort((a, b) => new Date(a[0]) - new Date(b[0]))
-
-      const [earliestResult, latestResult] = await Promise.all([
-        supabase
-          .from('elo_history')
-          .select('date')
-          .order('date', { ascending: true })
-          .limit(1),
-        supabase
-          .from('elo_history')
-          .select('date')
-          .order('date', { ascending: false })
-          .limit(1)
-      ])
-
-      const globalDateRange = (
-        !earliestResult.error &&
-        !latestResult.error &&
-        earliestResult.data?.[0]?.date &&
-        latestResult.data?.[0]?.date
-      )
-        ? [earliestResult.data[0].date, latestResult.data[0].date]
-        : null
-
-      setupChart(historyPoints, globalDateRange)
-    }
-
-  } catch (err) {
-    console.error('Error:', err)
+    player.value = result.player
+    teams.value = result.teams
+    achievements.value = result.player.achievements || {}
+    historyCount.value = result.history.length
+    setupChart(result.history, result.globalDateRange)
+  } catch {
+    if (version === requestVersion) loadError.value = '选手资料加载失败，请检查网络后重试。'
   } finally {
-    loading.value = false
+    if (version === requestVersion) loading.value = false
   }
 }
 
@@ -388,12 +353,15 @@ const setupChart = (historyPoints, globalDateRange) => {
   }
 }
 
-onMounted(() => {
-  fetchPlayerDetail()
+watch(() => route.params.id, fetchPlayerDetail, { immediate: true })
+onBeforeUnmount(() => {
+  requestVersion += 1
+  requestController?.abort()
 })
 </script>
 
 <style scoped>
+.profile-status { text-align: center; padding: 24px; color: var(--el-color-danger); }
 .page-container {
   max-width: 1100px;
   margin: 0 auto;

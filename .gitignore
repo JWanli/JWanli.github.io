@@ -23,6 +23,11 @@ dist-ssr
 *.sln
 *.sw?
 .env
+.env.*
+!.env.example
+!.env.production
+playwright-report/
+test-results/
 /python_files/asset/*
 other_files
 __pycache__/

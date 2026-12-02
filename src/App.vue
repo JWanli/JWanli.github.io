@@ -57,7 +57,7 @@
         <el-link type="success" :underline="false" href="https://element-plus.org/" target="_blank">Element Plus</el-link>
       </p>
       <p class="footer-sub">
-        本站源码托管于 GitHub Pages | 大枪对抗
+        本站托管于 GitHub Pages | 大枪对抗
       </p>
     </el-footer>
 
@@ -65,21 +65,19 @@
 </template>
 
 <script setup>
-import { ref, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
 import { useDark } from '@vueuse/core'
 import logoUrl from './assets/logo.jpg' // 引入图片
 
 import { Moon, Sunny } from '@element-plus/icons-vue'
 
 const route = useRoute()
-const activeIndex = ref('/')
+const activeIndex = computed(() => route.path.startsWith('/profile/') ? '/rank' : route.path)
 
 const isDark = useDark()
 
-watch(() => route.path, (newPath) => {
-  activeIndex.value = newPath
-})
+
 </script>
 
 <style>

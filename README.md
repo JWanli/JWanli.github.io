@@ -9,7 +9,7 @@ An Elo-based rating and leaderboard website for traditional spear (大枪) compe
 
 ## Highlights
 
-- **Live leaderboard** — browse players by Elo rating, activity, region, grade, and rank movement.
+- **Rating leaderboard** — sort by Elo or activity and view region, grade, and rank movement. Published data is fetched on page entry.
 - **Player profiles** — view team information, achievements, biography, peak rating, and Elo history charts.
 - **Rating guide** — explains the Elo calculation model and the meaning of leaderboard indicators.
 - **Responsive interface** — works across desktop and mobile layouts, with a light/dark theme toggle.
@@ -50,7 +50,7 @@ An Elo-based rating and leaderboard website for traditional spear (大枪) compe
 
 ### Requirements
 
-- Node.js 20 or later is recommended (the deployment workflow uses Node.js 20).
+- Node.js 22.12 or later (deployment uses Node.js 22).
 - Python 3.10 or later is recommended only when running the data-maintenance scripts.
 
 ### Install and run
@@ -80,23 +80,25 @@ The web client reads player, team, player-team relationship, and Elo-history dat
 
 Browser code may use only a Supabase publishable/anonymous key protected by appropriate Row Level Security policies. Never expose a `service_role` key in frontend code, documentation, or a committed environment file.
 
-For a production setup, configure the client using Vite environment variables, for example:
+The client uses Vite environment variables. For local development, copy `.env.example` to `.env.local` and fill in public connection settings:
 
 ```bash
 VITE_SUPABASE_URL=your-project-url
 VITE_SUPABASE_ANON_KEY=your-publishable-key
 ```
 
-<!-- TODO: Document the database schema, Row Level Security policies, and the approved frontend configuration process. -->
+The tracked `.env.production` contains only public browser settings, preserving the existing Pages deployment. Repository Variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` can override them in the deployment workflow; the heartbeat shares the same configuration. Builds reject missing configuration and server-side keys. `SUPABASE_KEY` is never injected into the browser.
+
+See [database maintenance](supabase/README.md) for observed table fields, read-only audits, additive constraints, and permission verification. The constraints and public read permissions were applied and verified on 2026-12-02 with all existing records preserved. A secret Data API key cannot substitute for the `SUPABASE_DB_URL` needed for SQL access.
 
 ## Historical data maintenance
 
-The `python_files/` directory contains utilities for importing historical Elo data and maintaining leaderboard fields.
+`python_files/migrate_old_data.py` imports incremental changes while retaining player IDs. Routine updates do not require resetting the database.
 
 Install the Python dependencies:
 
 ```bash
-pip install supabase python-dotenv
+pip install -r python_files/requirements.txt
 ```
 
 Create an untracked `.env` file in the repository root or `python_files/` directory:
@@ -106,16 +108,65 @@ SUPABASE_URL=your-project-url
 SUPABASE_KEY=your-server-side-key
 ```
 
-Common commands:
+Run from the repository root. By default, this only reads the database and previews changes:
 
 ```bash
-python python_files/migrate_old_data.py
-python python_files/backfill_rank_change.py
+python python_files/migrate_old_data.py --file python_files/asset/elo_20260822.txt --report python_files/asset/import_preview.json
 ```
 
-> Warning: `python python_files/reset_import.py` resets imported data. Review the script and back up the database before running it.
+After reviewing the report, add `--apply`:
 
-<!-- TODO: Describe the standard data-update process, required review, and backup location. -->
+```bash
+python python_files/migrate_old_data.py --file python_files/asset/elo_20260822.txt --apply
+```
+
+Each apply reads fresh database state and validates the entire input before writing. It saves all four affected tables to `python_files/asset/db_backup_*_before_incremental.json` first; a failed backup prevents writes. Files under `asset/` are ignored by Git. Keep local backups separately as needed.
+
+File selection: `--file`, then `ELO_FILE`, then `asset/elo.txt`. If the default is missing, a single `asset/elo_*.txt` is accepted. Multiple candidates require an explicit path.
+
+Import rules:
+
+- **Identity:** match trimmed name, nickname, and region, never Elo or activity. A nickname supplies the name when no real name is present. Ambiguous identities stop the batch before writes and report candidate IDs.
+- **Renames:** use `--identity-map` to retain the existing ID when identity fields change. A completely changed name with no shared name/nickname cannot be detected automatically and must be mapped before import.
+- **History:** the input represents one daily rating snapshot per player. Update an existing same-date row only when `source=import` and `match_id=null`; insert missing dates. Match-linked history is untouched. Conflicting same-day input scores or multiple existing imported points on a relevant date block the batch. Raw per-match results are not daily snapshots.
+- **Preservation:** keep biographies and avatars, merge honors and team memberships, never lower peak Elo, and retain players/history absent from the input. Removing incorrect honors or memberships, or lowering an incorrect peak, requires separate review.
+- **Stale input:** block players whose latest input history is older than database history, or whose history is missing while the database has it. This cannot distinguish revisions from the same day.
+- **Retries:** identical input produces no further writes. A failed insert stops immediately because the server may have committed before the response was lost. Rerun preview against fresh database state to resume.
+
+An identity map is a JSON array using incoming identity fields and an existing ID from the report:
+
+```json
+[
+  {"name": "Example Player", "nick_name": "New Nickname", "region": "Shanghai", "player_id": 123}
+]
+```
+
+Save it to `python_files/asset/identity_map.json` and add `--identity-map python_files/asset/identity_map.json` to preview and apply. Use `player_id: null` only after confirming that same-name candidates are different people; an exact existing match is still reused.
+
+Offline preview and tests need only the Python standard library, no credentials or Supabase connection:
+
+```bash
+python python_files/migrate_old_data.py --file python_files/asset/elo_20260822.txt --snapshot python_files/asset/db_backup_20260917_before_elo_20260822.json
+python -m unittest discover -s python_files -p 'test_*.py' -v
+```
+
+`--snapshot` cannot be combined with `--apply`. Import and rank backfill share a local process lock on macOS/Linux. Writes remain sequential, not a cross-table transaction, with no database-level concurrency lock. Keep one writer across machines. Preflight conflicts prevent all writes; errors during application require a fresh preview to recover.
+
+Incremental import already updates `rank_change`. To update only that field, run `python python_files/backfill_rank_change.py --file ...`. It shares identity matching, preview, backups, and CLI options, never creates players, and no longer falls back to bulk name matching. `reset_import.py` is a separate destructive utility outside routine updates.
+
+## Validation and CI
+
+```bash
+npm ci
+npm test
+npm run test:python
+npx playwright install chromium
+npm run test:e2e
+```
+
+Unit tests cover request races, retries, and public configuration. SQL tests use embedded PostgreSQL to verify constraints, rollback, and role permissions. Browser tests build production assets and check sorting, scrolling, failures, profile routes, and mobile chart zoom with mocked endpoints. Tests never mutate the live database.
+
+Pull requests run `.github/workflows/checks.yml`. The `main` deployment runs those checks before building and publishing Pages. Python tests require no credentials or Supabase environment.
 
 ## Deployment
 
@@ -130,5 +181,5 @@ The router uses hash history (`#/...`), which keeps direct navigation and refres
 <!-- TODO: Add the maintainer name and contact channel. -->
 <!-- TODO: Add contribution guidelines or link to CONTRIBUTING.md. -->
 <!-- TODO: Choose and add a license. -->
-- [ ] **TODO:** Update the Python utilities to use incremental imports instead of a reset-and-reimport workflow.
+- [x] Incremental import with previews, identity conflict checks, backups, and repeatable execution.
 - [ ] **TODO:** Add an external link and poster for the Da Qiang Map page.

@@ -1,0 +1,134 @@
+import { test, expect } from '@playwright/test'
+
+const players = Array.from({ length: 125 }, (_, i) => ({
+  id: i + 1, name: '选手' + (i + 1), nick_name: null, region: '杭州',
+  current_elo: 900 - i, max_elo: 900, activity: i % 100, grade: 1, rank_change: '↑',
+  bio: '测试简介', achievements: { champion: ['测试赛冠军'] }
+}))
+
+async function fixture(page, handler) {
+  await page.route('**/rest/v1/**', async route => {
+    const url = new URL(route.request().url())
+    if (handler && await handler(route, url)) return
+    let body = []
+    if (url.pathname.endsWith('/players')) {
+      if (url.searchParams.has('id')) {
+        const id = Number(url.searchParams.get('id').replace('eq.', ''))
+        body = players.filter(row => row.id === id)
+      } else {
+        const activitySort = url.searchParams.get('order')?.startsWith('activity')
+        const ascending = url.searchParams.get('order')?.startsWith('activity.asc')
+        const sorted = [...players].sort(activitySort
+          ? (a, b) => (ascending ? a.activity - b.activity : b.activity - a.activity) || b.current_elo - a.current_elo || a.id - b.id
+          : (a, b) => b.current_elo - a.current_elo)
+        const offset = Number(url.searchParams.get('offset') || 0)
+        body = sorted.slice(offset, offset + Number(url.searchParams.get('limit') || 60))
+      }
+    } else if (url.pathname.endsWith('/player_teams')) {
+      body = [{ teams: { id: 1, name: '测试团体' } }]
+    } else if (url.pathname.endsWith('/elo_history')) {
+      body = url.searchParams.has('player_id')
+        ? (Number(url.searchParams.get('offset') || 0) === 0
+          ? [{ id: 1, date: '2024-01-01', new_elo: 500 }, { id: 2, date: '2025-01-01', new_elo: 700 }, { id: 3, date: '2026-01-01', new_elo: 900 }]
+          : [])
+        : [{ date: url.searchParams.get('order')?.includes('desc') ? '2026-08-22' : '2019-05-31' }]
+    }
+    await route.fulfill({ json: body })
+  })
+}
+
+test('ranking load failure can retry and scrolling loads each player once', async ({ page }) => {
+  let fail = true
+  await fixture(page, async (route, url) => {
+    if (fail && url.pathname.endsWith('/players')) {
+      fail = false
+      await route.fulfill({ status: 503, json: { message: 'Temporary error' } })
+      return true
+    }
+  })
+  await page.goto('/#/rank')
+  await expect(page.getByRole('alert')).toContainText('排名加载失败')
+  await page.getByRole('button', { name: '重试加载' }).click()
+  await expect(page.locator('.main-name').first()).toHaveText('选手1')
+  for (let i = 0; i < 8; i++) {
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+    if (await page.locator('.main-name').count() === 125) break
+    await page.waitForTimeout(100)
+  }
+  await expect(page.locator('.main-name')).toHaveCount(125)
+  const names = await page.locator('.main-name').allTextContents()
+  expect(new Set(names).size).toBe(125)
+  await expect(page.getByText('已加载全部')).toBeVisible()
+})
+
+test('rapid sorting never displays an earlier sort response', async ({ page }) => {
+  await fixture(page, async (route, url) => {
+    if (url.pathname.endsWith('/players') && url.searchParams.get('order')?.startsWith('current_elo')) {
+      await new Promise(resolve => setTimeout(resolve, 300))
+      // Fixture continues even if the old request was canceled.
+    }
+  })
+  await page.goto('/#/rank')
+  await expect(page.locator('.main-name').first()).toHaveText('选手1')
+  await page.locator('th').filter({ hasText: '活跃' }).locator('.descending').click()
+  await expect(page.locator('.main-name').first()).toHaveText('选手100')
+  await page.locator('th').filter({ hasText: '分数' }).locator('.descending').click()
+  await page.locator('th').filter({ hasText: '活跃' }).locator('.ascending').click()
+  await expect(page.locator('.main-name').first()).toHaveText('选手1')
+  await page.waitForTimeout(450)
+  await expect(page.locator('.main-name').nth(1)).toHaveText('选手101')
+  await page.locator('th').filter({ hasText: '活跃' }).locator('.ascending').click()
+  await expect(page.locator('.main-name').nth(1)).toHaveText('选手2')
+  await expect(page.locator('th').filter({ hasText: '分数' })).toHaveClass(/descending/)
+})
+
+test('profile failure retries, direct ID changes reload, and missing players are explicit', async ({ page }) => {
+  let fail = true
+  await fixture(page, async (route, url) => {
+    if (fail && url.pathname.endsWith('/elo_history')) {
+      fail = false
+      await route.fulfill({ status: 503, json: { message: 'Temporary error' } })
+      return true
+    }
+  })
+  await page.goto('/#/profile/1')
+  await expect(page.getByRole('alert')).toContainText('选手资料加载失败')
+  await page.getByRole('button', { name: '重试加载' }).click()
+  await expect(page.getByRole('heading', { name: '选手1', exact: true })).toBeVisible()
+  await page.evaluate(() => { location.hash = '/profile/2' })
+  await expect(page.getByRole('heading', { name: '选手2', exact: true })).toBeVisible()
+  await page.evaluate(() => { location.hash = '/profile/99999' })
+  await expect(page.getByText('未找到这位选手')).toBeVisible()
+  await page.getByRole('button', { name: '返回排行榜' }).click()
+  await expect(page).toHaveURL(/#\/rank$/)
+})
+
+test('mobile chart renders and survives zoom; layout stays within viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await fixture(page)
+  const errors = []
+  page.on('pageerror', error => errors.push(error.message))
+  await page.goto('/#/profile/1')
+  const canvas = page.locator('.chart canvas')
+  await expect(canvas).toBeVisible()
+  await canvas.scrollIntoViewIfNeeded()
+  const bluePixels = () => canvas.evaluate(node => {
+    const { data } = node.getContext('2d').getImageData(0, 0, node.width, node.height)
+    let count = 0
+    for (let i = 0; i < data.length; i += 4) {
+      if (data[i + 2] > data[i] + 30 && data[i + 2] > data[i + 1] + 20 && data[i + 3] > 0) count++
+    }
+    return count
+  })
+  await expect.poll(bluePixels).toBeGreaterThan(20)
+  // Let the entrance animation finish before checking the zoomed curve.
+  await page.waitForTimeout(1200)
+  const box = await canvas.boundingBox()
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+  await page.mouse.wheel(0, -150)
+  await expect(canvas).toBeVisible()
+  await expect.poll(bluePixels).toBeGreaterThan(20)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  expect(errors).toEqual([])
+  await page.screenshot({ path: 'test-results/profile-mobile.png', fullPage: true })
+})
