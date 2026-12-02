@@ -1,0 +1,79 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { validateEventCatalog, associateHistory, playerAwards, historyTooltip, createEventRepository, validDate, safeSourceUrl } from '../src/data/events.js'
+
+const event = (id = 'cup', title = '2025年·测试赛·木枪') => ({ id, title, date: '2025', awardTitles: [title], sources: [{ label: '赛事记录' }] })
+const link = (eventId = 'cup') => ({ eventId, playerId: 1, historyId: 10, date: '2025-05-02', source: { label: '核对过的成绩单' } })
+const data = () => ({ version: 1, events: [event()], ratingLinks: [link()] })
+
+test('links require the same player, history ID and date; dates alone never establish participation', () => {
+  const catalog = validateEventCatalog(data())
+  const history = [['2025-05-02', 500, 10], ['2025-05-02', 600, 11], ['2025-05-03', 700, 10]]
+  const awards = { champion: ['2025年·测试赛·木枪'] }
+  const points = associateHistory(history, 1, awards, catalog)
+  assert.deepEqual(points.map(p => p.events.length), [1, 0, 0])
+  assert.equal(points[0].events[0].awards[0].label, '冠军')
+  assert.deepEqual(associateHistory(history, 2, awards, catalog).map(p => p.events.length), [0, 0, 0])
+})
+
+test('one rating point can cover several events without inventing scores or mixing groups', () => {
+  const raw = data()
+  raw.events.push(event('carbon', '2025年·测试赛·碳枪'))
+  raw.ratingLinks.push(link('carbon'))
+  const catalog = validateEventCatalog(raw)
+  const points = associateHistory([['2025-05-02', 500, 10]], 1, { champion: ['2025年·测试赛·木枪'] }, catalog)
+  assert.equal(points.length, 1)
+  assert.equal(points[0].events.length, 2)
+  assert.equal(points[0].events[1].awards.length, 0)
+  assert.match(historyTooltip(points[0]), /暂无已收录获奖信息/)
+  assert.equal(playerAwards({ top6: ['尚未整理的新赛事'] }, catalog)[0].event, null)
+})
+
+test('catalog rejects ambiguous aliases, duplicate links, unsafe sources and invalid dates', () => {
+  for (const mutate of [
+    raw => raw.events.push(event('another')),
+    raw => raw.ratingLinks.push(link()),
+    raw => { raw.ratingLinks[0].eventId = 'missing' },
+    raw => { raw.ratingLinks[0].date = '2025-02-30' },
+    raw => { raw.events[0].date = '2025-02-30' },
+    raw => { raw.events[0].endDate = '2024' },
+    raw => { raw.events[0].sources[0].url = 'javascript:alert(1)' },
+    raw => { raw.ratingLinks[0].source = null }
+  ]) {
+    const raw = data(); mutate(raw)
+    assert.throws(() => validateEventCatalog(raw))
+  }
+  assert.equal(validDate('2024-02-29'), true)
+  assert.equal(validDate('2025-02-29'), false)
+  assert.equal(validDate('2025-13'), false)
+  assert.equal(validDate('2025'), true)
+  assert.equal(validDate('2025-05'), true)
+  assert.equal(safeSourceUrl('https://example.org/article'), 'https://example.org/article')
+  assert.equal(safeSourceUrl('https://user:password@example.org/'), null)
+})
+
+test('tooltip escapes source text and distinguishes unavailable data from missing associations', () => {
+  const raw = data(); raw.events[0].title = '<img src=x onerror=alert(1)>'
+  const points = associateHistory([['2025-05-02', 500, 10]], 1, {}, validateEventCatalog(raw))
+  const html = historyTooltip(points[0])
+  assert.ok(!html.includes('<img'))
+  assert.ok(html.includes('&lt;img'))
+  assert.match(historyTooltip(points[0], 'error'), /暂不可用/)
+  assert.match(historyTooltip({ date: '2025-05-02', elo: 500, events: [] }), /关联待补充/)
+})
+
+test('catalog retries failed or canceled reads and only caches validated successes', async () => {
+  let reads = 0
+  const controller = new AbortController()
+  const load = createEventRepository(async () => {
+    reads++
+    if (reads === 1) return new Response('{}', { status: 503 })
+    if (reads === 2) controller.abort()
+    return new Response(JSON.stringify(data()))
+  })
+  await assert.rejects(load())
+  await assert.rejects(load(controller.signal))
+  const catalog = await load()
+  assert.equal(await load(), catalog)
+  assert.equal(reads, 3)
+})

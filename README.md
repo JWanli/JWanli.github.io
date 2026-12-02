@@ -185,8 +185,19 @@ The router uses hash history (`#/...`), which keeps direct navigation and refres
 
 ## TODO
 
+P1 is being developed on `feat/event-rating-links`: the event catalog, chart hover/tap details, and award association display are implemented. All 61 event/division labels in existing honors are cataloged; precise dates and rating-point associations still need verification. See [event data maintenance](docs/event-data.md) (Chinese). P1 is the current focus; P2 is deferred. Production continues to deploy from `main`.
+
 <!-- TODO: Add the maintainer name and contact channel. -->
 <!-- TODO: Add contribution guidelines or link to CONTRIBUTING.md. -->
 <!-- TODO: Choose and add a license. -->
+
+Planned work, ordered from highest to lowest priority:
+
+- [ ] **P1 · Link competitions to rating history**: Organize the relationships between competitions, rating dates, and player awards; show the corresponding competition and awards when hovering over a player's rating curve.
+- [ ] **P2 · Historical milestones and activity timeline**: Present major events and activities in the Da Qiang community in chronological order.
+- [ ] **P3 · WeChat articles and Da Qiang Map**: Let visitors read WeChat Official Account articles within the website, and provide an external link to the Da Qiang Map.
+- [ ] **P4 · English pages**: Add an English version of the website.
+
+### Completed
+
 - [x] Incremental import with previews, identity conflict checks, backups, and repeatable execution.
-- [ ] **TODO:** Add an external link and poster for the Da Qiang Map page.

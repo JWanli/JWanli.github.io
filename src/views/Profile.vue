@@ -65,8 +65,10 @@
             </template>
             <el-empty v-if="!historyCount" description="暂无等级分历史" />
             <div v-else class="chart-container">
-              <v-chart class="chart" :option="chartOption" autoresize />
+              <v-chart ref="chart" class="chart" :option="chartOption" autoresize @showTip="onChartPoint" @click="onChartPoint" />
             </div>
+            <RatingEventDetails v-if="historyCount" :points="ratingPoints" :selected-index="selectedPoint"
+              :status="eventStatus" @select="selectPoint" @retry="reloadEvents" />
           </el-card>
         </div>
 
@@ -78,53 +80,16 @@
               </div>
             </template>
             
-            <!-- 添加 scroll-container 容器用于控制滚动 -->
             <div v-if="hasAchievements" class="achievements-scroll-container">
-              <div v-if="achievements.champion?.length" class="achieve-group">
-                <div class="achieve-title gold">🥇 冠军</div>
-                <div v-for="(item, i) in achievements.champion" :key="i" class="achieve-item">
-                  {{ item }}
-                </div>
-              </div>
-
-              <div v-if="achievements.runner_up?.length" class="achieve-group">
-                <div class="achieve-title silver">🥈 亚军</div>
-                <div v-for="(item, i) in achievements.runner_up" :key="i" class="achieve-item">
-                  {{ item }}
-                </div>
-              </div>
-
-              <!-- 新增：季军展示块 -->
-              <div v-if="achievements.third_place?.length" class="achieve-group">
-                <div class="achieve-title bronze">🥉 季军</div>
-                <div v-for="(item, i) in achievements.third_place" :key="i" class="achieve-item">
-                  {{ item }}
-                </div>
-              </div>
-
-              <div v-if="achievements.top4?.length" class="achieve-group">
-                <div class="achieve-title semi">🏅 四强</div>
-                <div v-for="(item, i) in achievements.top4" :key="i" class="achieve-item">
-                  {{ item }}
-                </div>
-              </div>
-
-              <!-- ✅ 新增：六强展示块（保持现有 semi 风格） -->
-              <div v-if="achievements.top6?.length" class="achieve-group">
-                <div class="achieve-title semi">🎗 六强</div>
-                <div v-for="(item, i) in achievements.top6" :key="i" class="achieve-item">
-                  {{ item }}
-                </div>
-              </div>
-
-              <div v-if="achievements.top8?.length" class="achieve-group">
-                <div class="achieve-title normal">🎖 八强</div>
-                <div v-for="(item, i) in achievements.top8" :key="i" class="achieve-item">
-                  {{ item }}
+              <div v-for="group in awardGroups" :key="group.kind" class="achieve-group">
+                <div class="achieve-title" :class="group.appearance[0]">{{ group.appearance[1] }} {{ group.label }}</div>
+                <div v-for="award in group.items" :key="award.title" class="achieve-item">
+                  <RouterLink v-if="award.event" :to="{ path: '/events', query: { event: award.event.id } }">{{ award.title }}</RouterLink>
+                  <span v-else>{{ award.title }}</span>
                 </div>
               </div>
             </div>
-            
+
             <el-empty v-else description="暂无主要赛事记录" :image-size="80"></el-empty>
           </el-card>
           
@@ -142,9 +107,11 @@
 </template>
 
 <script setup>
-import { ref, watch, onBeforeUnmount, computed } from 'vue'
+import { ref, shallowRef, watch, onBeforeUnmount, computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { fetchPlayerProfile } from '../data/ratings.js'
+import { AWARD_LABELS, loadEventCatalog, associateHistory, playerAwards, historyTooltip } from '../data/events.js'
+import RatingEventDetails from '../components/RatingEventDetails.vue'
 import { ArrowLeft } from '@element-plus/icons-vue'
 import { useWindowSize } from '@vueuse/core'
 
@@ -168,6 +135,39 @@ let requestController
 const teams = ref([]) // 存储团体列表
 const achievements = ref({}) // 存储荣誉对象
 const chartOption = ref({})
+const chart = ref(null)
+const rawHistory = ref([])
+const eventCatalog = shallowRef(null)
+const eventStatus = ref('loading')
+const selectedPoint = ref(0)
+const ratingPoints = computed(() => associateHistory(rawHistory.value, player.value?.id, achievements.value, eventCatalog.value))
+const awardGroups = computed(() => {
+  const awards = playerAwards(achievements.value, eventCatalog.value)
+  const appearance = { champion: ['gold', '🥇'], runner_up: ['silver', '🥈'], third_place: ['bronze', '🥉'], top4: ['semi', '🏅'], top6: ['semi', '🎗'], top8: ['normal', '🎖'] }
+  return Object.entries(AWARD_LABELS).map(([kind, label]) => ({ kind, label, appearance: appearance[kind], items: awards.filter(a => a.kind === kind) })).filter(group => group.items.length)
+})
+const selectPoint = index => {
+  if (!Number.isInteger(index) || index < 0 || index >= ratingPoints.value.length) return
+  selectedPoint.value = index
+  chart.value?.dispatchAction({ type: 'showTip', seriesIndex: 0, dataIndex: index })
+}
+const onChartPoint = event => {
+  if (Number.isInteger(event.dataIndex) && event.dataIndex >= 0 && event.dataIndex < ratingPoints.value.length) selectedPoint.value = event.dataIndex
+}
+const reloadEvents = async () => {
+  const version = requestVersion
+  const signal = requestController?.signal
+  eventStatus.value = 'loading'
+  try {
+    const catalog = await loadEventCatalog(signal)
+    if (version === requestVersion) {
+      eventCatalog.value = catalog
+      eventStatus.value = 'ready'
+    }
+  } catch {
+    if (version === requestVersion && !signal?.aborted) eventStatus.value = 'error'
+  }
+}
 const { width } = useWindowSize()
 
 const isNarrowScreen = computed(() => width.value < 768)
@@ -213,6 +213,10 @@ const fetchPlayerDetail = async () => {
   teams.value = []
   achievements.value = {}
   chartOption.value = {}
+  rawHistory.value = []
+  eventCatalog.value = null
+  selectedPoint.value = 0
+  void reloadEvents()
   historyCount.value = 0
   loadError.value = ''
   notFound.value = false
@@ -227,6 +231,8 @@ const fetchPlayerDetail = async () => {
     teams.value = result.teams
     achievements.value = result.player.achievements || {}
     historyCount.value = result.history.length
+    rawHistory.value = result.history
+    selectedPoint.value = Math.max(0, result.history.length - 1)
     setupChart(result.history, result.globalDateRange)
   } catch {
     if (version === requestVersion) loadError.value = '选手资料加载失败，请检查网络后重试。'
@@ -300,13 +306,14 @@ const setupChart = (historyPoints, globalDateRange) => {
   chartOption.value = {
     tooltip: {
       trigger: 'axis',
+      confine: true,
+      extraCssText: 'max-width: min(320px, 80vw); white-space: normal; overflow-wrap: anywhere;',
       axisPointer: { type: 'line' },
       formatter: (params) => {
         const point = Array.isArray(params) ? params[0] : params
         if (!point) return ''
 
-        const [dateValue, eloValue] = point.data || []
-        return `${formatChartDate(dateValue)}<br/>战力：${eloValue}`
+        return historyTooltip(ratingPoints.value[point.dataIndex], eventStatus.value)
       }
     },
     grid: { top: '10%', left: '3%', right: '4%', bottom: '3%', containLabel: true },
@@ -441,8 +448,8 @@ onBeforeUnmount(() => {
   gap: 20px;
   margin-top: 20px;
 }
-.left-col { flex: 2; }
-.right-col { flex: 1; min-width: 300px; }
+.left-col { flex: 2; min-width: 0; }
+.right-col { flex: 1; min-width: 0; }
 
 .chart-container { height: 350px; width: 100%; }
 
@@ -466,6 +473,8 @@ onBeforeUnmount(() => {
   background-color: transparent;
 }
 
+.achieve-item a { color: inherit; text-decoration: none; }
+.achieve-item a:hover { color: var(--el-color-primary); text-decoration: underline; }
 .achieve-group { margin-bottom: 15px; }
 .achieve-title { font-weight: bold; font-size: 14px; margin-bottom: 8px; padding-bottom: 5px; border-bottom: 1px dashed #eee; transition: border-color 0.3s; position: sticky; top: 0; background: #fff; z-index: 1; opacity: 0.95; }
 /* 深色模式下 title 背景需适配 */

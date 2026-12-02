@@ -57,6 +57,7 @@ const currentYear = new Date().getFullYear()
 const navigation = [
   { path: '/', label: '主页' },
   { path: '/rank', label: '排行榜' },
+  { path: '/events', label: '赛事' },
   { path: '/info', label: '信息' }
 ]
 </script>
