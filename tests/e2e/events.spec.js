@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test'
 const catalog = {
   version: 1,
   events: [
-    { id: 'spring-cup', title: '2025年·测试赛', series: '测试赛', date: '2025-03-01', awardTitles: ['2025年·测试赛·木枪'], sources: [{ label: '测试成绩单', url: 'https://example.org/results' }] },
+    { id: 'spring-cup', title: '2025年·测试赛', series: '测试赛', date: '2025-03-01', awardTitles: ['2025年·测试赛·木枪'], sources: [{ label: '测试成绩单', url: 'https://example.org/results' }], awards: [{ playerId: 1, name: '关联测试选手', kind: 'champion', title: '2025年·测试赛·木枪' }] },
     { id: 'summer-cup', title: '2024年·测试赛', series: '测试赛', date: '2024-08-01', awardTitles: ['2024年·测试赛'], sources: [{ label: '已收录荣誉' }] }
   ],
   ratingLinks: [{ eventId: 'spring-cup', playerId: 1, historyId: 12, date: '2025-03-05', source: { label: '核对后的结算记录' } }],
@@ -59,8 +59,13 @@ test('only the chart tooltip shows the competition and division award; original 
   await page.locator('.achieve-item a').click()
   await expect(page).toHaveURL(/#\/events\?event=spring-cup$/)
   await expect(page.getByRole('article')).toHaveCount(1)
-  await page.getByText('日期与资料来源', { exact: true }).click()
-  await expect(page.getByRole('article')).toContainText('测试成绩单')
+  const disclosure = page.getByRole('article').getByRole('button')
+  await expect(disclosure).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.getByRole('article').getByRole('link', { name: '关联测试选手' })).toBeVisible()
+  await disclosure.press('Enter')
+  await expect(disclosure).toHaveAttribute('aria-expanded', 'false')
+  await expect(page.getByRole('article').getByRole('link', { name: '关联测试选手' })).not.toBeVisible()
+  await expect(page.getByText('日期与资料来源', { exact: true })).toHaveCount(0)
 })
 
 test('catalog failure leaves the curve available and retries without leaking another player’s links', async ({ page }) => {
@@ -87,19 +92,32 @@ test('catalog failure leaves the curve available and retries without leaking ano
 test('real timeline merges divisions, sorts dates and filters multiple editions of a series', async ({ page }) => {
   await page.goto('/#/events')
   await expect(page.getByRole('article').first()).toBeVisible()
+  await expect(page.getByRole('button', { name: '2026年', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('article')).toHaveCount(10)
+  await expect(page.locator('.event-detail:visible')).toHaveCount(0)
+  expect((await page.getByRole('article').first().boundingBox()).height).toBeLessThan(100)
+  await page.getByRole('article').first().getByRole('button').click()
+  await expect(page.locator('.event-detail:visible')).toHaveCount(1)
+  await page.getByRole('article').nth(1).getByRole('button').click()
+  await expect(page.getByRole('article').first().getByRole('button')).toHaveAttribute('aria-expanded', 'false')
+  await expect(page.locator('.event-detail:visible')).toHaveCount(1)
+  await page.getByRole('button', { name: '全部年份', exact: true }).click()
+  await expect(page.getByRole('article')).toHaveCount(55)
+  await expect(page.locator('.event-detail:visible')).toHaveCount(0)
   const dates = await page.locator('time').evaluateAll(nodes => nodes.map(node => node.dateTime))
   expect(dates).toEqual([...dates].sort().reverse())
   await page.getByLabel('赛事系列', { exact: true }).selectOption('上海大枪交流会')
   await expect(page.getByRole('article')).toHaveCount(5)
-  await page.getByLabel('年份', { exact: true }).selectOption('2024')
+  await page.getByRole('button', { name: '2024年', exact: true }).click()
   await expect(page.getByRole('article')).toHaveCount(2)
   await expect(page.getByRole('article').first()).toContainText('冬季赛')
   await page.getByLabel('赛事系列', { exact: true }).selectOption('上海大枪赛')
   await expect(page.getByRole('article')).toHaveCount(6)
-  await page.getByLabel('年份', { exact: true }).selectOption('2020')
+  await page.getByRole('button', { name: '2020年', exact: true }).click()
   await expect(page.getByRole('article')).toHaveCount(1)
   await expect(page.getByRole('article')).toContainText('木枪')
   await expect(page.getByRole('article')).toContainText('碳枪')
+  await page.getByRole('article').getByRole('button').click()
   await expect(page.getByRole('region', { name: '木枪获奖', exact: true }).getByRole('link', { name: '宓小斐', exact: true })).toBeVisible()
   await expect(page.getByRole('region', { name: '碳枪获奖', exact: true }).getByRole('link', { name: '雷朋', exact: true })).toBeVisible()
   await expect(page.locator('time')).toHaveAttribute('datetime', '2020-10-04')
@@ -119,6 +137,8 @@ test('event cards include honors without same-day scores and link back to each p
   await page.getByLabel('搜索赛事').fill('南京')
   const card = page.getByRole('article')
   await expect(card).toHaveCount(1)
+  await expect(card.getByRole('button')).toHaveAttribute('aria-expanded', 'false')
+  await card.getByRole('button').click()
   await expect(card).toContainText('6 项已收录')
   await expect(card.locator('.award-row dd a')).toHaveCount(6)
   for (const name of ['刘昌裕', '潘思维', '张杰', '周雨芃', '孙坤阳', '王跃东']) {
@@ -138,6 +158,7 @@ test('event cards include honors without same-day scores and link back to each p
   await expect(card).toContainText('获奖资料待补充')
   await expect(card.locator('.award-row dd a')).toHaveCount(0)
   await page.getByLabel('搜索赛事').fill('南京')
+  await card.getByRole('button').click()
   await card.getByRole('link', { name: '潘思维', exact: true }).click()
   await expect(page).toHaveURL(/#\/profile\/340$/)
   await expect(page.getByRole('heading', { name: /关联测试选手/ })).toBeVisible()
@@ -159,6 +180,8 @@ test('mobile taps display the tooltip and the vertical timeline fits both themes
     await page.waitForTimeout(1200)
     await page.screenshot({ path: 'test-results/events-profile-mobile.png', fullPage: true })
     await page.getByRole('navigation', { name: '主导航' }).getByRole('link', { name: '赛事', exact: true }).click()
+    await expect(page.getByRole('article')).toHaveCount(1)
+    await page.getByRole('button', { name: '全部年份', exact: true }).click()
     await expect(page.getByRole('article')).toHaveCount(2)
     await expect(page.locator('.events-page')).toHaveCSS('opacity', '1')
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
