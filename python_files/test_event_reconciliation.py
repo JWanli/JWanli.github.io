@@ -27,6 +27,9 @@ class EventReconciliationTests(unittest.TestCase):
         self.assertEqual(catalog['ratingLinks'][0]['method'], 'label')
         self.assertEqual(catalog['ratingLinks'][1]['method'], 'cohort')
         self.assertEqual(report['summary']['linkedHistoryPoints'], 2)
+        self.assertEqual(catalog['events'][0]['participants'], [
+            {'playerId': 1, 'name': '甲', 'region': '上海', 'status': 'recorded', 'evidence': ['award', 'label']},
+            {'playerId': 2, 'name': '乙', 'region': '上海', 'status': 'inferred', 'evidence': ['cohort']}])
 
     def test_shared_date_does_not_assign_every_player_to_every_event(self):
         raw, snapshot, decisions = fixture()
@@ -46,6 +49,8 @@ class EventReconciliationTests(unittest.TestCase):
         self.assertEqual(len(report['anomalies']), 1)
         self.assertEqual(catalog['events'][0]['awards'], [
             {'playerId': 1, 'name': '甲', 'kind': 'champion', 'title': '2025年·测试赛·木枪'}])
+        self.assertEqual(catalog['events'][0]['participants'], [
+            {'playerId': 1, 'name': '甲', 'region': '上海', 'status': 'recorded', 'evidence': ['award']}])
 
     def test_event_awards_include_manual_profile_honors_without_history_or_txt_rows(self):
         raw, snapshot, decisions = fixture()
@@ -56,6 +61,7 @@ class EventReconciliationTests(unittest.TestCase):
                          [(1, 'champion'), (3, 'champion'), (3, 'top8')])
         self.assertEqual(report['summary']['awards'], 3)
         self.assertNotIn(3, [link['playerId'] for link in catalog['ratingLinks']])
+        self.assertEqual(len([p for p in catalog['events'][0]['participants'] if p['playerId'] == 3]), 1)
 
     def test_changed_score_or_ambiguous_identity_stops_generation(self):
         raw, snapshot, decisions = fixture()
@@ -94,6 +100,21 @@ class EventReconciliationTests(unittest.TestCase):
         self.assertEqual(catalog['events'][0]['endDate'], '2025-05-03')
         self.assertEqual(len(catalog['ratingLinks']), 3)
         self.assertEqual(report['anomalies'], [])
+        self.assertEqual(len(catalog['events'][0]['participants']), 2)
+
+    def test_levels_round_trip_without_changing_scores_awards_or_participation(self):
+        raw, snapshot, decisions = fixture()
+        before, _ = reconcile(raw, snapshot, decisions)
+        decisions['levels'] = [{'id': 'a', 'label': 'A级', 'order': 10, 'tone': 'blue'}]
+        decisions['events'][0]['levelId'] = 'a'
+        decisions['events'][0]['divisionLevels'] = {'2025年·测试赛·木枪': None}
+        after, _ = reconcile(raw, snapshot, decisions)
+        self.assertEqual(after['levels'], decisions['levels'])
+        self.assertEqual(after['events'][0]['divisionLevels'], decisions['events'][0]['divisionLevels'])
+        self.assertEqual(after['events'][0]['levelId'], 'a')
+        for key in ['participants', 'awards', 'ratingDates']:
+            self.assertEqual(before['events'][0][key], after['events'][0][key])
+        self.assertEqual(before['ratingLinks'], after['ratingLinks'])
 
 
 if __name__ == '__main__':

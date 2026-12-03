@@ -20,19 +20,30 @@ export function safeSourceUrl(url) {
 const text = value => typeof value === 'string' && value.trim().length > 0
 const positiveId = value => Number.isSafeInteger(value) && value > 0
 const validSource = source => source && text(source.label) && (!source.url || safeSourceUrl(source.url))
+const LEVEL_TONES = ['blue', 'violet', 'amber', 'teal', 'gray']
 
 // Both the build and browser validate this branch-owned file. There is no
 // date/name guessing: every rating link names a player and an existing point.
 export function validateEventCatalog(data) {
   const fail = message => { throw new Error(`赛事资料：${message}`) }
   if (data?.version !== 1 || !Array.isArray(data.events) || !Array.isArray(data.ratingLinks)) fail('格式不正确')
-  const byId = new Map(), byAwardTitle = new Map(), linksByPlayer = new Map(), exchangesByPlayer = new Map()
+  const byId = new Map(), byAwardTitle = new Map(), linksByPlayer = new Map(), exchangesByPlayer = new Map(), levelById = new Map()
+  if (data.levels !== undefined && !Array.isArray(data.levels)) fail('赛事级别格式不正确')
+  for (const level of data.levels || []) {
+    if (!/^[a-z0-9][a-z0-9-]*$/.test(level.id || '') || levelById.has(level.id) || !text(level.label) || !Number.isFinite(level.order) || !LEVEL_TONES.includes(level.tone)) fail('赛事级别定义无效或重复')
+    levelById.set(level.id, level)
+  }
   for (const event of data.events) {
     if (!/^[a-z0-9][a-z0-9-]*$/.test(event.id || '') || byId.has(event.id)) fail('赛事 ID 缺失或重复')
     if (!text(event.title) || !validDate(event.date)) fail(`${event.id} 的名称或日期无效`)
     if (event.series !== undefined && !text(event.series)) fail('赛事系列名称无效')
     if (event.endDate && (!validDate(event.endDate) || event.endDate.length !== event.date.length || event.endDate < event.date)) fail(`${event.id} 的结束日期无效`)
     if (!Array.isArray(event.awardTitles) || !event.awardTitles.length) fail(`${event.id} 缺少原始荣誉名称`)
+    if (event.levelId != null && !levelById.has(event.levelId)) fail('赛事引用了未定义的级别')
+    if (event.divisionLevels !== undefined && (!event.divisionLevels || typeof event.divisionLevels !== 'object' || Array.isArray(event.divisionLevels))) fail('组别级别格式不正确')
+    for (const [title, id] of Object.entries(event.divisionLevels || {})) {
+      if (!event.awardTitles.includes(title) || (id !== null && !levelById.has(id))) fail('组别引用了无效的名称或级别')
+    }
     if (!Array.isArray(event.sources) || !event.sources.length || !event.sources.every(validSource)) fail(`${event.id} 缺少有效来源`)
     for (const title of event.awardTitles) {
       if (!text(title) || byAwardTitle.has(title)) fail('原始荣誉名称缺失或重复归属')
@@ -71,7 +82,43 @@ export function validateEventCatalog(data) {
     if (!exchangesByPlayer.has(row.playerId)) exchangesByPlayer.set(row.playerId, [])
     exchangesByPlayer.get(row.playerId).push(row)
   }
-  return { ...data, byId, byAwardTitle, linksByPlayer, exchangesByPlayer }
+  for (const event of data.events) {
+    if (event.participants === undefined) continue
+    if (!Array.isArray(event.participants)) fail('参赛名单格式不正确')
+    const expected = new Map(), names = new Map(), participantIds = new Set()
+    const add = (id, evidence) => { if (!expected.has(id)) expected.set(id, new Set()); expected.get(id).add(evidence) }
+    for (const link of data.ratingLinks.filter(link => byId.get(link.eventId).id === event.id)) {
+      if (!['label', 'award', 'cohort'].includes(link.method)) fail('参赛名单对应的历史关联缺少依据')
+      add(link.playerId, link.method)
+    }
+    for (const award of event.awards || []) { add(award.playerId, 'award'); names.set(award.playerId, award.name) }
+    for (const person of event.participants) {
+      const evidence = expected.get(person.playerId)
+      if (!positiveId(person.playerId) || !text(person.name) || !evidence || participantIds.has(person.playerId)) fail('参赛名单中的选手无效、重复或缺少依据')
+      if (person.region !== undefined && typeof person.region !== 'string') fail('参赛选手地区格式不正确')
+      if (names.has(person.playerId) && names.get(person.playerId) !== person.name) fail('参赛名单与获奖选手姓名不一致')
+      if (!Array.isArray(person.evidence) || new Set(person.evidence).size !== person.evidence.length || person.evidence.length !== evidence.size || person.evidence.some(item => !evidence.has(item))) fail('参赛名单依据与已有记录不一致')
+      const status = evidence.has('label') || evidence.has('award') ? 'recorded' : 'inferred'
+      if (person.status !== status) fail('参赛名单确认状态与依据不一致')
+      participantIds.add(person.playerId)
+    }
+    if (participantIds.size !== expected.size) fail('参赛名单遗漏已有记录中的选手')
+  }
+  return { ...data, byId, byAwardTitle, linksByPlayer, exchangesByPlayer, levelById }
+}
+
+export function eventLevelBadges(event, catalog) {
+  const assignments = event.awardTitles.map(title => ({ title,
+    id: Object.hasOwn(event.divisionLevels || {}, title) ? event.divisionLevels[title] : event.levelId || null }))
+  if (new Set(assignments.map(item => item.id)).size === 1) {
+    const level = catalog?.levelById.get(assignments[0]?.id)
+    return level ? [{ ...level, key: level.id, text: level.label }] : []
+  }
+  return assignments.flatMap(({ title, id }) => {
+    const level = catalog?.levelById.get(id)
+    const division = title.startsWith(`${event.title}·`) ? title.slice(event.title.length + 1) : title
+    return level ? [{ ...level, key: title, text: `${division} · ${level.label}` }] : []
+  })
 }
 
 export function formatEventDate(event) {

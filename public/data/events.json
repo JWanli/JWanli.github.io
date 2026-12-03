@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "levels": [],
   "events": [
     {
       "id": "event-a8d8cca55cf8",
@@ -21,6 +22,66 @@
         }
       ],
       "playerCount": 4,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 325,
+          "name": "宓小斐",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 337,
+          "name": "吕昊",
+          "region": "南京",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 362,
+          "name": "封凯",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 397,
+          "name": "吴昱",
+          "region": "清远",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 554,
+          "name": "李俊宏",
+          "region": "襄阳",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 626,
+          "name": "张义帆",
+          "region": "苏州",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 337,
@@ -71,6 +132,130 @@
         }
       ],
       "playerCount": 9,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 319,
+          "name": "雷朋",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 325,
+          "name": "宓小斐",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 331,
+          "name": "黄宇光",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 362,
+          "name": "封凯",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 409,
+          "name": "任君秋",
+          "region": "江阴",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 410,
+          "name": "宋言鹏",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 435,
+          "name": "冯毅",
+          "region": "襄阳",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 448,
+          "name": "马诚昀",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 477,
+          "name": "贾凌",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 565,
+          "name": "臧传祥",
+          "region": "江阴",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 566,
+          "name": "李丹宸",
+          "region": "张家港",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 584,
+          "name": "陈保林",
+          "region": "溧阳",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 616,
+          "name": "张有明",
+          "region": "江西",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 325,
@@ -142,6 +327,140 @@
         }
       ],
       "playerCount": 14,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 305,
+          "name": "张孝辉",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 307,
+          "name": "徐志鹏",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 308,
+          "name": "周玉珍",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 311,
+          "name": "王慧林",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 313,
+          "name": "梁哲鸣",
+          "region": "西安",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 325,
+          "name": "宓小斐",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 362,
+          "name": "封凯",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 368,
+          "name": "王晶",
+          "region": "西安",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 408,
+          "name": "杨俊伟",
+          "region": "西安",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 459,
+          "name": "毛晓钧",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 486,
+          "name": "李闻浩",
+          "region": "江阴",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 511,
+          "name": "徐浩然",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 522,
+          "name": "张源",
+          "region": "西安",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 584,
+          "name": "陈保林",
+          "region": "溧阳",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 307,
@@ -192,6 +511,86 @@
         }
       ],
       "playerCount": 8,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 303,
+          "name": "乔岩",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 305,
+          "name": "张孝辉",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 307,
+          "name": "徐志鹏",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 319,
+          "name": "雷朋",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 331,
+          "name": "黄宇光",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 343,
+          "name": "盛弘源",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 362,
+          "name": "封凯",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 410,
+          "name": "宋言鹏",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 307,
@@ -257,6 +656,144 @@
         }
       ],
       "playerCount": 14,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 303,
+          "name": "乔岩",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 305,
+          "name": "张孝辉",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 307,
+          "name": "徐志鹏",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 308,
+          "name": "周玉珍",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 310,
+          "name": "黄冠华",
+          "region": "南宁",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 313,
+          "name": "梁哲鸣",
+          "region": "西安",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 314,
+          "name": "古旭东",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 323,
+          "name": "陈德禄",
+          "region": "新乡",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 325,
+          "name": "宓小斐",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 383,
+          "name": "赵展",
+          "region": "西安",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 397,
+          "name": "吴昱",
+          "region": "清远",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 440,
+          "name": "陈俐君",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 458,
+          "name": "赵楚",
+          "region": "武汉",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 536,
+          "name": "王汇海",
+          "region": "青岛",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 305,
@@ -331,6 +868,179 @@
         }
       ],
       "playerCount": 18,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 306,
+          "name": "江鹏宇",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 309,
+          "name": "董照国",
+          "region": "北京",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 310,
+          "name": "黄冠华",
+          "region": "南宁",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 316,
+          "name": "苏义翔",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 317,
+          "name": "梅光耀",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 331,
+          "name": "黄宇光",
+          "region": "北京",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 343,
+          "name": "盛弘源",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 353,
+          "name": "王一越",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 399,
+          "name": "董文峰",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 409,
+          "name": "任君秋",
+          "region": "江阴",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 413,
+          "name": "张芮",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 434,
+          "name": "钱鑫",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 486,
+          "name": "李闻浩",
+          "region": "江阴",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 538,
+          "name": "雷绍",
+          "region": "",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 550,
+          "name": "孙新多",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 566,
+          "name": "李丹宸",
+          "region": "张家港",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 584,
+          "name": "陈保林",
+          "region": "溧阳",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 615,
+          "name": "徐立鑫",
+          "region": "",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 310,
@@ -402,6 +1112,110 @@
         }
       ],
       "playerCount": 5,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 312,
+          "name": "郑翔元",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 314,
+          "name": "古旭东",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 315,
+          "name": "河原瑠我",
+          "region": "大阪",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 322,
+          "name": "林宏谕",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 334,
+          "name": "颜金源",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 339,
+          "name": "曾炜轩",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 370,
+          "name": "廖启光",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 425,
+          "name": "邱玮淞",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 439,
+          "name": "吴家玮",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 455,
+          "name": "苏伯承",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 472,
+          "name": "王皓正",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 312,
@@ -473,6 +1287,74 @@
         }
       ],
       "playerCount": 4,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 314,
+          "name": "古旭东",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 315,
+          "name": "河原瑠我",
+          "region": "大阪",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 322,
+          "name": "林宏谕",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 364,
+          "name": "黄逸岚",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 381,
+          "name": "刘昌裕",
+          "region": "台湾",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 400,
+          "name": "吕明翰",
+          "region": "台湾",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 493,
+          "name": "曲在平",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 314,
@@ -520,6 +1402,120 @@
         }
       ],
       "playerCount": 10,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 304,
+          "name": "黄灿杰",
+          "region": "泉州",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 312,
+          "name": "郑翔元",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 314,
+          "name": "古旭东",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 351,
+          "name": "林峻而",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 387,
+          "name": "陈允皓",
+          "region": "台湾",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 401,
+          "name": "邓立生",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 439,
+          "name": "吴家玮",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 452,
+          "name": "吕宏晖",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 472,
+          "name": "王皓正",
+          "region": "台湾",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 476,
+          "name": "蒋进泓",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 500,
+          "name": "卓庭意",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 534,
+          "name": "林钰",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 304,
@@ -567,6 +1563,65 @@
         }
       ],
       "playerCount": 1,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 312,
+          "name": "郑翔元",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 314,
+          "name": "古旭东",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 315,
+          "name": "河原瑠我",
+          "region": "大阪",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 351,
+          "name": "林峻而",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 370,
+          "name": "廖启光",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 476,
+          "name": "蒋进泓",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 312,
@@ -630,6 +1685,56 @@
         }
       ],
       "playerCount": 1,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 312,
+          "name": "郑翔元",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 314,
+          "name": "古旭东",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 315,
+          "name": "河原瑠我",
+          "region": "大阪",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 370,
+          "name": "廖启光",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 534,
+          "name": "林钰",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 314,
@@ -683,6 +1788,73 @@
         }
       ],
       "playerCount": 1,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 304,
+          "name": "黄灿杰",
+          "region": "泉州",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 312,
+          "name": "郑翔元",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 314,
+          "name": "古旭东",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 315,
+          "name": "河原瑠我",
+          "region": "大阪",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 322,
+          "name": "林宏谕",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 351,
+          "name": "林峻而",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 488,
+          "name": "江永在",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 314,
@@ -742,6 +1914,162 @@
         }
       ],
       "playerCount": 16,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 303,
+          "name": "乔岩",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 305,
+          "name": "张孝辉",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 306,
+          "name": "江鹏宇",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 307,
+          "name": "徐志鹏",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 310,
+          "name": "黄冠华",
+          "region": "南宁",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 312,
+          "name": "郑翔元",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 314,
+          "name": "古旭东",
+          "region": "台湾",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 315,
+          "name": "河原瑠我",
+          "region": "大阪",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 316,
+          "name": "苏义翔",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 317,
+          "name": "梅光耀",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 319,
+          "name": "雷朋",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 322,
+          "name": "林宏谕",
+          "region": "台湾",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 323,
+          "name": "陈德禄",
+          "region": "新乡",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 330,
+          "name": "罗希迅",
+          "region": "新乡",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 337,
+          "name": "吕昊",
+          "region": "南京",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 346,
+          "name": "田玉龙",
+          "region": "天津",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 303,
@@ -813,6 +2141,158 @@
         }
       ],
       "playerCount": 16,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 303,
+          "name": "乔岩",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 304,
+          "name": "黄灿杰",
+          "region": "泉州",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 306,
+          "name": "江鹏宇",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 309,
+          "name": "董照国",
+          "region": "北京",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 323,
+          "name": "陈德禄",
+          "region": "新乡",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 330,
+          "name": "罗希迅",
+          "region": "新乡",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 361,
+          "name": "朱思韬",
+          "region": "重庆",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 375,
+          "name": "代俊星",
+          "region": "西安",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 416,
+          "name": "王雷",
+          "region": "西安",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 433,
+          "name": "蔡玉华",
+          "region": "新乡",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 435,
+          "name": "冯毅",
+          "region": "襄阳",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 437,
+          "name": "刘涵钰",
+          "region": "石家庄",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 531,
+          "name": "张哲源",
+          "region": "西安",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 594,
+          "name": "张龙",
+          "region": "西安",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 595,
+          "name": "唐宏",
+          "region": "陕西",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 612,
+          "name": "张之野",
+          "region": "陕西",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 323,
@@ -860,6 +2340,284 @@
         }
       ],
       "playerCount": 30,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 306,
+          "name": "江鹏宇",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 309,
+          "name": "董照国",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 313,
+          "name": "梁哲鸣",
+          "region": "西安",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 316,
+          "name": "苏义翔",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 317,
+          "name": "梅光耀",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 319,
+          "name": "雷朋",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 327,
+          "name": "周立人",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 340,
+          "name": "潘思维",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 343,
+          "name": "盛弘源",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 352,
+          "name": "王跃东",
+          "region": "宁波",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 358,
+          "name": "施佳猛",
+          "region": "福州",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 374,
+          "name": "孙坤阳",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 378,
+          "name": "金俊镐",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 379,
+          "name": "杨宋泽祺",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 394,
+          "name": "周雨芃",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 403,
+          "name": "张宸赫",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 406,
+          "name": "上清持卜",
+          "region": "常州",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 409,
+          "name": "任君秋",
+          "region": "江阴",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 420,
+          "name": "王皓辰",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 423,
+          "name": "郭晓寒",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 426,
+          "name": "张宸溢",
+          "region": "常州",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 428,
+          "name": "朱豪杰",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 434,
+          "name": "钱鑫",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 436,
+          "name": "罗子奥",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 474,
+          "name": "汤君阳",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 484,
+          "name": "陈家麟",
+          "region": "南京",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 508,
+          "name": "邓智文",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 514,
+          "name": "林峰祥",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 526,
+          "name": "雷翀",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 568,
+          "name": "孙家峰",
+          "region": "常州",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 306,
@@ -907,6 +2665,124 @@
         }
       ],
       "playerCount": 12,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 303,
+          "name": "乔岩",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 305,
+          "name": "张孝辉",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 309,
+          "name": "董照国",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 317,
+          "name": "梅光耀",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 325,
+          "name": "宓小斐",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 327,
+          "name": "周立人",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 340,
+          "name": "潘思维",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 343,
+          "name": "盛弘源",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 374,
+          "name": "孙坤阳",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 399,
+          "name": "董文峰",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 409,
+          "name": "任君秋",
+          "region": "江阴",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 434,
+          "name": "钱鑫",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 303,
@@ -969,6 +2845,96 @@
         }
       ],
       "playerCount": 9,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 304,
+          "name": "黄灿杰",
+          "region": "泉州",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 316,
+          "name": "苏义翔",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 325,
+          "name": "宓小斐",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 327,
+          "name": "周立人",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 343,
+          "name": "盛弘源",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 362,
+          "name": "封凯",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 383,
+          "name": "赵展",
+          "region": "西安",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 410,
+          "name": "宋言鹏",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 471,
+          "name": "李安宸",
+          "region": "云南",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 304,
@@ -1043,6 +3009,65 @@
         }
       ],
       "playerCount": 1,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 340,
+          "name": "潘思维",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 352,
+          "name": "王跃东",
+          "region": "宁波",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 374,
+          "name": "孙坤阳",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 381,
+          "name": "刘昌裕",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 393,
+          "name": "张杰",
+          "region": "南京",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 394,
+          "name": "周雨芃",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 381,
@@ -1102,6 +3127,86 @@
         }
       ],
       "playerCount": 8,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 312,
+          "name": "郑翔元",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 321,
+          "name": "薛钧豪",
+          "region": "香港",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 351,
+          "name": "林峻而",
+          "region": "台湾",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 381,
+          "name": "刘昌裕",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 400,
+          "name": "吕明翰",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 431,
+          "name": "黎式之",
+          "region": "香港",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 481,
+          "name": "黎凯辉",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 493,
+          "name": "曲在平",
+          "region": "台湾",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 312,
@@ -1149,6 +3254,97 @@
         }
       ],
       "playerCount": 9,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 312,
+          "name": "郑翔元",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 351,
+          "name": "林峻而",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 387,
+          "name": "陈允皓",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 411,
+          "name": "陈伯年",
+          "region": "台湾",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 452,
+          "name": "吕宏晖",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 455,
+          "name": "苏伯承",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 472,
+          "name": "王皓正",
+          "region": "台湾",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 476,
+          "name": "蒋进泓",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 534,
+          "name": "林钰",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 312,
@@ -1208,6 +3404,94 @@
         }
       ],
       "playerCount": 6,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 304,
+          "name": "黄灿杰",
+          "region": "泉州",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 314,
+          "name": "古旭东",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 315,
+          "name": "河原瑠我",
+          "region": "大阪",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 322,
+          "name": "林宏谕",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 387,
+          "name": "陈允皓",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 455,
+          "name": "苏伯承",
+          "region": "台湾",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 472,
+          "name": "王皓正",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 512,
+          "name": "薛台佑",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 523,
+          "name": "徐明楷",
+          "region": "台湾",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 314,
@@ -1267,6 +3551,124 @@
         }
       ],
       "playerCount": 12,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 303,
+          "name": "乔岩",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 305,
+          "name": "张孝辉",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 306,
+          "name": "江鹏宇",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 307,
+          "name": "徐志鹏",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 309,
+          "name": "董照国",
+          "region": "北京",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 310,
+          "name": "黄冠华",
+          "region": "南宁",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 313,
+          "name": "梁哲鸣",
+          "region": "西安",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 314,
+          "name": "古旭东",
+          "region": "台湾",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 315,
+          "name": "河原瑠我",
+          "region": "大阪",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 322,
+          "name": "林宏谕",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 332,
+          "name": "杨傲",
+          "region": "石家庄",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 344,
+          "name": "王飞洋",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 303,
@@ -1326,6 +3728,83 @@
         }
       ],
       "playerCount": 8,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 303,
+          "name": "乔岩",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 305,
+          "name": "张孝辉",
+          "region": "涉县",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 307,
+          "name": "徐志鹏",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 320,
+          "name": "卢玉锟",
+          "region": "北京",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 332,
+          "name": "杨傲",
+          "region": "石家庄",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 344,
+          "name": "王飞洋",
+          "region": "涉县",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 383,
+          "name": "赵展",
+          "region": "西安",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 543,
+          "name": "李占朝",
+          "region": "焦作",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 303,
@@ -1355,6 +3834,65 @@
         }
       ],
       "playerCount": 6,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 305,
+          "name": "张孝辉",
+          "region": "涉县",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 307,
+          "name": "徐志鹏",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 309,
+          "name": "董照国",
+          "region": "北京",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 320,
+          "name": "卢玉锟",
+          "region": "北京",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 344,
+          "name": "王飞洋",
+          "region": "涉县",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 346,
+          "name": "田玉龙",
+          "region": "天津",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 307,
@@ -1384,6 +3922,65 @@
         }
       ],
       "playerCount": 6,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 304,
+          "name": "黄灿杰",
+          "region": "泉州",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 305,
+          "name": "张孝辉",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 314,
+          "name": "古旭东",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 332,
+          "name": "杨傲",
+          "region": "石家庄",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 344,
+          "name": "王飞洋",
+          "region": "涉县",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 346,
+          "name": "田玉龙",
+          "region": "天津",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 305,
@@ -1413,6 +4010,83 @@
         }
       ],
       "playerCount": 8,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 309,
+          "name": "董照国",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 332,
+          "name": "杨傲",
+          "region": "石家庄",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 344,
+          "name": "王飞洋",
+          "region": "涉县",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 346,
+          "name": "田玉龙",
+          "region": "天津",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 373,
+          "name": "刘振鹏",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 516,
+          "name": "郑飞超",
+          "region": "成安",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 543,
+          "name": "李占朝",
+          "region": "焦作",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 586,
+          "name": "王洪亮",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 309,
@@ -1442,6 +4116,83 @@
         }
       ],
       "playerCount": 8,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 310,
+          "name": "黄冠华",
+          "region": "南宁",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 315,
+          "name": "河原瑠我",
+          "region": "大阪",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 332,
+          "name": "杨傲",
+          "region": "石家庄",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 344,
+          "name": "王飞洋",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 373,
+          "name": "刘振鹏",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 516,
+          "name": "郑飞超",
+          "region": "成安",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 525,
+          "name": "李正国",
+          "region": "邢台",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 586,
+          "name": "王洪亮",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 332,
@@ -1471,6 +4222,59 @@
         }
       ],
       "playerCount": 5,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 326,
+          "name": "龙相志",
+          "region": "重庆",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 329,
+          "name": "冯学舟",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 361,
+          "name": "朱思韬",
+          "region": "重庆",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 417,
+          "name": "蒋汉君",
+          "region": "成都",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 513,
+          "name": "裴庆",
+          "region": "重庆",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 329,
@@ -1521,6 +4325,216 @@
         }
       ],
       "playerCount": 21,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 304,
+          "name": "黄灿杰",
+          "region": "泉州",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 306,
+          "name": "江鹏宇",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 307,
+          "name": "徐志鹏",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 308,
+          "name": "周玉珍",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 309,
+          "name": "董照国",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 310,
+          "name": "黄冠华",
+          "region": "南宁",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 314,
+          "name": "古旭东",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 319,
+          "name": "雷朋",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 320,
+          "name": "卢玉锟",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 331,
+          "name": "黄宇光",
+          "region": "北京",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 362,
+          "name": "封凯",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 368,
+          "name": "王晶",
+          "region": "西安",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 374,
+          "name": "孙坤阳",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 375,
+          "name": "代俊星",
+          "region": "西安",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 383,
+          "name": "赵展",
+          "region": "西安",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 416,
+          "name": "王雷",
+          "region": "西安",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 422,
+          "name": "韩旭",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 435,
+          "name": "冯毅",
+          "region": "襄阳",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 492,
+          "name": "曲强",
+          "region": "北京",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 522,
+          "name": "张源",
+          "region": "西安",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 541,
+          "name": "戚传钊",
+          "region": "陕西",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 562,
+          "name": "陈嘉旭",
+          "region": "黑龙江",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 308,
@@ -1604,6 +4618,140 @@
         }
       ],
       "playerCount": 14,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 328,
+          "name": "粟翊",
+          "region": "成都",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 371,
+          "name": "李书洁",
+          "region": "成都",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 412,
+          "name": "我道",
+          "region": "成都",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 417,
+          "name": "蒋汉君",
+          "region": "成都",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 438,
+          "name": "郭雨嘉",
+          "region": "成都",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 461,
+          "name": "孙浩东",
+          "region": "新野",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 463,
+          "name": "杨昱剑",
+          "region": "",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 501,
+          "name": "魏方舟",
+          "region": "北京",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 510,
+          "name": "莫子恺",
+          "region": "长沙",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 521,
+          "name": "罗甘霖",
+          "region": "成都",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 530,
+          "name": "李杰",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 573,
+          "name": "黄勇",
+          "region": "成都",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 589,
+          "name": "汪净宇",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 605,
+          "name": "李赞",
+          "region": "成都",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 371,
@@ -1651,6 +4799,306 @@
         }
       ],
       "playerCount": 32,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 309,
+          "name": "董照国",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 314,
+          "name": "古旭东",
+          "region": "台湾",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 319,
+          "name": "雷朋",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 324,
+          "name": "殷照骅",
+          "region": "泉州",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 325,
+          "name": "宓小斐",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 327,
+          "name": "周立人",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 328,
+          "name": "粟翊",
+          "region": "成都",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 340,
+          "name": "潘思维",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 358,
+          "name": "施佳猛",
+          "region": "福州",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 362,
+          "name": "封凯",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 366,
+          "name": "张华峰",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 382,
+          "name": "徐芊",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 403,
+          "name": "张宸赫",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 406,
+          "name": "上清持卜",
+          "region": "常州",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 409,
+          "name": "任君秋",
+          "region": "江阴",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 412,
+          "name": "我道",
+          "region": "成都",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 418,
+          "name": "罗熙宸",
+          "region": "南京",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 419,
+          "name": "徐煜宸",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 432,
+          "name": "殷文龙",
+          "region": "江阴",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 434,
+          "name": "钱鑫",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 444,
+          "name": "徐鹏",
+          "region": "常州",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 445,
+          "name": "范锐涛",
+          "region": "福州",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 464,
+          "name": "蔡云寅",
+          "region": "南京",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 467,
+          "name": "杨寅",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 484,
+          "name": "陈家麟",
+          "region": "南京",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 492,
+          "name": "曲强",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 518,
+          "name": "常昊",
+          "region": "杭州",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 537,
+          "name": "王镇",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 539,
+          "name": "姚文君",
+          "region": "泉州",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 545,
+          "name": "丁维",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 553,
+          "name": "吴峻峰",
+          "region": "福州",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 597,
+          "name": "郝元楚越",
+          "region": "宜兴",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 366,
@@ -1722,6 +5170,256 @@
         }
       ],
       "playerCount": 27,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 304,
+          "name": "黄灿杰",
+          "region": "泉州",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 306,
+          "name": "江鹏宇",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 307,
+          "name": "徐志鹏",
+          "region": "涉县",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 310,
+          "name": "黄冠华",
+          "region": "南宁",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 314,
+          "name": "古旭东",
+          "region": "台湾",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 316,
+          "name": "苏义翔",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 319,
+          "name": "雷朋",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 325,
+          "name": "宓小斐",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 327,
+          "name": "周立人",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 340,
+          "name": "潘思维",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 343,
+          "name": "盛弘源",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 358,
+          "name": "施佳猛",
+          "region": "福州",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 366,
+          "name": "张华峰",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 369,
+          "name": "黄鑫乐",
+          "region": "福州",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 374,
+          "name": "孙坤阳",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 379,
+          "name": "杨宋泽祺",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 382,
+          "name": "徐芊",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 403,
+          "name": "张宸赫",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 406,
+          "name": "上清持卜",
+          "region": "常州",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 418,
+          "name": "罗熙宸",
+          "region": "南京",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 423,
+          "name": "郭晓寒",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 434,
+          "name": "钱鑫",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 447,
+          "name": "万基亮",
+          "region": "南昌",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 465,
+          "name": "冯挺",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 470,
+          "name": "高立科",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 484,
+          "name": "陈家麟",
+          "region": "南京",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 499,
+          "name": "朱科丞",
+          "region": "宁波",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 306,
@@ -1763,6 +5461,162 @@
         }
       ],
       "playerCount": 16,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 303,
+          "name": "乔岩",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 320,
+          "name": "卢玉锟",
+          "region": "北京",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 329,
+          "name": "冯学舟",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 333,
+          "name": "汪惟中",
+          "region": "天津",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 349,
+          "name": "王梓帆",
+          "region": "东营",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 357,
+          "name": "吴桐",
+          "region": "内蒙古",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 360,
+          "name": "李喜郎",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 390,
+          "name": "宫朝君",
+          "region": "石家庄",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 422,
+          "name": "韩旭",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 429,
+          "name": "廖伯言",
+          "region": "东营",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 457,
+          "name": "吕濯钰",
+          "region": "成都",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 491,
+          "name": "温鹏",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 504,
+          "name": "张海睿",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 535,
+          "name": "贾晓磊",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 571,
+          "name": "马培杰",
+          "region": "石家庄",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 602,
+          "name": "戎澄",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 303,
@@ -1834,6 +5688,140 @@
         }
       ],
       "playerCount": 14,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 312,
+          "name": "郑翔元",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 321,
+          "name": "薛钧豪",
+          "region": "香港",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 334,
+          "name": "颜金源",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 354,
+          "name": "洪文尧",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 364,
+          "name": "黄逸岚",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 381,
+          "name": "刘昌裕",
+          "region": "台湾",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 387,
+          "name": "陈允皓",
+          "region": "台湾",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 400,
+          "name": "吕明翰",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 425,
+          "name": "邱玮淞",
+          "region": "台湾",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 431,
+          "name": "黎式之",
+          "region": "香港",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 455,
+          "name": "苏伯承",
+          "region": "台湾",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 487,
+          "name": "周鼎文",
+          "region": "台湾",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 493,
+          "name": "曲在平",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 610,
+          "name": "林承翰",
+          "region": "台湾",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 312,
@@ -1881,6 +5869,122 @@
         }
       ],
       "playerCount": 12,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 314,
+          "name": "古旭东",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 321,
+          "name": "薛钧豪",
+          "region": "香港",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 387,
+          "name": "陈允皓",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 396,
+          "name": "郭善元",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 411,
+          "name": "陈伯年",
+          "region": "台湾",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 431,
+          "name": "黎式之",
+          "region": "香港",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 515,
+          "name": "张佳豪",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 523,
+          "name": "徐明楷",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 527,
+          "name": "许家豪",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 556,
+          "name": "张仲豪",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 572,
+          "name": "陈炳樵",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 585,
+          "name": "高尚谦",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 321,
@@ -1928,6 +6032,86 @@
         }
       ],
       "playerCount": 8,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 312,
+          "name": "郑翔元",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 314,
+          "name": "古旭东",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 387,
+          "name": "陈允皓",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 396,
+          "name": "郭善元",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 411,
+          "name": "陈伯年",
+          "region": "台湾",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 473,
+          "name": "吕伟诚",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 523,
+          "name": "徐明楷",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 580,
+          "name": "张家豪",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 312,
@@ -1975,6 +6159,122 @@
         }
       ],
       "playerCount": 12,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 312,
+          "name": "郑翔元",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 314,
+          "name": "古旭东",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 380,
+          "name": "林明隆",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 411,
+          "name": "陈伯年",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 452,
+          "name": "吕宏晖",
+          "region": "台湾",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 455,
+          "name": "苏伯承",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 472,
+          "name": "王皓正",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 500,
+          "name": "卓庭意",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 512,
+          "name": "薛台佑",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 610,
+          "name": "林承翰",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 622,
+          "name": "王淳谦",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 627,
+          "name": "谢安",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 314,
@@ -2022,6 +6322,108 @@
         }
       ],
       "playerCount": 10,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 303,
+          "name": "乔岩",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 304,
+          "name": "黄灿杰",
+          "region": "泉州",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 307,
+          "name": "徐志鹏",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 309,
+          "name": "董照国",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 315,
+          "name": "河原瑠我",
+          "region": "大阪",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 320,
+          "name": "卢玉锟",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 321,
+          "name": "薛钧豪",
+          "region": "香港",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 324,
+          "name": "殷照骅",
+          "region": "泉州",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 349,
+          "name": "王梓帆",
+          "region": "东营",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 376,
+          "name": "刘炳昌",
+          "region": "湖北",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 303,
@@ -2093,6 +6495,171 @@
         }
       ],
       "playerCount": 17,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 303,
+          "name": "乔岩",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 307,
+          "name": "徐志鹏",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 315,
+          "name": "河原瑠我",
+          "region": "大阪",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 329,
+          "name": "冯学舟",
+          "region": "北京",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 349,
+          "name": "王梓帆",
+          "region": "东营",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 356,
+          "name": "赵文哲",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 358,
+          "name": "施佳猛",
+          "region": "福州",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 375,
+          "name": "代俊星",
+          "region": "西安",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 376,
+          "name": "刘炳昌",
+          "region": "湖北",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 406,
+          "name": "上清持卜",
+          "region": "常州",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 414,
+          "name": "马盛昕",
+          "region": "东营",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 429,
+          "name": "廖伯言",
+          "region": "东营",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 451,
+          "name": "施霁耘",
+          "region": "西安",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 478,
+          "name": "赵天赐",
+          "region": "天津",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 529,
+          "name": "梁逸城",
+          "region": "株洲",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 533,
+          "name": "陈梓恒",
+          "region": "浙江",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 551,
+          "name": "商勋忱",
+          "region": "东营",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 303,
@@ -2164,6 +6731,106 @@
         }
       ],
       "playerCount": 10,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 347,
+          "name": "阿转",
+          "region": "宁波",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 405,
+          "name": "季鑫烨",
+          "region": "常州",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 406,
+          "name": "上清持卜",
+          "region": "常州",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 409,
+          "name": "任君秋",
+          "region": "江阴",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 436,
+          "name": "罗子奥",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 480,
+          "name": "大师兄",
+          "region": "宁波",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 530,
+          "name": "李杰",
+          "region": "北京",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 584,
+          "name": "陈保林",
+          "region": "溧阳",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 593,
+          "name": "许逸飞",
+          "region": "常州",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 597,
+          "name": "郝元楚越",
+          "region": "宜兴",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 347,
@@ -2223,6 +6890,66 @@
         }
       ],
       "playerCount": 6,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 328,
+          "name": "粟翊",
+          "region": "成都",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 412,
+          "name": "我道",
+          "region": "成都",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 457,
+          "name": "吕濯钰",
+          "region": "成都",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 463,
+          "name": "杨昱剑",
+          "region": "",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 489,
+          "name": "蒙戈亮",
+          "region": "四川",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 509,
+          "name": "赵英杰",
+          "region": "",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 328,
@@ -2258,6 +6985,225 @@
         }
       ],
       "playerCount": 23,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 313,
+          "name": "梁哲鸣",
+          "region": "西安",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 318,
+          "name": "阮文翩",
+          "region": "广州",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 321,
+          "name": "薛钧豪",
+          "region": "香港",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 329,
+          "name": "冯学舟",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 345,
+          "name": "洪振洋",
+          "region": "杭州",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 367,
+          "name": "崔锦路",
+          "region": "青岛",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 379,
+          "name": "杨宋泽祺",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 381,
+          "name": "刘昌裕",
+          "region": "台湾",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 385,
+          "name": "胡洪森",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 388,
+          "name": "赵劲强",
+          "region": "云南",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 391,
+          "name": "周文斌",
+          "region": "内蒙古",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 393,
+          "name": "张杰",
+          "region": "南京",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 395,
+          "name": "彭国强",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 407,
+          "name": "李子轩",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 431,
+          "name": "黎式之",
+          "region": "香港",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 520,
+          "name": "张济川",
+          "region": "青岛",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 528,
+          "name": "周⽟福",
+          "region": "内蒙古",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 536,
+          "name": "王汇海",
+          "region": "青岛",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 540,
+          "name": "朱洪斌",
+          "region": "",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 591,
+          "name": "王猛",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 602,
+          "name": "戎澄",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 618,
+          "name": "刘恒",
+          "region": "天津",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 621,
+          "name": "杨中浩",
+          "region": "内蒙古",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 318,
@@ -2329,6 +7275,90 @@
         }
       ],
       "playerCount": 8,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 319,
+          "name": "雷朋",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 337,
+          "name": "吕昊",
+          "region": "南京",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 459,
+          "name": "毛晓钧",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 464,
+          "name": "蔡云寅",
+          "region": "南京",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 484,
+          "name": "陈家麟",
+          "region": "南京",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 485,
+          "name": "陈淳",
+          "region": "南京",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 592,
+          "name": "沈子乔",
+          "region": "舟山",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 609,
+          "name": "徐若山",
+          "region": "南京",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 319,
@@ -2404,6 +7434,316 @@
         }
       ],
       "playerCount": 33,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 303,
+          "name": "乔岩",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 304,
+          "name": "黄灿杰",
+          "region": "泉州",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 305,
+          "name": "张孝辉",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 306,
+          "name": "江鹏宇",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 307,
+          "name": "徐志鹏",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 309,
+          "name": "董照国",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 316,
+          "name": "苏义翔",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 318,
+          "name": "阮文翩",
+          "region": "广州",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 320,
+          "name": "卢玉锟",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 324,
+          "name": "殷照骅",
+          "region": "泉州",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 328,
+          "name": "粟翊",
+          "region": "成都",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 329,
+          "name": "冯学舟",
+          "region": "北京",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 338,
+          "name": "吕良",
+          "region": "西安",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 349,
+          "name": "王梓帆",
+          "region": "东营",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 359,
+          "name": "宋浩",
+          "region": "西安",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 361,
+          "name": "朱思韬",
+          "region": "重庆",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 362,
+          "name": "封凯",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 363,
+          "name": "李可",
+          "region": "成都",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 365,
+          "name": "姜多",
+          "region": "西安",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 368,
+          "name": "王晶",
+          "region": "西安",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 384,
+          "name": "黄世超",
+          "region": "成都",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 392,
+          "name": "陈海东",
+          "region": "广州",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 412,
+          "name": "我道",
+          "region": "成都",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 418,
+          "name": "罗熙宸",
+          "region": "南京",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 468,
+          "name": "钱泽宇",
+          "region": "西安",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 489,
+          "name": "蒙戈亮",
+          "region": "四川",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 490,
+          "name": "马杰威",
+          "region": "广州",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 495,
+          "name": "任国靖",
+          "region": "山西",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 503,
+          "name": "李东阳",
+          "region": "玉林",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 513,
+          "name": "裴庆",
+          "region": "重庆",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 557,
+          "name": "马旭升",
+          "region": "临沂",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 562,
+          "name": "陈嘉旭",
+          "region": "黑龙江",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 602,
+          "name": "戎澄",
+          "region": "北京",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 304,
@@ -2499,6 +7839,194 @@
         }
       ],
       "playerCount": 20,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 310,
+          "name": "黄冠华",
+          "region": "南宁",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 363,
+          "name": "李可",
+          "region": "成都",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 365,
+          "name": "姜多",
+          "region": "西安",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 389,
+          "name": "张家铭",
+          "region": "西安",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 398,
+          "name": "赵强",
+          "region": "成都",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 403,
+          "name": "张宸赫",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 412,
+          "name": "我道",
+          "region": "成都",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 415,
+          "name": "林泽坤",
+          "region": "西安",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 424,
+          "name": "李强",
+          "region": "四川",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 454,
+          "name": "金耀成",
+          "region": "成都",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 461,
+          "name": "孙浩东",
+          "region": "新野",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 467,
+          "name": "杨寅",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 468,
+          "name": "钱泽宇",
+          "region": "西安",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 497,
+          "name": "于泳涛",
+          "region": "乐山",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 521,
+          "name": "罗甘霖",
+          "region": "成都",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 552,
+          "name": "张海炎",
+          "region": "云南",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 573,
+          "name": "黄勇",
+          "region": "成都",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 604,
+          "name": "李林润",
+          "region": "成都",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 605,
+          "name": "李赞",
+          "region": "成都",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 620,
+          "name": "张允博",
+          "region": "广西",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 310,
@@ -2546,6 +8074,184 @@
         }
       ],
       "playerCount": 19,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 303,
+          "name": "乔岩",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 314,
+          "name": "古旭东",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 316,
+          "name": "苏义翔",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 328,
+          "name": "粟翊",
+          "region": "成都",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 357,
+          "name": "吴桐",
+          "region": "内蒙古",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 436,
+          "name": "罗子奥",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 459,
+          "name": "毛晓钧",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 464,
+          "name": "蔡云寅",
+          "region": "南京",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 484,
+          "name": "陈家麟",
+          "region": "南京",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 498,
+          "name": "胡晓旸",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 501,
+          "name": "魏方舟",
+          "region": "北京",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 518,
+          "name": "常昊",
+          "region": "杭州",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 519,
+          "name": "李晓曦",
+          "region": "杭州",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 524,
+          "name": "蔡勋聿",
+          "region": "沈阳",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 532,
+          "name": "王晨昕",
+          "region": "宁波",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 548,
+          "name": "赵丰",
+          "region": "天津",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 577,
+          "name": "杨洋",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 578,
+          "name": "李和淇",
+          "region": "哈尔滨",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 588,
+          "name": "吴嘉玄",
+          "region": "南京",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 303,
@@ -2587,6 +8293,306 @@
         }
       ],
       "playerCount": 32,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 306,
+          "name": "江鹏宇",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 316,
+          "name": "苏义翔",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 325,
+          "name": "宓小斐",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 327,
+          "name": "周立人",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 340,
+          "name": "潘思维",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 343,
+          "name": "盛弘源",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 350,
+          "name": "凌安",
+          "region": "福州",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 352,
+          "name": "王跃东",
+          "region": "宁波",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 366,
+          "name": "张华峰",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 374,
+          "name": "孙坤阳",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 382,
+          "name": "徐芊",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 386,
+          "name": "邓凡强",
+          "region": "嘉兴",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 402,
+          "name": "张以力",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 403,
+          "name": "张宸赫",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 406,
+          "name": "上清持卜",
+          "region": "常州",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 409,
+          "name": "任君秋",
+          "region": "江阴",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 427,
+          "name": "冯立行",
+          "region": "常熟",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 430,
+          "name": "曹乘雀",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 434,
+          "name": "钱鑫",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 444,
+          "name": "徐鹏",
+          "region": "常州",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 446,
+          "name": "黄哲源",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 453,
+          "name": "王亦臣",
+          "region": "常熟",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 459,
+          "name": "毛晓钧",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 462,
+          "name": "彭向向",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 466,
+          "name": "赵乾城",
+          "region": "嘉兴",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 467,
+          "name": "杨寅",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 484,
+          "name": "陈家麟",
+          "region": "南京",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 519,
+          "name": "李晓曦",
+          "region": "杭州",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 547,
+          "name": "胡佳成",
+          "region": "江阴",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 583,
+          "name": "陈宇杰",
+          "region": "常熟",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 590,
+          "name": "贾永欣",
+          "region": "常州",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 614,
+          "name": "郭如阳",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 306,
@@ -2658,6 +8664,144 @@
         }
       ],
       "playerCount": 14,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 308,
+          "name": "周玉珍",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 331,
+          "name": "黄宇光",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 333,
+          "name": "汪惟中",
+          "region": "天津",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 349,
+          "name": "王梓帆",
+          "region": "东营",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 357,
+          "name": "吴桐",
+          "region": "内蒙古",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 419,
+          "name": "徐煜宸",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 422,
+          "name": "韩旭",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 443,
+          "name": "苑喜报",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 503,
+          "name": "李东阳",
+          "region": "玉林",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 505,
+          "name": "吴桐",
+          "region": "东营",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 548,
+          "name": "赵丰",
+          "region": "天津",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 558,
+          "name": "单飞鹏",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 561,
+          "name": "郭佳良",
+          "region": "",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 623,
+          "name": "安泽华",
+          "region": "",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 308,
@@ -2729,6 +8873,90 @@
         }
       ],
       "playerCount": 8,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 350,
+          "name": "凌安",
+          "region": "福州",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 358,
+          "name": "施佳猛",
+          "region": "福州",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 369,
+          "name": "黄鑫乐",
+          "region": "福州",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 449,
+          "name": "黄菘健",
+          "region": "福州",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 460,
+          "name": "牛冠杰",
+          "region": "福州",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 507,
+          "name": "黄浩凌",
+          "region": "福州",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 549,
+          "name": "施尔豪",
+          "region": "福州",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 563,
+          "name": "陈天昊",
+          "region": "福州",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 350,
@@ -2800,6 +9028,176 @@
         }
       ],
       "playerCount": 18,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 312,
+          "name": "郑翔元",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 314,
+          "name": "古旭东",
+          "region": "台湾",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 315,
+          "name": "河原瑠我",
+          "region": "大阪",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 321,
+          "name": "薛钧豪",
+          "region": "香港",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 381,
+          "name": "刘昌裕",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 387,
+          "name": "陈允皓",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 404,
+          "name": "许剑铭",
+          "region": "香港",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 411,
+          "name": "陈伯年",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 425,
+          "name": "邱玮淞",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 431,
+          "name": "黎式之",
+          "region": "香港",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 452,
+          "name": "吕宏晖",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 476,
+          "name": "蒋进泓",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 487,
+          "name": "周鼎文",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 546,
+          "name": "林敬凯",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 575,
+          "name": "李建璋",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 603,
+          "name": "昌柏丞",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 608,
+          "name": "黄宏裕",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 613,
+          "name": "戴启明",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 312,
@@ -2847,6 +9245,112 @@
         }
       ],
       "playerCount": 11,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 417,
+          "name": "蒋汉君",
+          "region": "成都",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 475,
+          "name": "随缘散人",
+          "region": "成都",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 479,
+          "name": "墨云",
+          "region": "成都",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 542,
+          "name": "厦猫",
+          "region": "成都",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 544,
+          "name": "黑闪",
+          "region": "成都",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 555,
+          "name": "仰猫",
+          "region": "成都",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 559,
+          "name": "胡狼",
+          "region": "成都",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 567,
+          "name": "落霾",
+          "region": "成都",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 581,
+          "name": "李柚子",
+          "region": "成都",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 596,
+          "name": "午陵",
+          "region": "成都",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 599,
+          "name": "老羊",
+          "region": "成都",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 417,
@@ -2888,6 +9392,168 @@
         }
       ],
       "playerCount": 16,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 313,
+          "name": "梁哲鸣",
+          "region": "西安",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 318,
+          "name": "阮文翩",
+          "region": "广州",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 321,
+          "name": "薛钧豪",
+          "region": "香港",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 329,
+          "name": "冯学舟",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 335,
+          "name": "柳泽林",
+          "region": "",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 336,
+          "name": "李安奇",
+          "region": "",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 348,
+          "name": "乔子瑜",
+          "region": "",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 357,
+          "name": "吴桐",
+          "region": "内蒙古",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 372,
+          "name": "林立之",
+          "region": "",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 391,
+          "name": "周文斌",
+          "region": "内蒙古",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
+          "playerId": 441,
+          "name": "唐伟",
+          "region": "",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 442,
+          "name": "乔燕辉",
+          "region": "",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 456,
+          "name": "周瀚轩",
+          "region": "",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 502,
+          "name": "邱鹏旭",
+          "region": "",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 506,
+          "name": "宋志强",
+          "region": "",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 517,
+          "name": "刘广岭",
+          "region": "",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 587,
+          "name": "雍思源",
+          "region": "",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 318,
@@ -2947,6 +9613,121 @@
         }
       ],
       "playerCount": 12,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 313,
+          "name": "梁哲鸣",
+          "region": "西安",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 360,
+          "name": "李喜郎",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 366,
+          "name": "张华峰",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 382,
+          "name": "徐芊",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 402,
+          "name": "张以力",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 403,
+          "name": "张宸赫",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 459,
+          "name": "毛晓钧",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 467,
+          "name": "杨寅",
+          "region": "上海",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 469,
+          "name": "张义劼",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 482,
+          "name": "ALEX",
+          "region": "意大利",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 494,
+          "name": "Aleksandar Ristić",
+          "region": "塞尔维亚",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 560,
+          "name": "刘彪",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 313,
@@ -2992,6 +9773,324 @@
         }
       ],
       "playerCount": 32,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 304,
+          "name": "黄灿杰",
+          "region": "泉州",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort",
+            "label"
+          ]
+        },
+        {
+          "playerId": 306,
+          "name": "江鹏宇",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 308,
+          "name": "周玉珍",
+          "region": "涉县",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 310,
+          "name": "黄冠华",
+          "region": "南宁",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 314,
+          "name": "古旭东",
+          "region": "台湾",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort",
+            "label"
+          ]
+        },
+        {
+          "playerId": 320,
+          "name": "卢玉锟",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "cohort",
+            "label"
+          ]
+        },
+        {
+          "playerId": 324,
+          "name": "殷照骅",
+          "region": "泉州",
+          "status": "recorded",
+          "evidence": [
+            "cohort",
+            "label"
+          ]
+        },
+        {
+          "playerId": 326,
+          "name": "龙相志",
+          "region": "重庆",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 328,
+          "name": "粟翊",
+          "region": "成都",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort",
+            "label"
+          ]
+        },
+        {
+          "playerId": 341,
+          "name": "李晨阳",
+          "region": "西安",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "label"
+          ]
+        },
+        {
+          "playerId": 349,
+          "name": "王梓帆",
+          "region": "东营",
+          "status": "recorded",
+          "evidence": [
+            "cohort",
+            "label"
+          ]
+        },
+        {
+          "playerId": 355,
+          "name": "林骞翮",
+          "region": "武汉",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort",
+            "label"
+          ]
+        },
+        {
+          "playerId": 357,
+          "name": "吴桐",
+          "region": "内蒙古",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 359,
+          "name": "宋浩",
+          "region": "西安",
+          "status": "recorded",
+          "evidence": [
+            "cohort",
+            "label"
+          ]
+        },
+        {
+          "playerId": 363,
+          "name": "李可",
+          "region": "成都",
+          "status": "recorded",
+          "evidence": [
+            "award",
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 376,
+          "name": "刘炳昌",
+          "region": "湖北",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 412,
+          "name": "我道",
+          "region": "成都",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 414,
+          "name": "马盛昕",
+          "region": "东营",
+          "status": "recorded",
+          "evidence": [
+            "cohort",
+            "label"
+          ]
+        },
+        {
+          "playerId": 415,
+          "name": "林泽坤",
+          "region": "西安",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 421,
+          "name": "赵成骁",
+          "region": "湖北",
+          "status": "recorded",
+          "evidence": [
+            "cohort",
+            "label"
+          ]
+        },
+        {
+          "playerId": 436,
+          "name": "罗子奥",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "cohort",
+            "label"
+          ]
+        },
+        {
+          "playerId": 450,
+          "name": "王晨辰",
+          "region": "西安",
+          "status": "recorded",
+          "evidence": [
+            "cohort",
+            "label"
+          ]
+        },
+        {
+          "playerId": 457,
+          "name": "吕濯钰",
+          "region": "成都",
+          "status": "recorded",
+          "evidence": [
+            "cohort",
+            "label"
+          ]
+        },
+        {
+          "playerId": 468,
+          "name": "钱泽宇",
+          "region": "西安",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 496,
+          "name": "牛纪东",
+          "region": "东营",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 501,
+          "name": "魏方舟",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "cohort",
+            "label"
+          ]
+        },
+        {
+          "playerId": 503,
+          "name": "李东阳",
+          "region": "玉林",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 505,
+          "name": "吴桐",
+          "region": "东营",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 521,
+          "name": "罗甘霖",
+          "region": "成都",
+          "status": "recorded",
+          "evidence": [
+            "cohort",
+            "label"
+          ]
+        },
+        {
+          "playerId": 539,
+          "name": "姚文君",
+          "region": "泉州",
+          "status": "recorded",
+          "evidence": [
+            "cohort",
+            "label"
+          ]
+        },
+        {
+          "playerId": 551,
+          "name": "商勋忱",
+          "region": "东营",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 600,
+          "name": "钟琦",
+          "region": "深圳",
+          "status": "recorded",
+          "evidence": [
+            "cohort",
+            "label"
+          ]
+        }
+      ],
       "awards": [
         {
           "playerId": 308,
@@ -3087,6 +10186,46 @@
         }
       ],
       "playerCount": 4,
+      "levelId": null,
+      "divisionLevels": {},
+      "participants": [
+        {
+          "playerId": 342,
+          "name": "蔡镇崑",
+          "region": "香港",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 407,
+          "name": "李子轩",
+          "region": "北京",
+          "status": "inferred",
+          "evidence": [
+            "cohort"
+          ]
+        },
+        {
+          "playerId": 582,
+          "name": "李嘉誉",
+          "region": "香港",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        },
+        {
+          "playerId": 617,
+          "name": "梁嘉明",
+          "region": "香港",
+          "status": "recorded",
+          "evidence": [
+            "label"
+          ]
+        }
+      ],
       "awards": []
     }
   ],

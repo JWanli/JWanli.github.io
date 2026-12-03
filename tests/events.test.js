@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { validateEventCatalog, associateHistory, playerAwards, historyTooltip, createEventRepository, validDate, safeSourceUrl, groupTimeline, eventAwardGroups } from '../src/data/events.js'
+import { validateEventCatalog, associateHistory, playerAwards, historyTooltip, createEventRepository, validDate, safeSourceUrl, groupTimeline, eventAwardGroups, eventLevelBadges } from '../src/data/events.js'
 
 const event = (id = 'cup', title = '2025年·测试赛·木枪') => ({ id, title, date: '2025', awardTitles: [title], sources: [{ label: '赛事记录' }] })
 const link = (eventId = 'cup') => ({ eventId, playerId: 1, historyId: 10, date: '2025-05-02', source: { label: '核对过的成绩单' } })
@@ -114,6 +114,54 @@ test('catalog rejects ambiguous aliases, duplicate links, unsafe sources and inv
   assert.equal(validDate('2025-05'), true)
   assert.equal(safeSourceUrl('https://example.org/article'), 'https://example.org/article')
   assert.equal(safeSourceUrl('https://user:password@example.org/'), null)
+})
+
+test('participant rosters include award-only people and reject missing or overstated evidence', () => {
+  const raw = data(); raw.ratingLinks[0].method = 'cohort'
+  raw.events[0].awards = [{ playerId: 2, name: '乙', kind: 'champion', title: raw.events[0].title }]
+  raw.events[0].participants = [
+    { playerId: 1, name: '甲', status: 'inferred', evidence: ['cohort'] },
+    { playerId: 2, name: '乙', status: 'recorded', evidence: ['award'] }
+  ]
+  assert.equal(validateEventCatalog(raw).events[0].participants.length, 2)
+  for (const change of [
+    data => { data.events[0].participants[0].status = 'recorded' },
+    data => { data.events[0].participants[0].evidence = ['label'] },
+    data => { data.events[0].participants.pop() },
+    data => { data.events[0].participants.push(data.events[0].participants[0]) },
+    data => { data.events[0].participants[1].name = '另一人' },
+    data => { data.events[0].participants[1].playerId = 99 }
+  ]) {
+    const copy = structuredClone(raw); change(copy)
+    assert.throws(() => validateEventCatalog(copy))
+  }
+})
+
+test('edition levels can be overridden or cleared per division without labeling ungraded groups', () => {
+  const raw = data(), wood = '2025年·测试赛·木枪', carbon = '2025年·测试赛·碳枪'
+  raw.levels = [{ id: 'a', label: 'A级', order: 10, tone: 'blue' }, { id: 'b', label: 'B级', order: 20, tone: 'amber' }]
+  Object.assign(raw.events[0], { title: '2025年·测试赛', awardTitles: [wood, carbon], levelId: 'a', divisionLevels: { [carbon]: 'b' } })
+  let catalog = validateEventCatalog(raw)
+  assert.deepEqual(eventLevelBadges(catalog.events[0], catalog).map(b => b.text), ['木枪 · A级', '碳枪 · B级'])
+  raw.events[0].divisionLevels[carbon] = null
+  catalog = validateEventCatalog(raw)
+  assert.deepEqual(eventLevelBadges(catalog.events[0], catalog).map(b => b.text), ['木枪 · A级'])
+  raw.events[0].divisionLevels = {}
+  catalog = validateEventCatalog(raw)
+  assert.deepEqual(eventLevelBadges(catalog.events[0], catalog).map(b => b.text), ['A级'])
+  raw.events[0].levelId = null
+  catalog = validateEventCatalog(raw)
+  assert.deepEqual(eventLevelBadges(catalog.events[0], catalog), [])
+  for (const change of [
+    data => { data.events[0].levelId = 'unknown' },
+    data => { data.events[0].divisionLevels = { '不存在的组别': 'a' } },
+    data => { data.events[0].divisionLevels = { [wood]: 'unknown' } },
+    data => { data.levels.push(data.levels[0]) },
+    data => { data.levels[0].tone = 'url(example)' }
+  ]) {
+    const copy = structuredClone(raw); change(copy)
+    assert.throws(() => validateEventCatalog(copy))
+  }
 })
 
 test('tooltip escapes source text and distinguishes unavailable data from missing associations', () => {

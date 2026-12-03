@@ -8,6 +8,10 @@ if (process.argv[2]) {
   const history = new Map(snapshot.elo_history.map(row => [row.id, row]))
   const awardKeys = new Set()
   for (const event of data.events) {
+    for (const person of event.participants || []) {
+      if (players.get(person.playerId)?.name !== person.name) throw new Error(`参赛名单与快照不符：${event.id} / ${person.playerId}`)
+      if (person.region !== undefined && person.region !== (players.get(person.playerId)?.region || '')) throw new Error(`参赛选手地区与快照不符：${event.id} / ${person.playerId}`)
+    }
     for (const award of event.awards || []) {
       const player = players.get(award.playerId)
       if (player?.name !== award.name || !player?.achievements?.[award.kind]?.includes(award.title)) {
@@ -34,4 +38,4 @@ if (process.argv[2]) {
   if (missing.length) throw new Error(`未收录的荣誉赛事：${missing.join('；')}`)
   console.log(`快照核对通过：全部 ${titles.size} 个荣誉赛事名称已收录，关联记录有效。`)
 }
-console.log(`赛事资料检查通过：${data.events.length} 个条目，${data.events.reduce((n, e) => n + (e.awards?.length || 0), 0)} 项荣誉，${data.ratingLinks.length} 条等级分关联，${data.exchangeRatings?.length || 0} 个交流记分点。`)
+console.log(`赛事资料检查通过：${data.events.length} 个条目，${data.events.reduce((n, e) => n + (e.awards?.length || 0), 0)} 项荣誉，${data.events.reduce((n, e) => n + (e.participants?.length || 0), 0)} 个参赛人次，${data.ratingLinks.length} 条等级分关联，${data.exchangeRatings?.length || 0} 个交流记分点。`)

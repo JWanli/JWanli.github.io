@@ -14,19 +14,20 @@
         <RouterLink to="/events">← 返回赛事时间轴</RouterLink>
       </div>
       <template v-else>
-        <form class="filters" role="search" @submit.prevent>
+        <form class="filters" :class="{ 'with-levels': levelOptions.length }" role="search" @submit.prevent>
           <label>搜索赛事<input v-model="search" type="search" placeholder="赛事名称、组别" @input="year = ''; expandedEventId = ''" /></label>
           <div class="series-field"><label for="events-series">赛事系列</label><select id="events-series" v-model="series"><option value="">全部系列</option><option v-for="item in seriesNames" :key="item" :value="item">{{ item }}</option></select></div>
+          <div v-if="levelOptions.length" class="series-field"><label for="events-level">赛事级别</label><select id="events-level" v-model="level" @change="year = ''; expandedEventId = ''"><option value="">全部级别</option><option v-for="item in levelOptions" :key="item.id" :value="item.id">{{ item.label }}</option></select></div>
         </form>
         <nav class="year-tabs" aria-label="赛事年份">
           <button v-for="item in years" :key="item" type="button" :aria-label="`${item}年`" :aria-pressed="year === item" :class="{ active: year === item }" @click="selectYear(item)">{{ item }}</button>
           <button type="button" aria-label="全部年份" :aria-pressed="!year" :class="{ active: !year }" @click="selectYear('')">全部</button>
         </nav>
       </template>
-      <div class="timeline-summary"><span role="status">{{ visibleEvents.length }} 届赛事</span><span>点击赛事查看获奖</span></div>
+      <div class="timeline-summary"><span role="status">{{ visibleEvents.length }} 届赛事</span><span>点击赛事查看详情</span></div>
       <div v-if="!visibleEvents.length" class="status">
         <p>{{ selectedEventId ? '未找到这项赛事资料。' : '没有符合条件的赛事。' }}</p>
-        <button v-if="!selectedEventId" type="button" @click="search = ''; year = ''; series = ''">清除筛选</button>
+        <button v-if="!selectedEventId" type="button" @click="search = ''; year = ''; level = ''; series = ''">清除筛选</button>
       </div>
       <div v-else class="timeline">
         <section v-for="group in groups" :key="group.year" class="year-section" :aria-labelledby="`year-${group.year}`">
@@ -36,17 +37,25 @@
               <div class="date-column"><time :datetime="event.date">{{ shortDate(event) }}</time></div>
               <article class="event-card" :class="{ expanded: expandedEventId === event.id }">
                 <h3>
-                  <button type="button" class="event-toggle" :aria-expanded="expandedEventId === event.id" :aria-controls="`awards-${event.id}`" :aria-label="`${expandedEventId === event.id ? '收起' : '展开'}${event.title}的获奖记录`" @click="toggleEvent(event.id)">
+                  <button type="button" class="event-toggle" :aria-expanded="expandedEventId === event.id" :aria-controls="`details-${event.id}`" :aria-label="`${expandedEventId === event.id ? '收起' : '展开'}${event.title}的详情`" @click="toggleEvent(event.id)">
                     <span class="event-label">
-                      <span class="event-title">{{ event.title.replace(/^\d{4}年·/, '') }}</span>
+                      <span class="event-title">{{ event.title.replace(/^\d{4}年·/, '') }}<span v-for="badge in eventLevelBadges(event, catalog)" :key="badge.key" class="level-badge" :class="`tone-${badge.tone}`">{{ badge.text }}</span></span>
                       <span class="event-meta"><span>{{ awardeeCount(event) ? `${awardeeCount(event)} 位获奖选手` : '获奖资料待补充' }}</span><span v-if="divisions(event).length" class="division-label">{{ divisions(event).join(' / ') }}</span></span>
                     </span>
                     <svg class="chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m6 8 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
                   </button>
                 </h3>
-                <div v-show="expandedEventId === event.id" :id="`awards-${event.id}`" class="event-detail">
-                  <div class="awards-heading"><h4>获奖记录<span v-if="event.awards?.length"> · {{ event.awards.length }} 项已收录</span></h4><RouterLink v-if="event.series" :to="{ path: '/events', query: { series: event.series } }">查看系列 →</RouterLink></div>
+                <div v-show="expandedEventId === event.id" :id="`details-${event.id}`" class="event-detail">
+                  <div class="detail-heading">
+                    <div class="detail-tabs" role="tablist" aria-label="赛事详情" @keydown="onDetailTabKey($event, event.id)">
+                      <button :id="`awards-tab-${event.id}`" type="button" role="tab" :aria-selected="detailTab === 'awards'" :aria-controls="`awards-panel-${event.id}`" :tabindex="detailTab === 'awards' ? 0 : -1" @click="detailTab = 'awards'">获奖记录</button>
+                      <button :id="`participants-tab-${event.id}`" type="button" role="tab" :aria-selected="detailTab === 'participants'" :aria-controls="`participants-panel-${event.id}`" :tabindex="detailTab === 'participants' ? 0 : -1" @click="detailTab = 'participants'">参赛名单<span>{{ event.participants?.length || 0 }}</span></button>
+                    </div>
+                    <RouterLink v-if="event.series" :to="{ path: '/events', query: { series: event.series } }" class="series-link">查看系列 →</RouterLink>
+                  </div>
                   <p v-if="event.summary" class="event-description">{{ event.summary }}</p>
+                  <div v-show="detailTab === 'awards'" :id="`awards-panel-${event.id}`" role="tabpanel" :aria-labelledby="`awards-tab-${event.id}`">
+                  <p v-if="event.awards?.length" class="award-count">{{ event.awards.length }} 项已收录荣誉</p>
                   <div v-if="event.awards?.length" class="award-groups">
                     <section v-for="awardGroup in eventAwardGroups(event)" :key="awardGroup.title" class="award-division" :aria-label="awardGroup.division ? `${awardGroup.division}获奖` : '赛事获奖'">
                       <h5 v-if="awardGroup.division">{{ awardGroup.division }}</h5>
@@ -59,6 +68,10 @@
                     </section>
                   </div>
                   <p v-else class="awards-empty">获奖资料待补充</p>
+                  </div>
+                  <div v-show="detailTab === 'participants'" :id="`participants-panel-${event.id}`" role="tabpanel" :aria-labelledby="`participants-tab-${event.id}`">
+                    <EventParticipants v-if="expandedEventId === event.id && detailTab === 'participants'" :participants="event.participants || []" />
+                  </div>
                 </div>
               </article>
             </li>
@@ -70,30 +83,44 @@
 </template>
 
 <script setup>
-import { ref, shallowRef, computed, watch, onMounted, onBeforeUnmount } from 'vue'
+import { ref, shallowRef, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { loadEventCatalog, groupTimeline, eventAwardGroups } from '../data/events.js'
+import { loadEventCatalog, groupTimeline, eventAwardGroups, eventLevelBadges } from '../data/events.js'
+import EventParticipants from '../components/EventParticipants.vue'
 const route = useRoute()
 const router = useRouter()
 const catalog = shallowRef(null)
 const loading = ref(true), error = ref(false), search = ref(''), year = ref(''), expandedEventId = ref('')
+const level = ref(''), detailTab = ref('awards')
 let controller
 let initialized = false
 const selectedEventId = computed(() => typeof route.query.event === 'string' ? route.query.event : '')
 const series = computed({ get: () => typeof route.query.series === 'string' ? route.query.series : '', set: value => router.replace({ path: '/events', query: value ? { series: value } : {} }) })
 const seriesNames = computed(() => [...new Set((catalog.value?.events || []).map(event => event.series).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'zh-CN')))
+const levelOptions = computed(() => {
+  const used = new Set((catalog.value?.events || []).flatMap(event => eventLevelBadges(event, catalog.value).map(badge => badge.id)))
+  return (catalog.value?.levels || []).filter(item => used.has(item.id)).sort((a, b) => a.order - b.order || a.label.localeCompare(b.label, 'zh-CN'))
+})
 const matchingEvents = computed(() => (catalog.value?.events || []).filter(event =>
-  (!series.value || event.series === series.value) && [event.title, ...event.awardTitles].join(' ').toLocaleLowerCase().includes(search.value.trim().toLocaleLowerCase())))
+  (!series.value || event.series === series.value) && (!level.value || eventLevelBadges(event, catalog.value).some(badge => badge.id === level.value)) && [event.title, ...event.awardTitles].join(' ').toLocaleLowerCase().includes(search.value.trim().toLocaleLowerCase())))
 const years = computed(() => [...new Set(matchingEvents.value.map(event => event.date.slice(0, 4)))].sort().reverse())
 const visibleEvents = computed(() => selectedEventId.value
   ? (catalog.value?.events || []).filter(event => catalog.value.byId.get(selectedEventId.value)?.id === event.id)
   : matchingEvents.value.filter(event => !year.value || event.date.startsWith(year.value)))
 const groups = computed(() => groupTimeline(visibleEvents.value))
-watch(() => route.query.series, () => { year.value = ''; search.value = ''; expandedEventId.value = '' })
+watch(() => route.query.series, () => { year.value = ''; level.value = ''; search.value = ''; expandedEventId.value = '' })
+watch(expandedEventId, () => { detailTab.value = 'awards' })
 watch(selectedEventId, id => {
   expandedEventId.value = catalog.value?.byId.get(id)?.id || ''
-  if (!id) { search.value = ''; year.value = series.value ? '' : years.value[0] || '' }
+  if (!id) { search.value = ''; level.value = ''; year.value = series.value ? '' : years.value[0] || '' }
 })
+async function onDetailTabKey(keyEvent, eventId) {
+  if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(keyEvent.key)) return
+  keyEvent.preventDefault()
+  detailTab.value = keyEvent.key === 'Home' ? 'awards' : keyEvent.key === 'End' ? 'participants' : detailTab.value === 'awards' ? 'participants' : 'awards'
+  await nextTick()
+  document.getElementById(`${detailTab.value}-tab-${eventId}`)?.focus()
+}
 const selectYear = value => { year.value = value; expandedEventId.value = '' }
 const toggleEvent = id => { expandedEventId.value = expandedEventId.value === id ? '' : id }
 const awardeeCount = event => new Set((event.awards || []).map(award => award.playerId)).size
@@ -129,6 +156,7 @@ onBeforeUnmount(() => controller?.abort())
 h1 { font-size: 30px; letter-spacing: -.7px; line-height: 1.3; margin: 0; }
 .events-heading p { margin: 0; font-size: 13px; color: var(--el-text-color-secondary); }
 .filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 240px); gap: 16px; padding: 12px 14px; border: 1px solid var(--el-border-color-lighter); background: var(--el-bg-color); border-radius: 12px; }
+.filters.with-levels { grid-template-columns: minmax(0, 1fr) minmax(0, 220px) 140px; }
 .filters > label, .series-field { display: grid; gap: 6px; font-size: 11px; color: var(--el-text-color-secondary); }
 input, select, button { min-width: 0; font: inherit; border: 1px solid var(--el-border-color); border-radius: 7px; color: var(--el-text-color-primary); background: var(--el-bg-color); }
 input, select { width: 100%; box-sizing: border-box; padding: 8px 10px; font-size: 13px; }
@@ -154,14 +182,27 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; }
 .event-toggle { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 66px; padding: 11px 16px; text-align: left; border: 0; border-radius: 10px; background: transparent; }
 .event-label { display: grid; gap: 4px; flex: 1; min-width: 0; }
 .event-title { line-height: 1.5; }
+.level-badge { display: inline-block; margin-left: 7px; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 500; vertical-align: 1px; }
+.tone-blue { color: var(--el-color-primary); background: var(--el-color-primary-light-9); }
+.tone-gray { color: var(--el-text-color-secondary); background: var(--el-fill-color); }
+.tone-violet { color: #7c5bc0; background: #7c5bc015; }
+.tone-amber { color: #a57a20; background: #a57a2015; }
+.tone-teal { color: #258178; background: #25817815; }
+:global(html.dark) .tone-violet { color: #b49be8; }
+:global(html.dark) .tone-amber { color: #dfbc6e; }
+:global(html.dark) .tone-teal { color: #7bc8bf; }
 .event-meta { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 11px; line-height: 1.4; font-weight: 400; color: var(--el-text-color-secondary); }
 .division-label { border-left: 1px solid var(--el-border-color); padding-left: 10px; }
 .chevron { width: 18px; height: 18px; flex: 0 0 auto; color: var(--el-text-color-placeholder); transition: transform .15s; }
 .expanded .chevron { transform: rotate(180deg); color: var(--el-color-primary); }
 .event-detail { padding: 12px 16px 14px; border-top: 1px solid var(--el-border-color-lighter); }
-.awards-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; font-size: 11px; }
-.awards-heading h4 { margin: 0; font-size: 11px; font-weight: 600; color: var(--el-text-color-regular); }
-.awards-heading h4 > span { font-weight: 400; color: var(--el-text-color-secondary); }
+.detail-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; font-size: 11px; }
+.detail-tabs { display: flex; gap: 4px; }
+.detail-tabs button { border: 0; padding: 6px 8px; font-size: 12px; color: var(--el-text-color-secondary); background: transparent; }
+.detail-tabs button[aria-selected='true'] { color: var(--el-color-primary); background: var(--el-color-primary-light-9); }
+.detail-tabs button span { font-size: 10px; margin-left: 4px; }
+.series-link { white-space: nowrap; }
+.award-count { font-size: 11px; color: var(--el-text-color-secondary); margin: 0 0 10px; }
 .award-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 16px; }
 .award-division { min-width: 0; }
 .award-division h5 { font-size: 11px; font-weight: 600; margin: 0 0 6px; color: var(--el-color-primary); }
@@ -186,6 +227,8 @@ a:hover { text-decoration: underline; }
   h1 { width: 100%; font-size: 26px; }
   .events-heading p { font-size: 12px; }
   .filters { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 10px; padding: 10px; }
+  .filters.with-levels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filters.with-levels > label { grid-column: 1 / -1; }
   .year-tabs { gap: 4px; padding-top: 12px; }
   .year-tabs button { padding: 6px 10px; }
   .timeline-summary { margin: 12px 0 16px; font-size: 10px; }
@@ -199,7 +242,9 @@ a:hover { text-decoration: underline; }
   .division-label { padding-left: 6px; }
   .chevron { width: 16px; height: 16px; }
   .event-detail { padding: 10px 12px 12px; }
-  .awards-heading h4 > span { display: none; }
+  .detail-heading { gap: 6px; }
+  .detail-tabs button { font-size: 11px; padding: 5px 6px; }
+  .series-link { font-size: 10px; }
   .award-groups { gap: 12px; }
   .award-row { font-size: 12px; grid-template-columns: 36px minmax(0, 1fr); gap: 5px; }
 }
