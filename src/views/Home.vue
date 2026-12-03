@@ -1,166 +1,70 @@
 <template>
-  <div class="page-container home-content">
-    
-    <!-- 移除了原有的中间大图，因为已经移到左上角了 -->
-    
-    <div class="hero-section">
-      <h1>🏆 大枪等级分 <span class="version-tag">Beta</span></h1>
+  <div class="home-content">
+    <header class="hero-section">
+      <div class="hero-caption"><span class="hero-rule"></span>记录竞技表现与成长<span class="hero-rule"></span></div>
+      <h1>大枪等级分 <span class="version-tag">Beta</span></h1>
       <p class="subtitle">基于 Elo 算法的古典武艺竞技对抗评估系统</p>
-    </div>
-
+    </header>
     <div class="cards-layout">
-      
-      <!-- 原有的介绍板块，改为介绍等级分 -->
-      <div class="intro-box action-card info-card" @click="router.push('/info')">
+      <RouterLink to="/info" class="action-card info-card">
+        <div class="card-symbol"><AppIcon name="book" /></div>
         <div class="action-content">
-          <h3>📊 什么是大枪等级分？</h3>
-          <p>这是一套旨在量化长枪竞技水平的数据系统。我们记录真实的实战与比赛结果，通过算法动态计算每位选手的战力值，直观呈现选手的竞技状态与成长轨迹。</p>
+          <h2>什么是大枪等级分？</h2>
+          <p>记录真实的实战与比赛结果，通过等级分呈现选手的竞技状态与成长轨迹。</p>
+          <span class="card-label">了解数据与评级规则</span>
         </div>
-        <div class="action-icon">➜</div>
-      </div>
-
-      <!-- 新增：跳转排行榜的 Block -->
-      <div class="intro-box action-card" @click="$router.push('/rank')">
+      </RouterLink>
+      <RouterLink to="/rank" class="action-card">
+        <div class="card-symbol"><AppIcon name="ranking" /></div>
         <div class="action-content">
-          <h3>🚀 查看综合排行榜</h3>
-          <p>点击浏览当前已收录选手的排名、段位及地区分布。</p>
+          <h2>综合排行榜</h2>
+          <p>查看选手排名、段位及地区分布。</p>
+          <span class="card-label">浏览选手</span>
         </div>
-        <div class="action-icon">➜</div>
-      </div>
-
+      </RouterLink>
+      <RouterLink to="/events" class="action-card">
+        <div class="card-symbol"><AppIcon name="calendar" /></div>
+        <div class="action-content">
+          <h2>赛事时间轴</h2>
+          <p>回顾历届赛事、参赛名单与获奖记录。</p>
+          <span class="card-label">查看历届赛事</span>
+        </div>
+      </RouterLink>
     </div>
-
   </div>
 </template>
 
 <script setup>
-// 移除不再使用的图片引用
-import { useRouter } from 'vue-router'
-const router = useRouter()
+import AppIcon from '../components/AppIcon.vue'
 </script>
 
 <style scoped>
-.home-content {
-  text-align: center;
-  padding: 60px 20px;
-  max-width: 800px;
-  margin: 0 auto;
-}
-
-.hero-section {
-  margin-bottom: 50px;
-}
-
-h1 {
-  font-size: 2.5rem;
-  margin-bottom: 0.5rem;
-  color: var(--el-text-color-primary);
-  letter-spacing: -1px;
-}
-
-.version-tag {
-  font-size: 0.4em;
-  vertical-align: super;
-  background-color: var(--el-color-primary-light-9);
-  color: var(--el-color-primary);
-  padding: 2px 6px;
-  border-radius: 4px;
-  font-weight: 600;
-}
-
-.subtitle {
-  color: var(--el-text-color-secondary);
-  font-size: 1.25em;
-  margin-top: 10px;
-  font-weight: 400;
-}
-
-/* 卡片布局 */
-.cards-layout {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  align-items: center;
-}
-
-.intro-box {
-  background: var(--el-fill-color); /* 保持原有背景色逻辑 */
-  border: 1px solid var(--el-border-color); /* 保持原有边框逻辑 */
-  padding: 24px;
-  border-radius: 12px;
-  text-align: left;
-  width: 100%;
-  max-width: 600px;
-  transition: all 0.3s ease;
-}
-
-.info-card {
-  min-height: 108px;
-}
-
-.intro-box h3 {
-  color: var(--el-text-color-primary);
-  margin-top: 0;
-  font-size: 1.15rem;
-  margin-bottom: 10px;
-}
-
-.intro-box p {
-  color: var(--el-text-color-regular);
-  margin-bottom: 0;
-  line-height: 1.6;
-}
-
-/* 🟢 修改：跳转卡片的特殊样式 */
-.action-card {
-  cursor: pointer;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: var(--el-bg-color-overlay); /* 稍微突出一点 */
-  border: 1px solid var(--el-border-color-darker); /* 稍微加深边框 */
-  position: relative;
-  overflow: hidden;
-}
-
-.action-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-  border-color: var(--el-color-primary);
-}
-
-.action-card:hover h3 {
-  color: var(--el-color-primary);
-}
-
-.action-icon {
-  font-size: 24px;
-  color: var(--el-text-color-placeholder);
-  transition: transform 0.3s, color 0.3s;
-  font-weight: bold;
-}
-
-.action-card:hover .action-icon {
-  transform: translateX(4px);
-  color: var(--el-color-primary);
-}
-
-/* 📱 移动端适配 */
-@media (max-width: 768px) {
-  .home-content {
-    padding: 30px 15px;
-  }
-  
-  h1 {
-    font-size: 1.8rem;
-  }
-  
-  .subtitle {
-    font-size: 1rem;
-  }
-
-  .intro-box {
-    padding: 20px;
-  }
+.home-content { max-width: 860px; margin: 0 auto; padding: 48px 20px 56px; }
+.hero-section { text-align: center; margin-bottom: 40px; }
+.hero-caption { display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 13px; letter-spacing: 2px; color: var(--el-text-color-secondary); }
+.hero-rule { width: 32px; height: 1px; background: var(--el-border-color); }
+h1 { font-size: 44px; font-weight: 650; letter-spacing: -1.5px; margin: 16px 0 12px; line-height: 1.3; }
+.version-tag { display: inline-block; font-size: 11px; letter-spacing: .3px; vertical-align: middle; border: 1px solid var(--el-border-color); color: var(--el-text-color-secondary); padding: 3px 7px; border-radius: 4px; font-weight: 500; }
+.subtitle { font-size: 16px; color: var(--el-text-color-regular); line-height: 1.8; margin: 0; }
+.cards-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.action-card { display: flex; align-items: flex-start; gap: 18px; padding: 26px; border: 1px solid var(--el-border-color-light); border-radius: var(--panel-radius); background: var(--el-bg-color); text-decoration: none; color: inherit; transition: border-color .15s, box-shadow .15s; }
+.info-card { grid-column: 1 / -1; }
+.action-card:hover { border-color: var(--el-color-primary-light-5); box-shadow: 0 4px 18px #162d4710; }
+.action-card:focus-visible { outline: 2px solid var(--el-color-primary); outline-offset: 4px; }
+.card-symbol { display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 auto; border: 1px solid var(--el-color-primary-light-8); border-radius: 10px; background: var(--el-color-primary-light-9); color: var(--el-color-primary); font-size: 21px; }
+h2 { font-size: 19px; font-weight: 600; margin: 1px 0 10px; line-height: 1.5; }
+.action-card p { font-size: 15px; color: var(--el-text-color-regular); line-height: 1.8; margin: 0; }
+.card-label { display: inline-block; margin-top: 18px; font-size: 13px; color: var(--el-color-primary); }
+@media (max-width: 600px) {
+  .home-content { padding: 28px 16px; }
+  .hero-section { margin-bottom: 28px; }
+  .hero-caption { font-size: 12px; gap: 10px; }
+  h1 { font-size: 34px; }
+  .subtitle { font-size: 14px; }
+  .cards-layout { grid-template-columns: 1fr; gap: 12px; }
+  .action-card { padding: 20px; gap: 14px; }
+  .card-symbol { width: 38px; height: 38px; font-size: 19px; }
+  h2 { font-size: 18px; }
+  .card-label { margin-top: 12px; }
 }
 </style>

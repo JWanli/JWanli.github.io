@@ -5,11 +5,13 @@ const Home = () => import('../views/Home.vue')
 const Leaderboard = () => import('../views/Leaderboard.vue')
 const Info = () => import('../views/Info.vue')
 const Profile = () => import('../views/Profile.vue')
+const Events = () => import('../views/Events.vue')
 
 const routes = [
   { path: '/', component: Home },
   { path: '/rank', component: Leaderboard },
   { path: '/info', component: Info },
+  { path: '/events', component: Events },
   // 新增详情页路由，:id 是动态参数
   { path: '/profile/:id', component: Profile }, 
 ]

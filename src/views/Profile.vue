@@ -1,17 +1,17 @@
 <template>
   <div class="page-container" v-loading="loading">
     <div class="nav-header">
-      <el-button @click="$router.push('/rank')" :icon="ArrowLeft" plain size="small">返回排行榜</el-button>
+      <el-button @click="$router.push('/rank')" plain size="small">返回排行榜</el-button>
     </div>
 
     <div v-if="loadError" class="profile-status" role="alert">
       <p>{{ loadError }}</p>
       <el-button type="primary" plain @click="fetchPlayerDetail">重试加载</el-button>
     </div>
-    <el-empty v-else-if="notFound" description="未找到这位选手" />
+    <div v-else-if="notFound" class="empty-state" role="status"><AppIcon name="document" /><p>未找到这位选手</p></div>
     <div v-if="player" class="profile-content">
       
-      <el-card class="header-card" shadow="always">
+      <el-card class="header-card" shadow="never">
         <div class="header-inner">
           <div class="header-info">
             <div class="name-row">
@@ -29,8 +29,8 @@
             <p v-if="player.nick_name && player.nick_name !== player.name" class="nickname">@{{ player.nick_name }}</p>
             
             <div class="meta-row">
-              <span class="meta-item">📍 {{ player.region || '未知地区' }}</span>
-              <span class="meta-item">🔥 活跃度 {{ player.activity || 0 }}%</span>
+              <span class="meta-item"><AppIcon name="location" /> {{ player.region || '未知地区' }}</span>
+              <span class="meta-item"><AppIcon name="activity" /> 活跃度 {{ player.activity || 0 }}%</span>
             </div>
 
             <div class="teams-row" v-if="teams.length > 0">
@@ -48,7 +48,7 @@
           </div>
 
           <div class="elo-box">
-            <div class="elo-label">Current Elo</div>
+            <div class="elo-label">当前等级分</div>
             <div class="elo-number">{{ player.current_elo }}</div>
             <div class="elo-max">历史最高: {{ player.max_elo || player.current_elo }}</div>
           </div>
@@ -60,13 +60,17 @@
           <el-card class="box-card chart-card">
             <template #header>
               <div class="card-header">
-                <span>📈 战力走势</span>
+                <span class="section-label"><AppIcon name="chart" />战力走势</span>
               </div>
             </template>
-            <el-empty v-if="!historyCount" description="暂无等级分历史" />
+            <div v-if="!historyCount" class="empty-state" role="status"><AppIcon name="chart" /><p>暂无等级分历史</p></div>
             <div v-else class="chart-container">
               <v-chart class="chart" :option="chartOption" autoresize />
             </div>
+            <p v-if="eventStatus === 'error' && historyCount" class="event-load-error" role="alert">
+              赛事资料暂不可用，曲线可正常查看。
+              <button type="button" @click="reloadEvents">重试</button>
+            </p>
           </el-card>
         </div>
 
@@ -74,63 +78,26 @@
           <el-card class="box-card achievements-card">
             <template #header>
               <div class="card-header">
-                <span>🏆 赛事荣誉</span>
+                <span class="section-label"><AppIcon name="trophy" />赛事荣誉</span>
               </div>
             </template>
             
-            <!-- 添加 scroll-container 容器用于控制滚动 -->
             <div v-if="hasAchievements" class="achievements-scroll-container">
-              <div v-if="achievements.champion?.length" class="achieve-group">
-                <div class="achieve-title gold">🥇 冠军</div>
-                <div v-for="(item, i) in achievements.champion" :key="i" class="achieve-item">
-                  {{ item }}
-                </div>
-              </div>
-
-              <div v-if="achievements.runner_up?.length" class="achieve-group">
-                <div class="achieve-title silver">🥈 亚军</div>
-                <div v-for="(item, i) in achievements.runner_up" :key="i" class="achieve-item">
-                  {{ item }}
-                </div>
-              </div>
-
-              <!-- 新增：季军展示块 -->
-              <div v-if="achievements.third_place?.length" class="achieve-group">
-                <div class="achieve-title bronze">🥉 季军</div>
-                <div v-for="(item, i) in achievements.third_place" :key="i" class="achieve-item">
-                  {{ item }}
-                </div>
-              </div>
-
-              <div v-if="achievements.top4?.length" class="achieve-group">
-                <div class="achieve-title semi">🏅 四强</div>
-                <div v-for="(item, i) in achievements.top4" :key="i" class="achieve-item">
-                  {{ item }}
-                </div>
-              </div>
-
-              <!-- ✅ 新增：六强展示块（保持现有 semi 风格） -->
-              <div v-if="achievements.top6?.length" class="achieve-group">
-                <div class="achieve-title semi">🎗 六强</div>
-                <div v-for="(item, i) in achievements.top6" :key="i" class="achieve-item">
-                  {{ item }}
-                </div>
-              </div>
-
-              <div v-if="achievements.top8?.length" class="achieve-group">
-                <div class="achieve-title normal">🎖 八强</div>
-                <div v-for="(item, i) in achievements.top8" :key="i" class="achieve-item">
-                  {{ item }}
+              <div v-for="group in awardGroups" :key="group.kind" class="achieve-group">
+                <div class="achieve-title" :class="group.appearance"><AppIcon name="medal" />{{ group.label }}</div>
+                <div v-for="award in group.items" :key="award.title" class="achieve-item">
+                  <RouterLink v-if="award.event" :to="{ path: '/events', query: { event: award.event.id } }">{{ award.title }}</RouterLink>
+                  <span v-else>{{ award.title }}</span>
                 </div>
               </div>
             </div>
-            
-            <el-empty v-else description="暂无主要赛事记录" :image-size="80"></el-empty>
+
+            <div v-else class="empty-state"><AppIcon name="medal" /><p>暂无主要赛事记录</p></div>
           </el-card>
           
           <el-card class="box-card bio-card" style="margin-top: 20px;">
-             <template #header><span>📝 简介</span></template>
-             <p style="color: #666; font-size: 14px; line-height: 1.6;">
+             <template #header><span class="section-label"><AppIcon name="document" />简介</span></template>
+             <p class="bio-text">
                {{ player.bio || '这位选手专注于修炼，尚未填写简介。' }}
              </p>
           </el-card>
@@ -142,11 +109,13 @@
 </template>
 
 <script setup>
-import { ref, watch, onBeforeUnmount, computed } from 'vue'
+import { ref, shallowRef, watch, onBeforeUnmount, computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { fetchPlayerProfile } from '../data/ratings.js'
-import { ArrowLeft } from '@element-plus/icons-vue'
-import { useWindowSize } from '@vueuse/core'
+import { AWARD_LABELS, loadEventCatalog, associateHistory, playerAwards, historyTooltip } from '../data/events.js'
+import AppIcon from '../components/AppIcon.vue'
+import { useWindowSize, useDark } from '@vueuse/core'
+const isDark = useDark()
 
 // ECharts 相关
 import { use } from 'echarts/core'
@@ -168,6 +137,29 @@ let requestController
 const teams = ref([]) // 存储团体列表
 const achievements = ref({}) // 存储荣誉对象
 const chartOption = ref({})
+const rawHistory = ref([])
+const eventCatalog = shallowRef(null)
+const eventStatus = ref('loading')
+const ratingPoints = computed(() => associateHistory(rawHistory.value, player.value?.id, achievements.value, eventCatalog.value))
+const awardGroups = computed(() => {
+  const awards = playerAwards(achievements.value, eventCatalog.value)
+  const appearance = { champion: 'gold', runner_up: 'silver', third_place: 'bronze', top4: 'semi', top6: 'semi', top8: 'normal' }
+  return Object.entries(AWARD_LABELS).map(([kind, label]) => ({ kind, label, appearance: appearance[kind], items: awards.filter(a => a.kind === kind) })).filter(group => group.items.length)
+})
+const reloadEvents = async () => {
+  const version = requestVersion
+  const signal = requestController?.signal
+  eventStatus.value = 'loading'
+  try {
+    const catalog = await loadEventCatalog(signal)
+    if (version === requestVersion) {
+      eventCatalog.value = catalog
+      eventStatus.value = 'ready'
+    }
+  } catch {
+    if (version === requestVersion && !signal?.aborted) eventStatus.value = 'error'
+  }
+}
 const { width } = useWindowSize()
 
 const isNarrowScreen = computed(() => width.value < 768)
@@ -213,6 +205,9 @@ const fetchPlayerDetail = async () => {
   teams.value = []
   achievements.value = {}
   chartOption.value = {}
+  rawHistory.value = []
+  eventCatalog.value = null
+  void reloadEvents()
   historyCount.value = 0
   loadError.value = ''
   notFound.value = false
@@ -227,7 +222,9 @@ const fetchPlayerDetail = async () => {
     teams.value = result.teams
     achievements.value = result.player.achievements || {}
     historyCount.value = result.history.length
+    rawHistory.value = result.history
     setupChart(result.history, result.globalDateRange)
+    applyChartTheme()
   } catch {
     if (version === requestVersion) loadError.value = '选手资料加载失败，请检查网络后重试。'
   } finally {
@@ -300,13 +297,15 @@ const setupChart = (historyPoints, globalDateRange) => {
   chartOption.value = {
     tooltip: {
       trigger: 'axis',
+      triggerOn: 'mousemove|click',
+      confine: true,
+      extraCssText: 'max-width: min(320px, 80vw); white-space: normal; overflow-wrap: anywhere;',
       axisPointer: { type: 'line' },
       formatter: (params) => {
         const point = Array.isArray(params) ? params[0] : params
         if (!point) return ''
 
-        const [dateValue, eloValue] = point.data || []
-        return `${formatChartDate(dateValue)}<br/>战力：${eloValue}`
+        return historyTooltip(ratingPoints.value[point.dataIndex], eventStatus.value)
       }
     },
     grid: { top: '10%', left: '3%', right: '4%', bottom: '3%', containLabel: true },
@@ -353,6 +352,19 @@ const setupChart = (historyPoints, globalDateRange) => {
   }
 }
 
+function applyChartTheme() {
+  if (!chartOption.value.xAxis) return
+  const styles = getComputedStyle(document.documentElement)
+  const color = key => styles.getPropertyValue(key).trim()
+  const text = color('--el-text-color-secondary'), border = color('--el-border-color-light')
+  chartOption.value = {
+    ...chartOption.value,
+    xAxis: { ...chartOption.value.xAxis, axisLabel: { ...chartOption.value.xAxis.axisLabel, color: text }, axisLine: { lineStyle: { color: border } } },
+    yAxis: { ...chartOption.value.yAxis, axisLabel: { color: text }, splitLine: { lineStyle: { color: border } } },
+    tooltip: { ...chartOption.value.tooltip, backgroundColor: color('--el-bg-color'), borderColor: border, textStyle: { color: color('--el-text-color-primary') } }
+  }
+}
+watch(isDark, applyChartTheme, { flush: 'post' })
 watch(() => route.params.id, fetchPlayerDetail, { immediate: true })
 onBeforeUnmount(() => {
   requestVersion += 1
@@ -361,209 +373,66 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
+.page-container { max-width: 1050px; margin: 0 auto; padding: 8px 20px 20px; }
+.nav-header { margin-bottom: 18px; }
 .profile-status { text-align: center; padding: 24px; color: var(--el-color-danger); }
-.page-container {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 20px;
-}
-.nav-header {
-  margin-bottom: 15px;
-}
-
-/* 顶部卡片 */
-.header-card {
-  background: linear-gradient(135deg, #ffffff 0%, #f3f5f7 100%);
-  border: none;
-  transition: background 0.3s;
-}
-.header-inner {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  justify-content: center;
-  text-align: center;
-}
-.header-info {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-.name-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-.name { margin: 0; font-size: 28px; color: #303133; transition: color 0.3s; }
-.nickname { color: #909399; margin: 5px 0 10px; font-size: 14px; transition: color 0.3s; }
-.meta-row { display: flex; gap: 15px; margin-bottom: 10px; color: #606266; font-size: 14px; transition: color 0.3s; justify-content: center; flex-wrap: wrap; }
-.teams-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; }
-.label { font-size: 13px; color: #909399; }
+.header-card { background: var(--el-bg-color); border: 1px solid var(--el-border-color-light); }
+.header-card :deep(.el-card__body) { padding: 28px; }
+.header-inner { display: flex; align-items: center; gap: 24px; justify-content: space-between; }
+.header-info { flex: 1; min-width: 0; }
+.name-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.name { margin: 0; font-size: 30px; font-weight: 650; color: var(--el-text-color-primary); }
+.nickname { color: var(--el-text-color-secondary); margin: 6px 0 10px; font-size: 14px; }
+.meta-row { display: flex; gap: 16px; margin: 12px 0; color: var(--el-text-color-regular); font-size: 14px; flex-wrap: wrap; }
+.meta-item { display: inline-flex; align-items: center; gap: 5px; }
+.meta-item .app-icon { color: var(--el-text-color-secondary); width: 16px; height: 16px; }
+.teams-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.label { font-size: 13px; color: var(--el-text-color-secondary); }
 .team-tag { border-radius: 4px; }
-
- /* === 新增：等级方框样式 === */
-.level-box {
-  display: inline-block;
-  width: 24px;   
-  height: 24px;  
-  line-height: 24px; 
-  font-size: 14px;
-  font-weight: 700;
-  border-radius: 2px; 
-  text-align: center;
-  color: #fff;
-  margin-left: 8px; /* 与名字保持一点距离 */
-}
-.level-l5   { background: #dcdfe6; }
-.level-l4   { background: #94c5b4; }
-.level-l3   { background: #6d9cc1; }
-.level-l2   { background: #9b8dca; }
-.level-l1   { background: #a46f63; }
-
-/* 右侧 Elo 大数字 */
-.elo-box {
-  text-align: center;
-  padding-left: 30px;
-  border-left: 1px solid #e4e7ed;
-  transition: border-color 0.3s;
-}
-.elo-label { font-size: 12px; color: #909399; text-transform: uppercase; letter-spacing: 1px; }
-.elo-number { font-size: 42px; font-weight: 800; color: #409EFF; line-height: 1.2; }
-.elo-max { font-size: 12px; color: #C0C4CC; transition: color 0.3s; }
-
-/* 布局：左右栏 */
-.main-layout {
-  display: flex;
-  gap: 20px;
-  margin-top: 20px;
-}
-.left-col { flex: 2; }
-.right-col { flex: 1; min-width: 300px; }
-
+.level-box { width: 24px; height: 24px; line-height: 24px; font-size: 14px; font-weight: 600; border-radius: 3px; text-align: center; color: #243345; }
+.level-l5 { background: #dcdfe6; }
+.level-l4 { background: #94c5b4; }
+.level-l3 { background: #6d9cc1; }
+.level-l2 { background: #9b8dca; }
+.level-l1 { background: #a46f63; color: #fff; }
+.elo-box { text-align: right; padding-left: 32px; border-left: 1px solid var(--el-border-color-light); }
+.elo-label { font-size: 13px; color: var(--el-text-color-secondary); }
+.elo-number { font-size: 46px; font-weight: 600; color: var(--el-color-primary); font-variant-numeric: tabular-nums; line-height: 1.3; letter-spacing: -1.5px; }
+.elo-max { font-size: 13px; color: var(--el-text-color-secondary); }
+.main-layout { display: flex; gap: 20px; margin-top: 20px; }
+.left-col { flex: 2; min-width: 0; }
+.right-col { flex: 1; min-width: 0; }
+.box-card { border: 1px solid var(--el-border-color-light); box-shadow: none; }
+.box-card :deep(.el-card__header) { padding: 16px 20px; font-weight: 600; font-size: 15px; }
 .chart-container { height: 350px; width: 100%; }
-
-/* === 修改：荣誉列表样式优化 === */
-/* 增加滚动容器样式 */
-.achievements-scroll-container {
-  max-height: 400px; /* 设置最大高度，超过此高度出现滚动条 */
-  overflow-y: auto;  /* 允许垂直滚动 */
-  padding-right: 5px; /* 防止滚动条遮挡文字 */
-}
-
-/* 美化滚动条 (Webkit浏览器) */
-.achievements-scroll-container::-webkit-scrollbar {
-  width: 6px;
-}
-.achievements-scroll-container::-webkit-scrollbar-thumb {
-  background-color: #dcdfe6;
-  border-radius: 3px;
-}
-.achievements-scroll-container::-webkit-scrollbar-track {
-  background-color: transparent;
-}
-
-.achieve-group { margin-bottom: 15px; }
-.achieve-title { font-weight: bold; font-size: 14px; margin-bottom: 8px; padding-bottom: 5px; border-bottom: 1px dashed #eee; transition: border-color 0.3s; position: sticky; top: 0; background: #fff; z-index: 1; opacity: 0.95; }
-/* 深色模式下 title 背景需适配 */
-html.dark .achieve-title { background: #1d1e1f; }
-
-.achieve-title.gold { color: #D4AF37; border-bottom: 2px solid #D4AF37; }
-.achieve-title.silver { color: #A8A9AD; border-bottom: 2px solid #A8A9AD; }
-.achieve-title.bronze { color: #CD7F32; border-bottom: 2px solid #CD7F32; }
-.achieve-title.semi { color: #6d9cc1; } /* 四强颜色区分 */
-.achieve-title.normal { color: #606266; }
-
-.achieve-item { 
-  font-size: 13px; 
-  color: #606266; 
-  line-height: 1.6; 
-  padding: 2px 0 2px 5px; 
-  transition: color 0.3s; 
-  border-left: 2px solid transparent; /* 增加一点视觉引导 */
-}
-.achieve-item:hover {
-  background-color: #f5f7fa;
-  border-radius: 2px;
-  border-left-color: #409EFF;
-}
-html.dark .achieve-item:hover { background-color: #2b2b2b; }
-
-/* 移动端适配 */
+.achievements-scroll-container { max-height: 400px; overflow-y: auto; padding-right: 6px; scrollbar-width: thin; scrollbar-color: var(--el-border-color) transparent; }
+.achieve-group { margin-bottom: 18px; }
+.achieve-group:last-child { margin-bottom: 0; }
+.achieve-title { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14px; margin-bottom: 7px; padding: 4px 0 8px; border-bottom: 1px solid var(--el-border-color-lighter); position: sticky; top: 0; background: var(--el-bg-color); z-index: 1; }
+.achieve-title .app-icon { width: 18px; height: 18px; }
+.gold { color: #9b7528; }
+.silver { color: #75849a; }
+.bronze { color: #a16c4d; }
+.semi, .normal { color: var(--el-text-color-regular); }
+html.dark .gold { color: #d9b56b; }
+html.dark .silver { color: #b6c2d1; }
+html.dark .bronze { color: #d5a185; }
+.achieve-item { font-size: 13px; color: var(--el-text-color-regular); line-height: 1.8; padding: 4px 6px; border-radius: 4px; }
+.achieve-item:hover { background: var(--el-fill-color-light); }
+.achieve-item a { color: inherit; text-decoration: none; }
+.achieve-item a:hover { color: var(--el-color-primary); text-decoration: underline; }
+.bio-text { color: var(--el-text-color-regular); font-size: 14px; line-height: 1.8; margin: 0; }
+.event-load-error { color: var(--el-text-color-secondary); font-size: 12px; }
+.event-load-error button { border: 0; background: none; color: var(--el-color-primary); cursor: pointer; }
 @media (max-width: 768px) {
-  .page-container {
-    padding: 10px; /* 减少页面边距 */
-  }
-
-  .header-card {
-    padding: 15px; /* 减少卡片内边距 */
-  }
-
-  .header-inner { flex-direction: column; text-align: center; }
-  
-  /* 在手机上，Elo 信息盒子上移加分割线 */
-  .elo-box { 
-    border-left: none; 
-    padding-left: 0; 
-    margin-top: 15px; 
-    padding-top: 15px;
-    border-top: 1px dashed #eee; /* 改为上边框分割 */
-    width: 100%;
-  }
-
-  .main-layout { flex-direction: column; }
-}
-
-/* === 🌙 夜间模式适配 (Dark Mode) === */
-
-/* 顶部卡片背景 */
-html.dark .header-card {
-  background: linear-gradient(135deg, #1d1e1f 0%, #2b2b2b 100%);
-  border: 1px solid #363637; /* 深色边框 */
-}
-
-/* 文本颜色适配 */
-html.dark .name { color: #E5EAF3; }
-html.dark .nickname { color: #A3A6AD; }
-html.dark .meta-row { color: #A3A6AD; }
-html.dark .label { color: #A3A6AD; }
-
-html.dark .header-inner {
-  align-items: center;
-}
-
-/* 分隔线与装饰线 */
-html.dark .elo-box {
-  border-left-color: #4C4D4F;
-}
-html.dark .elo-max { color: #6C6E72; }
-
-/* 下方卡片背景与文本 */
-html.dark .box-card {
-  /* Element Plus 卡片通常会自动适配，但如果没有，强制深色背景 */
-  background-color: #1d1e1f;
-  border-color: #4C4D4F;
-  color: #E5EAF3;
-}
-
-html.dark .card-header span {
-  color: #E5EAF3;
-}
-
-/* 荣誉列表适配 */
-html.dark .achieve-title {
-  border-bottom-color: #4C4D4F;
-}
-html.dark .achieve-title.normal { color: #A3A6AD; }
-html.dark .achieve-item { color: #bbb; }
-html.dark .achieve-title.gold { color: #FFD700; /* 可以在深色下稍微提亮 */ }
-html.dark .achieve-title.silver { color: #C0C4CC; }
-
-/* 简介文字颜色 */
-html.dark .bio-card p {
-  color: #bbb !important; /* 修正内联样式的颜色 */
+  .page-container { padding: 8px 16px 16px; }
+  .header-card :deep(.el-card__body) { padding: 20px; }
+  .header-inner { flex-direction: column; align-items: stretch; gap: 18px; }
+  .name { font-size: 28px; }
+  .elo-box { padding: 16px 0 0; border-left: none; border-top: 1px solid var(--el-border-color-light); text-align: left; }
+  .elo-number { font-size: 40px; }
+  .main-layout { flex-direction: column; gap: 16px; margin-top: 16px; }
+  .box-card :deep(.el-card__body) { padding: 16px; }
+  .chart-container { height: 300px; }
 }
 </style>

@@ -17,14 +17,16 @@ permissions:
 
 # 并发控制：防止多个部署同时进行
 concurrency:
-  group: "pages"
+  group: "pages-${{ github.ref }}"
   cancel-in-progress: true
 
 jobs:
   checks:
+    if: github.ref == 'refs/heads/main'
     uses: ./.github/workflows/checks.yml
   # 第一步：构建 (Build)
   build:
+    if: github.ref == 'refs/heads/main'
     needs: checks
     runs-on: ubuntu-latest
     steps:
@@ -56,6 +58,7 @@ jobs:
 
   # 第二步：部署 (Deploy)
   deploy:
+    if: github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

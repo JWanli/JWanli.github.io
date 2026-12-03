@@ -49,7 +49,7 @@ export function createRatingsRepository(getClient, { now = Date.now, ttlMs = 60_
       // below 500. Without a count, continue until the server returns no rows.
       if (result.count !== null && result.count !== undefined && offset >= result.count) break
     }
-    return history.map(row => [row.date, row.new_elo])
+    return history.map(row => [row.date, row.new_elo, row.id])
   }
 
   function readDateRange(db, signal) {
