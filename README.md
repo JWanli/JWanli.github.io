@@ -29,12 +29,18 @@ An Elo-based rating and leaderboard website for traditional spear (大枪) compe
 ```text
 .
 ├── src/
+│   ├── components/          # Shared icons and UI components
+│   ├── data/                # Data access code, not data files
+│   ├── style.css            # Shared theme, typography and UI styles
 │   ├── assets/              # Project images
 │   ├── router/index.js      # Application routes
 │   ├── views/               # Home, leaderboard, information, and profile views
 │   ├── App.vue              # Shared layout, navigation, and theme switch
 │   ├── main.js              # Application entry point
 │   └── supabase.js          # Supabase client configuration
+├── data-source/            # Maintained event decisions; not served to browsers
+├── public/data/            # Generated event catalog; do not edit manually
+├── docs/                   # Data audits and maintenance guides
 ├── python_files/
 │   ├── asset/               # Historical Elo source data
 │   ├── migrate_old_data.py  # Historical data import utility

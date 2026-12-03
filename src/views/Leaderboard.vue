@@ -1,8 +1,8 @@
 <template>
   <div class="leaderboard-container">
-    <div class="header">
-      <h2 class="title">🏆 综合排行榜</h2>
-      <p class="subtitle">按已收录赛事更新 • 实力见证</p>
+    <div class="header page-heading">
+      <h1>综合排行榜</h1>
+      <p class="subtitle">按已收录赛事更新 · 选手排名与竞技状态</p>
     </div>
 
     <div class="table-frame">
@@ -308,8 +308,8 @@ onBeforeUnmount(() => {
 .load-error { text-align: center; padding: 16px; color: var(--el-color-danger); }
 .custom-table :deep(.el-table__header-wrapper th .cell) {
   font-size: 16px !important;
-  font-weight: 800 !important;
-  color: #303133 !important;
+  font-weight: 600 !important;
+  color: var(--el-text-color-regular) !important;
   letter-spacing: 0.2px;
   /* 强制表头不换行，这是解决“活跃”换行的关键 */
   white-space: nowrap !important;
@@ -339,21 +339,20 @@ onBeforeUnmount(() => {
 
 /* 引入更加清晰的字体栈 */
 .leaderboard-container {
-  max-width: 1000px;
+  max-width: 980px;
   margin: 0 auto;
-  padding: 30px 20px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  padding: 8px 24px 24px;
   /* 防止浏览器 scroll anchoring 导致追加数据时视口跳动 */
   overflow-anchor: none;
 }
 
 .table-frame {
-  background: #fff;
+  background: var(--el-bg-color);
   border-radius: 12px; /* 增加圆角 */
   overflow: hidden; /* 确保圆角不被内部元素遮挡 */
   /* 稍微轻一点的阴影，更接近原生 */
   box-shadow: 0 1px 4px rgba(0,0,0,0.05); 
-  border: 1px solid #ebeef5; /* Element Plus 默认边框色 */
+  border: 1px solid var(--el-border-color-light); /* Element Plus 默认边框色 */
   transition: background-color 0.3s, border-color 0.3s;
 }
 
@@ -361,12 +360,12 @@ onBeforeUnmount(() => {
   padding: 10px 0 14px;
   text-align: center;
   font-size: 13px;
-  color: #909399;
+  color: var(--el-text-color-secondary);
   min-height: 34px; /* 固定高度，避免加载提示出现/消失导致页面轻微跳动 */
 }
 
 .load-more.done {
-  color: #c0c4cc;
+  color: var(--el-text-color-secondary);
 }
 
 .sentinel {
@@ -374,25 +373,17 @@ onBeforeUnmount(() => {
 }
 
 html.dark .table-frame {
-  background: #1d1e1f;
-  border: 1px solid #434343; /* 深色边框 */
+  background: var(--el-bg-color);
+  border: 1px solid var(--el-border-color-light); /* 深色边框 */
   box-shadow: 0 1px 4px rgba(0,0,0,0.2);
 }
 
 .header {
-  text-align: center;
-  margin-bottom: 30px;
-}
-.title {
-  font-size: 32px;
-  color: #1a1a1a;
-  margin-bottom: 8px;
-  font-weight: 800; /* 加粗标题 */
-  letter-spacing: -0.5px;
-  transition: color 0.3s;
+  text-align: left;
+  margin-bottom: 24px;
 }
 .subtitle {
-  color: #888;
+  color: var(--el-text-color-secondary);
   font-size: 14px;
   font-weight: 500;
   transition: color 0.3s;
@@ -413,7 +404,7 @@ html.dark .table-frame {
 /* 普通排名 */
 .rank-normal {
   background: transparent;
-  color: #909399;
+  color: var(--el-text-color-secondary);
   box-shadow: none;
   font-weight: 600;
 }
@@ -480,14 +471,14 @@ html.dark .table-frame {
 .main-name {
   font-weight: 700;
   font-size: 16px;
-  color: #2c3e50;
+  color: var(--el-text-color-primary);
   transition: color 0.3s;
   /* 新增：强制不换行 */
   white-space: nowrap;
 }
 .sub-name {
   font-size: 16px;
-  color: #909399;  /* 使用浅灰色区分 */
+  color: var(--el-text-color-secondary);  /* 使用浅灰色区分 */
   font-weight: 400;
   transition: color 0.3s;
 }
@@ -502,19 +493,19 @@ html.dark .table-frame {
   font-weight: 700;
   border-radius: 2px; /* 极小的圆角，接近正方形 */
   text-align: center;
-  color: #fff; /* 所有等级文字统一为白色 */
+  color: #243345;
 }
 .level-l5   { background: #dcdfe6; }
 .level-l4   { background: #94c5b4; }
 .level-l3   { background: #6d9cc1; }
 .level-l2   { background: #9b8dca; }
-.level-l1   { background: #a46f63; }
+.level-l1   { background: #a46f63; color: #fff; }
 
 /* === 地区 === */
 /* 去掉背景胶囊样式，改为清晰的纯文本 */
 .region-text {
   font-size: 15px;
-  color: #303133;
+  color: var(--el-text-color-regular);
   font-weight: 500;
   transition: color 0.3s;
 }
@@ -523,7 +514,7 @@ html.dark .table-frame {
 .elo-text {
   font-family: "Roboto Mono", "Menlo", monospace; 
   font-weight: 700;
-  color: #2c3e50;
+  color: var(--el-text-color-primary);
   font-size: 17px;
   letter-spacing: -0.5px;
   transition: color 0.3s;
@@ -543,10 +534,9 @@ html.dark .table-frame {
 
   /* 2. 标题也跟着拉宽了，稍微给点内边距 */
   .header {
-    margin: 15px 0 10px 0;
+    margin: 8px 0 20px;
     padding: 0 16px;
   }
-  .title { font-size: 22px; }
 
   /* 3. 卡片设置 */
   .table-frame {
@@ -554,7 +544,7 @@ html.dark .table-frame {
     margin: 0 !important; 
     width: 100% !important; 
     border-radius: 12px !important;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.04) !important;
+    box-shadow: none !important;
     border-left: none; /* 手机端去掉左右边框，增加可用空间 */
     border-right: none;
   }
@@ -590,7 +580,7 @@ html.dark .table-frame {
   /* ✅ 新增：手机端显示昵称时，字体调小 */
   .sub-name {
     font-size: 11px; /* 再调小一点，且作为副标题在下方显示 */
-    color: #909399;
+    color: var(--el-text-color-secondary);
     white-space: nowrap;
     width: 100%;
     overflow: hidden;
@@ -685,42 +675,18 @@ html.dark .table-frame {
 }
 .activity-num {
   font-size: 12px;
-  color: #909399;
+  color: var(--el-text-color-secondary);
   font-family: monospace;
 }
 
 /* === 🌙 夜间模式适配 (Dark Mode) === */
-html.dark .title {
-  color: #E5EAF3; /* Element Plus Text Primary Dark */
-}
 
-html.dark .custom-table :deep(.el-table__header-wrapper th .cell) {
-  color: #E5EAF3 !important;
-}
 
-html.dark .subtitle {
-  color: #A3A6AD; /* Element Plus Text Secondary Dark */
-}
 
-html.dark .main-name {
-  color: #E5EAF3;
-}
 
-html.dark .sub-name {
-  color: #A3A6AD;
-}
 
-html.dark .region-text {
-  color: #E5EAF3;
-}
 
-html.dark .elo-text {
-  color: #E5EAF3;
-}
 
-html.dark .rank-normal {
-  color: #A3A6AD;
-}
 
 html.dark .level-l5 {
   background: #4C4D4F; /* 深色模式下的L5背景 */

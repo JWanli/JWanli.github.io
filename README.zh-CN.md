@@ -29,12 +29,18 @@
 ```text
 .
 ├── src/
+│   ├── components/          # 共享图标与页面组件
+│   ├── data/                # 前端数据访问逻辑，不存放数据文件
+│   ├── style.css            # 全站颜色、字体与通用样式
 │   ├── assets/              # 项目图片资源
 │   ├── router/index.js      # 路由配置
 │   ├── views/               # 首页、排行榜、信息页与选手详情页
 │   ├── App.vue              # 公共布局、导航与主题切换
 │   ├── main.js              # 应用入口
 │   └── supabase.js          # Supabase 客户端配置
+├── data-source/            # 人工维护的赛事日期、别名与认证配置（不直接发布）
+├── public/data/            # 生成的网页赛事资料；禁止手工修改
+├── docs/                   # 数据核对与维护说明
 ├── python_files/
 │   ├── asset/               # 历史 Elo 原始数据
 │   ├── migrate_old_data.py  # 历史数据导入工具

@@ -25,7 +25,7 @@ for (const player of snapshot.players) {
   }
 }
 await writeFile(outputFile, JSON.stringify({
-  note: '候选日期仅按同年筛选，不证明参赛关系；单一候选也必须核对。跨年结算可在原始历史中另行查找。核实后将带来源的明确关联写入 public/data/events.json。',
+  note: '候选日期仅按同年筛选，不证明参赛关系；单一候选也必须核对。跨年结算可在原始历史中另行查找。核实后维护 data-source/event-decisions.json，再运行 npm run data:events 生成发布文件；不要手改 public/data/events.json。',
   unknownTitles: [...unknownTitles], review
 }, null, 2) + '\n')
 console.log(`已生成待核对报告：${review.length} 项荣誉，${unknownTitles.size} 个未收录名称。未写入数据库或关联文件。`)

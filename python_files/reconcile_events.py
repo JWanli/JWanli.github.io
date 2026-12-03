@@ -162,7 +162,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--file', required=True)
     parser.add_argument('--snapshot', required=True)
-    parser.add_argument('--decisions', default='data/event-date-decisions.json')
+    parser.add_argument('--decisions', default='data-source/event-decisions.json')
     parser.add_argument('--output', required=True)
     parser.add_argument('--report', required=True)
     args = parser.parse_args()

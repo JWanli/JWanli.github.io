@@ -1,17 +1,17 @@
 <template>
   <div class="page-container info-page">
-    <main class="info-main">
-      <div class="header">
-        <h2 class="title">📚 界面功能</h2>
+    <div class="info-main">
+      <div class="page-heading">
+        <h1>数据与评级说明</h1>
         <p class="subtitle">大枪等级分系统说明</p>
       </div>
 
       <div class="cards-layout">
         <section id="rank-card" class="info-anchor">
-          <el-card class="info-card" shadow="hover">
+          <el-card class="info-card" shadow="never">
             <template #header>
               <div class="card-header">
-                <h3>📊 排名页</h3>
+                <h3 class="section-label"><AppIcon name="ranking" />排名页</h3>
               </div>
             </template>
             <div class="card-body">
@@ -31,10 +31,10 @@
         </section>
 
         <section id="formula-card" class="info-anchor">
-          <el-card class="info-card" shadow="hover">
+          <el-card class="info-card" shadow="never">
             <template #header>
               <div class="card-header">
-                <h3>📐 公式汇总</h3>
+                <h3 class="section-label"><AppIcon name="formula" />公式汇总</h3>
               </div>
             </template>
             <div class="card-body">
@@ -101,10 +101,10 @@
         </section>
 
         <section id="event-card" class="info-anchor">
-          <el-card class="info-card" shadow="hover">
+          <el-card class="info-card" shadow="never">
             <template #header>
               <div class="card-header">
-                <h3>🏆 赛事信息</h3>
+                <h3 class="section-label"><AppIcon name="trophy" />赛事信息</h3>
               </div>
             </template>
             <div class="card-body">
@@ -137,21 +137,21 @@
           </el-card>
         </section>
       </div>
-    </main>
+    </div>
 
     <aside class="toc-panel" aria-label="页面目录">
       <div class="toc-title">目录</div>
       <button class="toc-item" type="button" @click="scrollToSection('rank-card')">
-        <span class="toc-label toc-label-desktop">📊 排名页</span>
-        <span class="toc-label toc-label-mobile">📊 排名</span>
+        <span class="toc-label toc-label-desktop"><AppIcon name="ranking" />排名页</span>
+        <span class="toc-label toc-label-mobile"><AppIcon name="ranking" />排名</span>
       </button>
       <button class="toc-item" type="button" @click="scrollToSection('formula-card')">
-        <span class="toc-label toc-label-desktop">📐 公式汇总</span>
-        <span class="toc-label toc-label-mobile">📐 公式</span>
+        <span class="toc-label toc-label-desktop"><AppIcon name="formula" />公式汇总</span>
+        <span class="toc-label toc-label-mobile"><AppIcon name="formula" />公式</span>
       </button>
       <button class="toc-item" type="button" @click="scrollToSection('event-card')">
-        <span class="toc-label toc-label-desktop">🏆 赛事信息</span>
-        <span class="toc-label toc-label-mobile">🏆 赛事</span>
+        <span class="toc-label toc-label-desktop"><AppIcon name="trophy" />赛事信息</span>
+        <span class="toc-label toc-label-mobile"><AppIcon name="trophy" />赛事</span>
       </button>
     </aside>
   </div>
@@ -159,12 +159,13 @@
 
 <script setup>
 import { onMounted } from 'vue'
+import AppIcon from '../components/AppIcon.vue'
 
 const scrollToSection = (id) => {
   const element = document.getElementById(id)
   if (!element) return
 
-  const offset = window.innerWidth <= 768 ? 90 : 88
+  const offset = window.innerWidth <= 768 ? 140 : 88
   const top = window.scrollY + element.getBoundingClientRect().top - offset
   window.scrollTo({ top, behavior: 'smooth' })
 }
@@ -196,320 +197,43 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.info-page {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 36px 24px 36px 24px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  color: var(--el-text-color-regular);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 24px;
-  align-items: start;
-}
-
-.info-main {
-  min-width: 0;
-  max-width: 960px;
-  width: 100%;
-  margin: 0 auto;
-}
-
-.header {
-  text-align: center;
-  margin-bottom: 36px;
-}
-
-.title {
-  font-size: 30px;
-  color: var(--el-text-color-primary);
-  margin-bottom: 6px;
-  font-weight: 800;
-  letter-spacing: -0.3px;
-}
-
-.subtitle {
-  color: var(--el-text-color-secondary);
-  font-size: 15px;
-  font-weight: 500;
-  margin-bottom: 6px;
-}
-
-.cards-layout {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-}
-
-.info-anchor {
-  scroll-margin-top: 24px;
-}
-
-.info-card {
-  border-radius: 12px;
-  border: 1px solid var(--el-border-color-lighter);
-  background: var(--el-bg-color-overlay);
-  overflow: hidden;
-  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.02);
-}
-
-.card-header {
-  padding: 8px 20px;
-  border-bottom: none;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-}
-
-.card-header h3 {
-  margin: 0;
-  font-size: 22px;
-  font-weight: 800;
-  color: var(--el-text-color-primary);
-  display: inline-block;
-  padding: 0 6px;
-  border-radius: 0;
-  background: transparent;
-  max-width: 78%;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  line-height: 1.05;
-}
-
-.card-body {
-  padding: 10px 20px;
-  display: block;
-}
-
-.text-body {
-  font-size: 15px;
-  line-height: 1.9;
-  color: var(--el-text-color-regular);
-  margin: 0 0 12px 0;
-  text-align: left;
-  word-break: break-word;
-  letter-spacing: 0.1px;
-}
-
-.text-note {
-  font-size: 13px;
-  color: var(--el-text-color-placeholder);
-  margin-top: 8px;
-}
-
-.sub-title {
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--el-text-color-primary);
-  margin: 12px 0 8px 0;
-  padding-left: 12px;
-  border-left: 4px solid var(--el-color-primary);
-}
-
-.rule-section {
-  margin-top: 8px;
-}
-
-.math-formula {
-  background-color: var(--el-fill-color-light);
-  border: 1px solid var(--el-border-color-lighter);
-  padding: 14px 18px;
-  margin: 10px 0;
-  border-radius: 10px;
-  overflow-x: auto;
-  font-size: 16px;
-  text-align: center;
-  color: var(--el-text-color-primary);
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
-}
-
-.event-list {
-  padding-left: 24px;
-  margin-bottom: 12px;
-}
-
-.event-list li {
-  margin-bottom: 10px;
-}
-
-.contact-text {
-  background: var(--el-color-primary-light-9);
-  padding: 12px 14px;
-  border-radius: 8px;
-  color: var(--el-color-primary);
-  font-size: 15px;
-}
-
-.toc-panel {
-  position: fixed;
-  top: 120px;
-  right: 24px;
-  width: 180px;
-  border: 1px solid var(--el-border-color-lighter);
-  border-radius: 12px;
-  background: var(--el-bg-color-overlay);
-  padding: 14px 12px;
-  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.02);
-  z-index: 10;
-}
-
-.toc-title {
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--el-text-color-primary);
-  margin-bottom: 10px;
-  padding-left: 4px;
-}
-
-.toc-item {
-  width: 100%;
-  border: none;
-  background: transparent;
-  color: var(--el-text-color-regular);
-  text-align: left;
-  padding: 10px 8px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 13px;
-  line-height: 1.4;
-}
-
-.toc-label-mobile {
-  display: none;
-}
-
-.toc-item:hover {
-  background: var(--el-fill-color-light);
-  color: var(--el-color-primary);
-}
-
+.info-page { max-width: 1100px; margin: 0 auto; padding: 8px 20px 24px; display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 28px; align-items: start; }
+.info-main { min-width: 0; }
+.cards-layout { display: grid; gap: 20px; }
+.info-card { border: 1px solid var(--el-border-color-light); border-radius: var(--panel-radius); background: var(--el-bg-color); }
+.info-card :deep(.el-card__header) { padding: 20px 24px; }
+.info-card :deep(.el-card__body) { padding: 24px; }
+.card-header h3 { margin: 0; font-size: 18px; font-weight: 600; color: var(--el-text-color-primary); line-height: 1.5; }
+.text-body { font-size: 16px; line-height: 1.9; color: var(--el-text-color-regular); margin: 0 0 12px; overflow-wrap: anywhere; }
+.text-note { font-size: 13px; color: var(--el-text-color-secondary); }
+.sub-title { font-size: 17px; font-weight: 600; color: var(--el-text-color-primary); margin: 16px 0 12px; padding-left: 12px; border-left: 2px solid var(--el-color-primary); }
+.math-formula { background: var(--el-fill-color-light); border: 1px solid var(--el-border-color-lighter); padding: 14px 18px; margin: 12px 0; border-radius: 8px; overflow-x: auto; font-size: 16px; text-align: center; color: var(--el-text-color-primary); }
+.math-formula :deep(mjx-container) { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.event-list, .bullet-list { padding-left: 22px; margin: 0 0 12px; }
+.event-list li, .bullet-list .text-body { margin: 8px 0; }
+.contact-text { background: var(--el-color-primary-light-9); padding: 14px 16px; border-radius: 8px; }
+.toc-panel { position: sticky; top: 88px; border-left: 1px solid var(--el-border-color); padding: 6px 0 6px 16px; }
+.toc-title { font-size: 12px; letter-spacing: 1px; color: var(--el-text-color-secondary); margin: 0 0 12px 8px; }
+.toc-item { width: 100%; border: 0; background: transparent; color: var(--el-text-color-regular); text-align: left; padding: 10px 8px; border-radius: 6px; cursor: pointer; font: inherit; font-size: 14px; }
+.toc-item:hover { background: var(--el-fill-color-light); color: var(--el-color-primary); }
+.toc-item:focus-visible { outline: 2px solid var(--el-color-primary); outline-offset: 2px; }
+.toc-label { align-items: center; gap: 8px; }
+.toc-label-desktop { display: flex; }
+.toc-label-mobile { display: none; }
+.spacer { height: 16px; }
+.inline-change { display: inline-flex; gap: 6px; align-items: center; }
+.rank-change-up { color: #4b946f; }
+.rank-change-down { color: #c16d6d; }
+.rank-change-new { color: #a7833c; }
 @media (max-width: 768px) {
-  .info-page {
-    padding: 8px 12px 20px 12px;
-    grid-template-columns: 1fr;
-  }
-
-  .info-main {
-    max-width: none;
-    padding-top: 18px;
-  }
-
-  .title {
-    font-size: 24px;
-    margin-bottom: 2px;
-  }
-
-  .subtitle {
-    margin-bottom: 0;
-  }
-
-  .math-formula {
-    font-size: 15px;
-    padding: 12px;
-    text-align: left;
-  }
-
-  .card-header {
-    padding: 12px;
-  }
-
-  .card-body {
-    padding: 12px;
-  }
-
-  .card-header h3 {
-    max-width: 100%;
-  }
-
-  .toc-panel {
-    position: fixed;
-    top: 70px;
-    right: 8px;
-    left: auto;
-    width: 72px;
-    display: flex;
-    gap: 4px;
-    flex-direction: column;
-    align-items: center;
-    margin-bottom: 0;
-    padding: 8px 6px;
-  }
-
-  .toc-title {
-    width: 100%;
-    margin-bottom: 0;
-    text-align: center;
-    padding-left: 0;
-  }
-
-  .toc-item {
-    width: 100%;
-    flex: none;
-    min-width: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    padding: 6px 3px;
-    text-align: center;
-    font-size: 11px;
-    line-height: 1.1;
-  }
-
-  .toc-label-desktop {
-    display: none;
-  }
-
-  .toc-label-mobile {
-    display: inline;
-  }
-}
-
-html.dark .math-formula {
-  background-color: var(--el-fill-color-darker);
-  border-color: var(--el-border-color-dark);
-}
-
-html.dark .contact-text {
-  background: rgba(64, 158, 255, 0.06);
-}
-
-.bullet-list {
-  list-style: disc;
-  padding-left: 20px;
-  margin: 0;
-}
-
-.bullet-list .text-body {
-  margin: 6px 0;
-}
-
-.spacer {
-  height: 18px;
-}
-
-/* 与排行榜一致的颜色标记（inline 使用） */
-.inline-change {
-  display: inline-flex;
-  gap: 6px;
-  align-items: center;
-  margin-right: 6px;
-}
-.inline-change .rank-change-up,
-.rank-change-up {
-  color: #67C23A; /* 绿色 */
-  font-weight: 800;
-}
-.inline-change .rank-change-down,
-.rank-change-down {
-  color: #F56C6C; /* 红色 */
-  font-weight: 800;
-}
-.inline-change .rank-change-new,
-.rank-change-new {
-  color: #E6A23C; /* 黄色 */
-  font-weight: 800;
+  .info-page { padding: 0 16px 20px; grid-template-columns: 1fr; gap: 20px; }
+  .toc-panel { order: -1; display: flex; align-items: center; top: 64px; z-index: 20; padding: 6px; border: 1px solid var(--el-border-color-light); border-radius: 8px; background: var(--el-bg-color); }
+  .toc-title { margin: 0 10px; flex: 0 0 auto; }
+  .toc-item { flex: 1; text-align: center; padding: 8px 4px; font-size: 13px; }
+  .toc-label-mobile { display: flex; justify-content: center; gap: 5px; }
+  .toc-label-desktop { display: none; }
+  .info-card :deep(.el-card__header) { padding: 16px; }
+  .info-card :deep(.el-card__body) { padding: 18px 16px; }
+  .math-formula { font-size: 14px; padding: 12px; }
 }
 </style>

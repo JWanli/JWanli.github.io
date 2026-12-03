@@ -6,6 +6,7 @@ import router from './router'
 
 import 'element-plus/theme-chalk/base.css'
 import 'element-plus/theme-chalk/dark/css-vars.css'
+import './style.css'
 
 const app = createApp(App)
 

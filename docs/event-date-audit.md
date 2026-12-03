@@ -95,7 +95,7 @@ TXT 的历史记录形如 `天数,分数`，日期按 `2050-01-01 − 天数` �
 
 春季台湾赛事的本地日期另与[八极拳协会 2023 年春季赛公告](https://bajiquan.org.tw/tag/%E5%A4%A7%E6%A7%8D-%E6%9C%A8%E6%A7%8D/)交叉核对。其余赛事不以网络能否检索到作为录入条件。
 
-复核决定保存在 `data/event-date-decisions.json`，详细报告在被 Git 忽略的 `python_files/asset/event_reconciliation.json`。生成脚本只读取本地 TXT 和数据库快照，不写线上数据。
+复核决定保存在 `data-source/event-decisions.json`，详细报告在被 Git 忽略的 `python_files/asset/event_reconciliation.json`。生成脚本只读取本地 TXT 和数据库快照，不写线上数据。
 
 ## 维护者补充及荣誉缺口说明（2026-12-02）
 

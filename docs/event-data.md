@@ -37,7 +37,7 @@
 
 级别属于具体届次，同一系列各年的级别可以不同；组别可以覆盖该届的默认级别。当前尚未录入认证结果，`levels` 为空、每届 `levelId` 为 `null`，页面不显示空标签或级别筛选。级别仅用于展示和筛选，不参与 Elo 计算或数据库赛事权重。
 
-未来在 `data/event-date-decisions.json` 根节点配置级别定义，再给对应届次填写 `levelId`，重新生成资料即可。以下仅为配置示例，不是现行分级标准：
+未来在 `data-source/event-decisions.json` 根节点配置级别定义，再给对应届次填写 `levelId`，重新生成资料即可。以下仅为配置示例，不是现行分级标准：
 
 ```json
 "levels": [
@@ -65,18 +65,18 @@
 
 ## 数据文件与复核
 
-- `data/event-date-decisions.json`：逐届核对后的日期、系列、原始名称、别名、级别配置和说明。日期不确定时保留空的 `ratingDates`，不以相近日期强行对应。
+目录按职责区分：`data-source/` 是人工维护输入，`public/data/` 是随网站公开发布的生成结果，`src/data/` 是访问数据的程序代码。只编辑源资料，然后重新生成；不要手改发布文件。原始 TXT、数据库快照与核对报告留在 Git 忽略的 `python_files/asset/`，不能放进 `public/`。
+
+`npm run data:events` 使用当前本地 TXT 和快照；换新文件时可追加 `-- --file 路径 --snapshot 路径`，再用相同快照执行检查。
+
+- `data-source/event-decisions.json`：逐届核对后的日期、系列、原始名称、别名、级别配置和说明。日期不确定时保留空的 `ratingDates`，不以相近日期强行对应。
 - `public/data/events.json`：供页面读取的派生资料，包含赛事和明确的选手／历史记录 ID 关联。
 - `python_files/asset/event_reconciliation.json`：本地详细报告，包括标签候选、未关联历史、缺失日期的荣誉；不会提交到 Git。
 
 重新生成资料：
 
 ```bash
-python3 python_files/reconcile_events.py \
-  --file python_files/asset/elo_20260822.txt \
-  --snapshot python_files/asset/event_link_snapshot.json \
-  --output public/data/events.json \
-  --report python_files/asset/event_reconciliation.json
+npm run data:events
 npm run check:events -- python_files/asset/event_link_snapshot.json
 ```
 

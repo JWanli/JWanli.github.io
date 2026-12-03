@@ -34,21 +34,21 @@ watch(() => props.participants, () => { page.value = 1 })
 </script>
 
 <style scoped>
-.roster-summary { font-size: 11px; color: var(--el-text-color-regular); }
-.roster-note { margin: 6px 0 12px; color: var(--el-text-color-secondary); font-size: 11px; line-height: 1.6; }
+.roster-summary { font-size: 12px; color: var(--el-text-color-regular); }
+.roster-note { margin: 6px 0 12px; color: var(--el-text-color-secondary); font-size: 12px; line-height: 1.6; }
 .roster-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .roster-list li { display: flex; gap: 4px; align-items: center; justify-content: space-between; min-width: 0; padding: 6px 9px; border-radius: 6px; background: var(--el-fill-color-light); }
-.roster-list a { min-width: 0; color: var(--el-color-primary); font-size: 12px; line-height: 1.6; text-decoration: none; overflow-wrap: anywhere; }
+.roster-list a { min-width: 0; color: var(--el-color-primary); font-size: 14px; line-height: 1.6; text-decoration: none; overflow-wrap: anywhere; }
 .roster-list a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.roster-list a small { display: block; color: var(--el-text-color-secondary); font-size: 9px; }
+.roster-list a small { display: block; color: var(--el-text-color-secondary); font-size: 11px; }
 .roster-pagination { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
-.roster-pagination span { color: var(--el-text-color-secondary); font-size: 11px; font-variant-numeric: tabular-nums; }
-.roster-pagination button { font: inherit; font-size: 11px; padding: 6px 10px; color: var(--el-text-color-regular); background: var(--el-bg-color); border: 1px solid var(--el-border-color); border-radius: 6px; cursor: pointer; }
+.roster-pagination span { color: var(--el-text-color-secondary); font-size: 12px; font-variant-numeric: tabular-nums; }
+.roster-pagination button { font: inherit; font-size: 12px; padding: 6px 10px; color: var(--el-text-color-regular); background: var(--el-bg-color); border: 1px solid var(--el-border-color); border-radius: 6px; cursor: pointer; }
 .roster-pagination button:disabled { cursor: default; opacity: .4; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--el-color-primary); outline-offset: 2px; }
 @media (max-width: 600px) {
   .roster-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .roster-list li { padding: 6px; }
-  .roster-list a { font-size: 11px; }
+  .roster-list a { font-size: 13px; }
 }
 </style>
