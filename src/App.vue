@@ -1,5 +1,6 @@
 <template>
-  <div class="layout-container">
+  <div class="layout-container" @pointerover="schedulePrefetch" @pointerout="cancelPrefetch"
+    @focusin="schedulePrefetch" @focusout="cancelPrefetch">
     <header class="header-box glass-header">
       <RouterLink to="/" class="logo-wrapper" aria-label="大枪等级分主页">
         <img :src="logoUrl" class="header-logo" alt="" width="40" height="40" decoding="async" fetchpriority="low" />
@@ -47,7 +48,10 @@ import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { useDark } from '@vueuse/core'
 import AppIcon from './components/AppIcon.vue'
-import logoUrl from './assets/logo.jpg'
+import logoUrl from './assets/logo-small.webp'
+import { useLinkPrefetch } from './composables/useLinkPrefetch.js'
+
+const { schedulePrefetch, cancelPrefetch } = useLinkPrefetch()
 
 const route = useRoute()
 const activeIndex = computed(() => route.path.startsWith('/profile/') ? '/rank' : route.path)

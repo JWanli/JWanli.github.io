@@ -55,7 +55,7 @@
           <template #default="scope">
             <div class="player-cell">
               <div class="name-info">
-                <span class="main-name">{{ scope.row.name }}</span>
+                <RouterLink class="main-name" :to="`/profile/${scope.row.id}`" @click.stop>{{ scope.row.name }}</RouterLink>
                 <span v-if="scope.row.nick_name && scope.row.nick_name !== scope.row.name" class="sub-name">
                   {{ scope.row.nick_name }}
                 </span>
@@ -469,6 +469,7 @@ html.dark .table-frame {
   flex-wrap: wrap; 
 }
 .main-name {
+  text-decoration: none;
   font-weight: 700;
   font-size: 16px;
   color: var(--el-text-color-primary);

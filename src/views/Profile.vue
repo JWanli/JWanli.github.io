@@ -65,7 +65,12 @@
             </template>
             <div v-if="!historyCount" class="empty-state" role="status"><AppIcon name="chart" /><p>暂无等级分历史</p></div>
             <div v-else class="chart-container">
-              <v-chart class="chart" :option="chartOption" autoresize />
+              <component v-if="chartComponent" :is="chartComponent" :option="chartOption" />
+              <div v-else-if="chartLoadError" class="chart-status" role="alert">
+                <p>图表加载失败，请重试。</p>
+                <el-button plain size="small" @click="loadChart">重试图表</el-button>
+              </div>
+              <div v-else class="chart-status" role="status"><AppIcon name="chart" /><p>正在加载走势图…</p></div>
             </div>
             <p v-if="eventStatus === 'error' && historyCount" class="event-load-error" role="alert">
               赛事资料暂不可用，曲线可正常查看。
@@ -114,17 +119,20 @@ import { useRoute } from 'vue-router'
 import { fetchPlayerProfile } from '../data/ratings.js'
 import { AWARD_LABELS, loadEventCatalog, associateHistory, playerAwards, historyTooltip } from '../data/events.js'
 import AppIcon from '../components/AppIcon.vue'
+import { loadRatingChart } from '../router/loaders.js'
 import { useWindowSize, useDark } from '@vueuse/core'
 const isDark = useDark()
 
-// ECharts 相关
-import { use } from 'echarts/core'
-import { CanvasRenderer } from 'echarts/renderers'
-import { LineChart } from 'echarts/charts'
-import { GridComponent, TooltipComponent, DataZoomInsideComponent } from 'echarts/components'
-import VChart from 'vue-echarts'
-
-use([CanvasRenderer, LineChart, GridComponent, TooltipComponent, DataZoomInsideComponent])
+// Chart downloads and data reads start independently. A slow chart must not
+// block the player's details, honors, or the navigation controls.
+const chartComponent = shallowRef(null)
+const chartLoadError = ref(false)
+async function loadChart() {
+  if (chartComponent.value) return
+  chartLoadError.value = false
+  try { chartComponent.value = (await loadRatingChart()).default }
+  catch { chartLoadError.value = true }
+}
 
 const route = useRoute()
 const loading = ref(true)
@@ -208,6 +216,7 @@ const fetchPlayerDetail = async () => {
   rawHistory.value = []
   eventCatalog.value = null
   void reloadEvents()
+  void loadChart()
   historyCount.value = 0
   loadError.value = ''
   notFound.value = false
@@ -405,6 +414,8 @@ onBeforeUnmount(() => {
 .box-card { border: 1px solid var(--el-border-color-light); box-shadow: none; }
 .box-card :deep(.el-card__header) { padding: 16px 20px; font-weight: 600; font-size: 15px; }
 .chart-container { height: 350px; width: 100%; }
+.chart-status { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--el-text-color-secondary); font-size: 14px; }
+.chart-status .app-icon { width: 28px; height: 28px; opacity: .6; }
 .achievements-scroll-container { max-height: 400px; overflow-y: auto; padding-right: 6px; scrollbar-width: thin; scrollbar-color: var(--el-border-color) transparent; }
 .achieve-group { margin-bottom: 18px; }
 .achieve-group:last-child { margin-bottom: 0; }

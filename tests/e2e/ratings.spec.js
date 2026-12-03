@@ -167,3 +167,87 @@ test('mobile chart renders and survives zoom; layout stays within viewport', asy
   expect(errors).toEqual([])
   await page.screenshot({ path: 'test-results/profile-mobile.png', fullPage: true })
 })
+
+test('player details and honors remain usable while the chart is downloading', async ({ page }) => {
+  await fixture(page)
+  let releaseChart
+  const chartGate = new Promise(resolve => { releaseChart = resolve })
+  await page.route('**/assets/vendor-echarts-*.js', async route => {
+    await chartGate
+    await route.continue()
+  })
+  try {
+    await page.goto('/#/profile/1', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByRole('heading', { name: '选手1', exact: true })).toBeVisible()
+    await expect(page.locator('.achievements-card')).toContainText('测试赛冠军')
+    await expect(page.getByText('正在加载走势图…')).toBeVisible()
+    await expect(page.locator('.chart canvas')).toHaveCount(0)
+    await page.evaluate(() => { location.hash = '/profile/2' })
+    await expect(page.getByRole('heading', { name: '选手2', exact: true })).toBeVisible()
+    releaseChart()
+    await expect(page.locator('.chart canvas')).toBeVisible()
+  } finally { releaseChart() }
+})
+
+test('chart download failure does not hide player details and offers a retry', async ({ page }) => {
+  await fixture(page)
+  let fail = true
+  await page.route('**/assets/vendor-echarts-*.js', route => fail ? route.abort() : route.continue())
+  await page.goto('/#/profile/1', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByRole('heading', { name: '选手1', exact: true })).toBeVisible()
+  await expect(page.getByText('图表加载失败，请重试。')).toBeVisible()
+  fail = false
+  await page.getByRole('button', { name: '重试图表' }).click()
+  await expect(page.locator('.chart canvas')).toBeVisible()
+})
+
+test('navigation intent prefetches code without fetching player data', async ({ page }) => {
+  await fixture(page)
+  const requests = []
+  page.on('request', request => requests.push(request.url()))
+  await page.goto('/')
+  await page.getByRole('navigation', { name: '主导航' }).getByRole('link', { name: '排行榜' }).focus()
+  await expect.poll(() => requests.some(url => /\/assets\/Leaderboard-.*\.js/.test(url))).toBe(true)
+  expect(requests.some(url => /rest\/v1|vendor-echarts/.test(url))).toBe(false)
+  await expect(page).not.toHaveURL(/#\/rank/)
+  await page.getByRole('navigation', { name: '主导航' }).getByRole('link', { name: '排行榜' }).click()
+  await expect(page.locator('.main-name').first()).toBeVisible()
+  await page.locator('.main-name').first().hover()
+  await expect.poll(() => requests.some(url => /vendor-echarts/.test(url))).toBe(true)
+  expect(requests.some(url => /rest\/v1\/players\?.*\bid=/.test(url))).toBe(false)
+  await page.locator('.main-name').first().click()
+  await expect(page.getByRole('heading', { name: '选手1', exact: true })).toBeVisible()
+})
+
+test('save-data mode skips speculative route downloads', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true } }))
+  const requests = []
+  page.on('request', request => requests.push(request.url()))
+  await page.goto('/')
+  await page.getByRole('navigation', { name: '主导航' }).getByRole('link', { name: '排行榜' }).hover()
+  await page.waitForTimeout(250)
+  expect(requests.some(url => /\/assets\/Leaderboard-/.test(url))).toBe(false)
+})
+
+test('fixed formulas render without external scripts or fonts, including mobile dark mode', async ({ page }) => {
+  const external = []
+  await page.route('**/*', route => {
+    if (new URL(route.request().url()).hostname !== '127.0.0.1') {
+      external.push(route.request().url())
+      return route.abort()
+    }
+    return route.continue()
+  })
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/#/info')
+  await expect(page.locator('.math-formula svg')).toHaveCount(4)
+  for (const svg of await page.locator('.math-formula svg').all()) {
+    await expect(svg).toHaveAttribute('aria-label', /[ERS]_A/)
+    await expect(svg).toBeVisible()
+  }
+  await page.getByRole('button', { name: '切换到深色模式' }).click()
+  await page.locator('#formula-card').scrollIntoViewIfNeeded()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  expect(external).toEqual([])
+  await page.screenshot({ path: 'test-results/formulas-mobile-dark.png', fullPage: true })
+})

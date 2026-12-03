@@ -104,6 +104,23 @@ ranking pages, profiles, and chart date bounds are cached in memory for 60 secon
 the page clears this cache. The homepage uses native navigation and loads table
 and chart components only on the routes that need them.
 
+The profile loads the chart independently from player data, so a slow chart
+download does not block details or honors. Hovering or focusing an internal link
+for 120 ms prefetches its route code (and the chart for profile links), without
+querying player records. Touch hover, Save-Data and 2G connections skip prefetching.
+The header uses a 120-pixel WebP generated from the original logo (40 CSS pixels
+at up to 3× density). To regenerate it with `cwebp`:
+
+```bash
+cwebp -quiet -q 82 -resize 120 0 src/assets/logo.jpg -o src/assets/logo-small.webp
+```
+
+The four fixed formulas remain editable as TeX in `src/views/Info.vue`.
+`scripts/prerender-math.mjs` converts them to self-contained SVG during Vite
+build/dev transforms, using MathJax 3 to preserve the existing notation. MathJax
+is a build-only dependency: readers download no formula engine or external
+fonts. Invalid formulas fail the build rather than appearing as raw TeX.
+
 ## Historical data maintenance
 
 `python_files/migrate_old_data.py` imports incremental changes while retaining player IDs. Routine updates do not require resetting the database.

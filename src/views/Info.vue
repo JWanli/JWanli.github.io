@@ -158,7 +158,6 @@
 </template>
 
 <script setup>
-import { onMounted } from 'vue'
 import AppIcon from '../components/AppIcon.vue'
 
 const scrollToSection = (id) => {
@@ -170,30 +169,6 @@ const scrollToSection = (id) => {
   window.scrollTo({ top, behavior: 'smooth' })
 }
 
-const initMathJax = () => {
-  window.MathJax = {
-    tex: {
-      inlineMath: [['\\(', '\\)']],
-      displayMath: [['\\[', '\\]']]
-    },
-    startup: { typeset: false }
-  }
-
-  const script = document.createElement('script')
-  script.src = 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js'
-  script.async = true
-  document.head.appendChild(script)
-
-  script.onload = () => {
-    if (window.MathJax && window.MathJax.typesetPromise) {
-      window.MathJax.typesetPromise()
-    }
-  }
-}
-
-onMounted(() => {
-  initMathJax()
-})
 </script>
 
 <style scoped>
@@ -208,7 +183,7 @@ onMounted(() => {
 .text-note { font-size: 13px; color: var(--el-text-color-secondary); }
 .sub-title { font-size: 17px; font-weight: 600; color: var(--el-text-color-primary); margin: 16px 0 12px; padding-left: 12px; border-left: 2px solid var(--el-color-primary); }
 .math-formula { background: var(--el-fill-color-light); border: 1px solid var(--el-border-color-lighter); padding: 14px 18px; margin: 12px 0; border-radius: 8px; overflow-x: auto; font-size: 16px; text-align: center; color: var(--el-text-color-primary); }
-.math-formula :deep(mjx-container) { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.math-formula :deep(svg) { max-width: 100%; height: auto; }
 .event-list, .bullet-list { padding-left: 22px; margin: 0 0 12px; }
 .event-list li, .bullet-list .text-body { margin: 8px 0; }
 .contact-text { background: var(--el-color-primary-light-9); padding: 14px 16px; border-radius: 8px; }
