@@ -191,7 +191,7 @@ The router uses hash history (`#/...`), which keeps direct navigation and refres
 
 ## TODO
 
-P1 is developed on `feat/event-rating-links`. Local TXT event labels and day offsets now map all 61 award labels into 54 editions, plus the documented Hong Kong invitational: 55 editions and 725 associations covering 724 historical points. Profiles show events and division awards in chart tooltips only. The compact competition timeline supports series and year filters, award tabs, and paginated partial participant lists (740 entries across 309 players, including participation established by a unique reviewed competition date). Configurable edition and division levels are ready for future grading rules; no actual levels are assigned yet. See the [date audit](docs/event-date-audit.md) and [maintenance guide](docs/event-data.md) (Chinese). Historical milestones beyond competitions remain future work; production still deploys from `main`.
+P1 is implemented and included in the `main` release. Local TXT event labels and day offsets now map all 61 award labels into 54 editions, plus the documented Hong Kong invitational: 55 editions and 725 associations covering 724 historical points. Profiles show events and division awards in chart tooltips only. The compact competition timeline supports series and year filters, award tabs, and paginated partial participant lists (740 entries across 309 players, including participation established by a unique reviewed competition date). Configurable edition and division levels are ready for future grading rules; no actual levels are assigned yet. See the [date audit](docs/event-date-audit.md) and [maintenance guide](docs/event-data.md) (Chinese). Historical milestones beyond competitions remain future work; production still deploys from `main`.
 
 <!-- TODO: Add the maintainer name and contact channel. -->
 <!-- TODO: Add contribution guidelines or link to CONTRIBUTING.md. -->
@@ -199,7 +199,7 @@ P1 is developed on `feat/event-rating-links`. Local TXT event labels and day off
 
 Planned work, ordered from highest to lowest priority:
 
-- [ ] **P1 · Link competitions to rating history**: Organize the relationships between competitions, rating dates, and player awards; show the corresponding competition and awards when hovering over a player's rating curve.
+- [x] **P1 · Link competitions to rating history**: Organize the relationships between competitions, rating dates, and player awards; show the corresponding competition and awards when hovering over a player's rating curve.
 - [ ] **P2 · Historical milestones and activity timeline**: Present major events and activities in the Da Qiang community in chronological order.
 - [ ] **P3 · WeChat articles and Da Qiang Map**: Let visitors read WeChat Official Account articles within the website, and provide an external link to the Da Qiang Map.
 - [ ] **P4 · English pages**: Add an English version of the website.
