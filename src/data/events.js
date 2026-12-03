@@ -28,6 +28,7 @@ export function validateEventCatalog(data) {
   const fail = message => { throw new Error(`赛事资料：${message}`) }
   if (data?.version !== 1 || !Array.isArray(data.events) || !Array.isArray(data.ratingLinks)) fail('格式不正确')
   const byId = new Map(), byAwardTitle = new Map(), linksByPlayer = new Map(), exchangesByPlayer = new Map(), levelById = new Map()
+  const eventsByRatingDate = new Map()
   if (data.levels !== undefined && !Array.isArray(data.levels)) fail('赛事级别格式不正确')
   for (const level of data.levels || []) {
     if (!/^[a-z0-9][a-z0-9-]*$/.test(level.id || '') || levelById.has(level.id) || !text(level.label) || !Number.isFinite(level.order) || !LEVEL_TONES.includes(level.tone)) fail('赛事级别定义无效或重复')
@@ -58,6 +59,10 @@ export function validateEventCatalog(data) {
       awardKeys.add(key)
     }
     if (event.ratingDates && (!Array.isArray(event.ratingDates) || event.ratingDates.some(date => !DAY.test(date) || !validDate(date)) || new Set(event.ratingDates).size !== event.ratingDates.length)) fail('赛事记录日期无效或重复')
+    for (const date of event.ratingDates || []) {
+      if (!eventsByRatingDate.has(date)) eventsByRatingDate.set(date, new Set())
+      eventsByRatingDate.get(date).add(event.id)
+    }
     for (const id of [event.id, ...(event.legacyIds || [])]) {
       if (!/^[a-z0-9][a-z0-9-]*$/.test(id) || byId.has(id)) fail('赛事 ID 或旧链接重复')
       byId.set(id, event)
@@ -89,6 +94,7 @@ export function validateEventCatalog(data) {
     const add = (id, evidence) => { if (!expected.has(id)) expected.set(id, new Set()); expected.get(id).add(evidence) }
     for (const link of data.ratingLinks.filter(link => byId.get(link.eventId).id === event.id)) {
       if (!['label', 'award', 'cohort'].includes(link.method)) fail('参赛名单对应的历史关联缺少依据')
+      if (link.method === 'cohort' && (!event.ratingDates?.includes(link.date) || eventsByRatingDate.get(link.date)?.size !== 1)) fail('同日批次只能确认日期已核对且唯一对应的赛事')
       add(link.playerId, link.method)
     }
     for (const award of event.awards || []) { add(award.playerId, 'award'); names.set(award.playerId, award.name) }
@@ -98,8 +104,7 @@ export function validateEventCatalog(data) {
       if (person.region !== undefined && typeof person.region !== 'string') fail('参赛选手地区格式不正确')
       if (names.has(person.playerId) && names.get(person.playerId) !== person.name) fail('参赛名单与获奖选手姓名不一致')
       if (!Array.isArray(person.evidence) || new Set(person.evidence).size !== person.evidence.length || person.evidence.length !== evidence.size || person.evidence.some(item => !evidence.has(item))) fail('参赛名单依据与已有记录不一致')
-      const status = evidence.has('label') || evidence.has('award') ? 'recorded' : 'inferred'
-      if (person.status !== status) fail('参赛名单确认状态与依据不一致')
+      if (person.status !== 'recorded') fail('有有效赛事依据的参赛记录应标为已记录')
       participantIds.add(person.playerId)
     }
     if (participantIds.size !== expected.size) fail('参赛名单遗漏已有记录中的选手')

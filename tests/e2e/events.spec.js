@@ -189,7 +189,7 @@ test('mobile taps display the tooltip and the vertical timeline fits both themes
   } finally { await context.close() }
 })
 
-test('participant pages deduplicate entrants, mark inferred records and reset on event changes', async ({ page }) => {
+test('participant pages accept dated records, deduplicate entrants and reset on event changes', async ({ page }) => {
   await profileFixture(page)
   await page.goto('/#/events')
   await expect(page.getByLabel('赛事级别', { exact: true })).toHaveCount(0)
@@ -209,7 +209,7 @@ test('participant pages deduplicate entrants, mark inferred records and reset on
   }
   expect(ids.size).toBe(32)
   await expect(card.getByRole('button', { name: '下一页', exact: true })).toBeDisabled()
-  await expect(card.locator('.pending-badge')).toHaveCount(0)
+  await expect(card.getByText('待核对', { exact: false })).toHaveCount(0)
   await page.getByLabel('搜索赛事').fill('驭龙杯')
   await page.getByRole('button', { name: '2026年', exact: true }).click()
   await card.locator('.event-toggle').click()
@@ -217,11 +217,13 @@ test('participant pages deduplicate entrants, mark inferred records and reset on
   await card.getByRole('tab', { name: '获奖记录', exact: true }).press('ArrowRight')
   await expect(card.getByRole('tab', { name: /参赛名单/ })).toBeFocused()
   await expect(card.locator('.roster-pagination')).toContainText('1 / 3')
-  await expect(card.locator('.pending-total')).toHaveText('7 人待核对')
+  await expect(card.locator('.roster-summary')).toHaveText('已收录 32 人')
+  await expect(card.getByText('待核对', { exact: false })).toHaveCount(0)
+  await expect(card.locator('.roster-note')).toHaveText('名单按现有记录整理，可能不完整。')
   await card.getByRole('button', { name: '下一页', exact: true }).click()
   await card.getByRole('button', { name: '下一页', exact: true }).click()
   await expect(card.locator('.roster-list li')).toHaveCount(8)
-  await expect(card.locator('.pending-badge')).toHaveCount(7)
+  await expect(card.getByText('待核对', { exact: false })).toHaveCount(0)
   await expect(card.locator('.roster-list a').filter({ hasText: '吴桐' })).toHaveText(['吴桐内蒙古', '吴桐东营'])
   await page.screenshot({ path: 'test-results/participants-desktop.png', fullPage: true })
   await page.setViewportSize({ width: 360, height: 800 })
@@ -238,7 +240,7 @@ test('participant pages deduplicate entrants, mark inferred records and reset on
   await card.getByRole('tab', { name: /参赛名单/ }).click()
   await expect(card.locator('.roster-list li')).toHaveCount(6)
   await expect(card.locator('.roster-pagination')).toHaveCount(0)
-  await expect(card.locator('.pending-badge')).toHaveCount(0)
+  await expect(card.getByText('待核对', { exact: false })).toHaveCount(0)
   await card.getByRole('link', { name: '潘思维', exact: true }).click()
   await expect(page).toHaveURL(/#\/profile\/340$/)
 })

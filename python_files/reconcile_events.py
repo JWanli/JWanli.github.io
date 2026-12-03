@@ -123,7 +123,7 @@ def reconcile(raw, snapshot, decisions):
             participant_evidence[award['playerId']].add('award')
         participants = [{'playerId': pid, 'name': players_by_id[pid]['name'],
                          'region': players_by_id[pid].get('region') or '',
-                         'status': 'recorded' if evidence.intersection({'label', 'award'}) else 'inferred',
+                         'status': 'recorded',
                          'evidence': sorted(evidence)} for pid, evidence in sorted(participant_evidence.items())]
         sources = [{'label': '本地 TXT：赛事标签、历史天数及获奖记录交叉核对'}]
         if event.get('externalSource'):
@@ -152,7 +152,6 @@ def reconcile(raw, snapshot, decisions):
                           'awards': sum(len(e['awards']) for e in events),
                           'participants': sum(len(e['participants']) for e in events),
                           'recordedParticipants': sum(p['status'] == 'recorded' for e in events for p in e['participants']),
-                          'inferredParticipants': sum(p['status'] == 'inferred' for e in events for p in e['participants']),
                           'exchangeHistoryPoints': len(exchanges), 'unmatchedHistoryPoints': len(unmatched_points),
                           'missingAwardHistory': len(missing_awards), 'anomalies': len(anomalies)}}
     return {'version': 1, 'levels': decisions.get('levels', []), 'events': events,

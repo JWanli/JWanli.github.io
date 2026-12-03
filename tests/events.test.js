@@ -116,16 +116,19 @@ test('catalog rejects ambiguous aliases, duplicate links, unsafe sources and inv
   assert.equal(safeSourceUrl('https://user:password@example.org/'), null)
 })
 
-test('participant rosters include award-only people and reject missing or overstated evidence', () => {
+test('participant rosters accept unique reviewed date cohorts and reject ambiguous or missing evidence', () => {
   const raw = data(); raw.ratingLinks[0].method = 'cohort'
+  raw.events[0].ratingDates = ['2025-05-02']
   raw.events[0].awards = [{ playerId: 2, name: '乙', kind: 'champion', title: raw.events[0].title }]
   raw.events[0].participants = [
-    { playerId: 1, name: '甲', status: 'inferred', evidence: ['cohort'] },
+    { playerId: 1, name: '甲', status: 'recorded', evidence: ['cohort'] },
     { playerId: 2, name: '乙', status: 'recorded', evidence: ['award'] }
   ]
   assert.equal(validateEventCatalog(raw).events[0].participants.length, 2)
   for (const change of [
-    data => { data.events[0].participants[0].status = 'recorded' },
+    data => { data.events[0].participants[0].status = 'inferred' },
+    data => { delete data.events[0].ratingDates },
+    data => { data.events.push({ ...event('other', '另一赛'), ratingDates: ['2025-05-02'] }) },
     data => { data.events[0].participants[0].evidence = ['label'] },
     data => { data.events[0].participants.pop() },
     data => { data.events[0].participants.push(data.events[0].participants[0]) },
@@ -135,6 +138,10 @@ test('participant rosters include award-only people and reject missing or overst
     const copy = structuredClone(raw); change(copy)
     assert.throws(() => validateEventCatalog(copy))
   }
+  raw.events.push({ ...event('other', '另一赛'), ratingDates: ['2025-05-02'] })
+  raw.ratingLinks[0].method = 'label'
+  raw.events[0].participants[0].evidence = ['label']
+  assert.equal(validateEventCatalog(raw).events[0].participants.length, 2)
 })
 
 test('edition levels can be overridden or cleared per division without labeling ungraded groups', () => {

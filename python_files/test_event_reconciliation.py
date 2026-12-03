@@ -29,7 +29,8 @@ class EventReconciliationTests(unittest.TestCase):
         self.assertEqual(report['summary']['linkedHistoryPoints'], 2)
         self.assertEqual(catalog['events'][0]['participants'], [
             {'playerId': 1, 'name': '甲', 'region': '上海', 'status': 'recorded', 'evidence': ['award', 'label']},
-            {'playerId': 2, 'name': '乙', 'region': '上海', 'status': 'inferred', 'evidence': ['cohort']}])
+            {'playerId': 2, 'name': '乙', 'region': '上海', 'status': 'recorded', 'evidence': ['cohort']}])
+        self.assertEqual(report['summary']['recordedParticipants'], 2)
 
     def test_shared_date_does_not_assign_every_player_to_every_event(self):
         raw, snapshot, decisions = fixture()
@@ -39,6 +40,12 @@ class EventReconciliationTests(unittest.TestCase):
         catalog, report = reconcile(raw, snapshot, decisions)
         self.assertEqual([(x['playerId'], x['eventId']) for x in catalog['ratingLinks']], [(1, 'cup')])
         self.assertEqual(len(report['unmatchedHistory']), 1)
+        self.assertEqual([p['playerId'] for p in catalog['events'][0]['participants']], [1])
+        self.assertEqual(catalog['events'][1]['participants'], [])
+        raw['Rank'][1]['更新时间'] = '2025年·另一赛'
+        catalog, _ = reconcile(raw, snapshot, decisions)
+        self.assertEqual([(x['playerId'], x['eventId']) for x in catalog['ratingLinks']], [(1, 'cup'), (2, 'other')])
+        self.assertEqual([p['playerId'] for p in catalog['events'][1]['participants']], [2])
 
     def test_missing_day_keeps_award_without_inventing_history(self):
         raw, snapshot, decisions = fixture()
