@@ -164,6 +164,19 @@ test('event cards include honors without same-day scores and link back to each p
   await expect(page.getByRole('heading', { name: /关联测试选手/ })).toBeVisible()
 })
 
+test('the profile and winter event share all reviewed 七强 honors, even without a score', async ({ page }) => {
+  await profileFixture(page)
+  await page.goto('/#/profile/315')
+  const group = page.locator('.achieve-group').filter({ hasText: '七强' })
+  await group.getByRole('link', { name: '2023年·台湾八极拳协会大枪技击冬赛' }).click()
+  await expect(page).toHaveURL(/#\/events\?event=event-51522bad862d$/)
+  const row = page.locator('.event-detail:visible .award-row').filter({ hasText: '七强' })
+  await expect(row.getByRole('link')).toHaveCount(3)
+  for (const [name, id] of [['河原瑠我', 315], ['林峻而', 351], ['蒋进泓', 476]]) {
+    await expect(row.getByRole('link', { name, exact: true })).toHaveAttribute('href', '#/profile/' + id)
+  }
+})
+
 test('mobile taps display the tooltip and the vertical timeline fits both themes', async ({ browser }) => {
   const context = await browser.newContext({ baseURL: test.info().project.use.baseURL, viewport: { width: 360, height: 800 }, hasTouch: true })
   const page = await context.newPage()

@@ -1,5 +1,38 @@
 # Database maintenance
 
+## Tournament catalog (2026-12-22)
+
+The previously empty `tournaments` table now holds 55 editions. The transaction
+added divisions, settlement dates, independent awards, history associations,
+level definitions and the `tournament_participants` view. See the
+[editor and export guide](../docs/event-data.md). All six base tables use RLS.
+Browser roles can select the original five tournament columns. Administrative
+notes, raw TXT labels and the new relations are restricted to maintenance.
+The app still serves a static snapshot and requires no database password at build time.
+
+The one-time bootstrap uses `python_files/event_store.py init --file <txt>`
+with the original reconciliation archive and a matching database. Its default
+operation backs up and previews. Only `--apply` takes the locks, executes
+`migrations/20261222094355_tournament_catalog.sql`,
+`migrations/20261222095337_support_top7_awards.sql` and the parameterized
+`seed-tournaments.sql` in one transaction, and verifies the counts and grants.
+It refuses a populated catalog. Do not run the DDL alone or repeat it on the
+live project. The repository uses SQL transactions with local receipts rather
+than the hosted CLI migration history. Keep database backups and receipts in
+the ignored asset directory. This migration was tested in PGlite and verified
+by a fresh live query and export.
+
+On the live project, the first transaction imported 299 existing awards.
+A separate reviewed transaction applied the top-seven constraint change and
+`record-top7.sql` for three players in the 2023 winter competition. Its input
+was one verified identity and title per player. It also appended those titles
+to the legacy player profiles. Repeating the same data step changed zero rows.
+For ongoing edits use `tournament_awards` and export the catalog.
+
+For the Supabase shared pooler, an optional `SUPABASE_READ_POOLER_PORT=6543`
+in the ignored local .env selects transaction mode for export and TXT previews.
+It retains the host and TLS settings. Bootstrap and writes use the original URI.
+
 ## Observed state (2026-12-02)
 
 The live PostgreSQL catalog and Data API were verified. The database contains
@@ -23,8 +56,8 @@ OpenAPI describes these public tables used by this application:
 | player_teams | id (bigint PK), player_id (FK players.id), team_id (FK teams.id) |
 | elo_history | id (bigint PK), created_at, player_id (FK players.id), match_id (FK matches.id), old_elo, new_elo, change_val, date, source |
 
-The project also exposes tournaments, raw_matches, matches, and player_mappings.
-The migrations in this folder do not change them. The SQL catalog captured after
+At that time the project also exposed tournaments, raw_matches, matches, and player_mappings.
+The two December 2 migrations left them unchanged. The SQL catalog captured after
 these migrations is in [schema-observed.json](schema-observed.json): it records
 columns, defaults, constraints, indexes, policies, and grants for the four tables.
 This is an observation at that time, not a complete database restore script.

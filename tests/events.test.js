@@ -1,10 +1,27 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { validateEventCatalog, associateHistory, playerAwards, historyTooltip, createEventRepository, validDate, safeSourceUrl, groupTimeline, eventAwardGroups, eventLevelBadges } from '../src/data/events.js'
+import { validateEventCatalog, associateHistory, playerAwards, profileAchievements, historyTooltip, createEventRepository, validDate, safeSourceUrl, groupTimeline, eventAwardGroups, eventLevelBadges } from '../src/data/events.js'
 
 const event = (id = 'cup', title = '2025年·测试赛·木枪') => ({ id, title, date: '2025', awardTitles: [title], sources: [{ label: '赛事记录' }] })
 const link = (eventId = 'cup') => ({ eventId, playerId: 1, historyId: 10, date: '2025-05-02', source: { label: '核对过的成绩单' } })
 const data = () => ({ version: 1, events: [event()], ratingLinks: [link()] })
+
+test('published tournament corrections override legacy achievements, including removals', () => {
+  const raw = data()
+  raw.awardSource = 'tournaments'
+  const player = { id: 1, achievements: { champion: ['旧冠军记录'] } }
+  assert.throws(() => validateEventCatalog(raw))
+  const title = raw.events[0].awardTitles[0]
+  raw.events[0].awards = [{ playerId: 1, name: '甲', kind: 'runner_up', title }]
+  const catalog = validateEventCatalog(raw)
+  const awards = profileAchievements(player, catalog)
+  assert.deepEqual(awards, { runner_up: [title] })
+  const points = associateHistory([['2025-05-02', 500, 10]], 1, awards, catalog)
+  assert.match(historyTooltip(points[0]), /亚军/)
+  raw.events[0].awards = []
+  assert.deepEqual(profileAchievements(player, validateEventCatalog(raw)), {})
+  assert.deepEqual(profileAchievements(player, null), player.achievements)
+})
 
 test('links require the same player, history ID and date; dates alone never establish participation', () => {
   const catalog = validateEventCatalog(data())

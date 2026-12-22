@@ -1,5 +1,5 @@
 export const AWARD_LABELS = Object.freeze({
-  champion: '冠军', runner_up: '亚军', third_place: '季军', top4: '四强', top6: '六强', top8: '八强'
+  champion: '冠军', runner_up: '亚军', third_place: '季军', top4: '四强', top6: '六强', top7: '七强', top8: '八强'
 })
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/
@@ -22,13 +22,15 @@ const positiveId = value => Number.isSafeInteger(value) && value > 0
 const validSource = source => source && text(source.label) && (!source.url || safeSourceUrl(source.url))
 const LEVEL_TONES = ['blue', 'violet', 'amber', 'teal', 'gray']
 
-// Both the build and browser validate this branch-owned file. There is no
+// Both the build and browser validate the published database export. There is no
 // date/name guessing: every rating link names a player and an existing point.
 export function validateEventCatalog(data) {
   const fail = message => { throw new Error(`赛事资料：${message}`) }
   if (data?.version !== 1 || !Array.isArray(data.events) || !Array.isArray(data.ratingLinks)) fail('格式不正确')
   const byId = new Map(), byAwardTitle = new Map(), linksByPlayer = new Map(), exchangesByPlayer = new Map(), levelById = new Map()
   const eventsByRatingDate = new Map()
+  const awardsByPlayer = new Map()
+  if (data.awardSource !== undefined && data.awardSource !== 'tournaments') fail('未知的荣誉来源')
   if (data.levels !== undefined && !Array.isArray(data.levels)) fail('赛事级别格式不正确')
   for (const level of data.levels || []) {
     if (!/^[a-z0-9][a-z0-9-]*$/.test(level.id || '') || levelById.has(level.id) || !text(level.label) || !Number.isFinite(level.order) || !LEVEL_TONES.includes(level.tone)) fail('赛事级别定义无效或重复')
@@ -50,13 +52,17 @@ export function validateEventCatalog(data) {
       if (!text(title) || byAwardTitle.has(title)) fail('原始荣誉名称缺失或重复归属')
       byAwardTitle.set(title, event)
     }
-    if (event.awards !== undefined && !Array.isArray(event.awards)) fail('赛事获奖记录格式不正确')
+    if ((data.awardSource === 'tournaments' || event.awards !== undefined) && !Array.isArray(event.awards)) fail('赛事获奖记录格式不正确')
     const awardKeys = new Set()
     for (const award of event.awards || []) {
       if (!positiveId(award.playerId) || !text(award.name) || !Object.hasOwn(AWARD_LABELS, award.kind) || !event.awardTitles.includes(award.title)) fail('赛事获奖记录缺少有效的选手、名次或组别')
       const key = `${award.playerId}:${award.kind}:${award.title}`
       if (awardKeys.has(key)) fail('赛事获奖记录重复')
       awardKeys.add(key)
+      if (!awardsByPlayer.has(award.playerId)) awardsByPlayer.set(award.playerId, {})
+      const byKind = awardsByPlayer.get(award.playerId)
+      const titles = byKind[award.kind] ||= []
+      titles.push(award.title)
     }
     if (event.ratingDates && (!Array.isArray(event.ratingDates) || event.ratingDates.some(date => !DAY.test(date) || !validDate(date)) || new Set(event.ratingDates).size !== event.ratingDates.length)) fail('赛事记录日期无效或重复')
     for (const date of event.ratingDates || []) {
@@ -109,7 +115,13 @@ export function validateEventCatalog(data) {
     }
     if (participantIds.size !== expected.size) fail('参赛名单遗漏已有记录中的选手')
   }
-  return { ...data, byId, byAwardTitle, linksByPlayer, exchangesByPlayer, levelById }
+  return { ...data, byId, byAwardTitle, linksByPlayer, exchangesByPlayer, levelById, awardsByPlayer }
+}
+
+export function profileAchievements(player, catalog) {
+  // An empty award list is meaningful after a correction in the dashboard.
+  if (catalog?.awardSource === 'tournaments') return catalog.awardsByPlayer.get(player?.id) || {}
+  return player?.achievements || {}
 }
 
 export function eventLevelBadges(event, catalog) {

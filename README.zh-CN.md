@@ -38,7 +38,7 @@
 │   ├── App.vue              # 公共布局、导航与主题切换
 │   ├── main.js              # 应用入口
 │   └── supabase.js          # Supabase 客户端配置
-├── data-source/            # 人工维护的赛事日期、别名与认证配置（不直接发布）
+├── data-source/            # 首次入库时的赛事核对档案
 ├── public/data/            # 生成的网页赛事资料；禁止手工修改
 ├── docs/                   # 数据核对与维护说明
 ├── python_files/
@@ -178,6 +178,20 @@ npm run test:e2e
 单元测试覆盖请求竞态、失败重试、缓存过期、详情并行查询、完整历史分页和客户端配置；SQL 测试在嵌入式 PostgreSQL 中验证唯一约束、事务回滚和角色权限；浏览器测试构建生产版本并验证首页按需加载、主题切换、页脚链接、返回榜单缓存、排序、滚动加载、失败恢复、选手路由及手机曲线缩放。测试使用模拟接口，不修改线上数据。
 
 Pull Request 自动运行 `.github/workflows/checks.yml`；推送 `main` 后，部署工作流先运行相同检查，全部通过再部署。Python 测试不依赖密钥或 Supabase 环境。
+
+## 在 Supabase 维护赛事
+
+在 [Table Editor](https://supabase.com/dashboard/project/hvsmloywzdlvegjfvyss/editor) 编辑届次、组别、记分日、获奖和历史关联。参赛名单自动汇总。网站从数据库导出经校验的静态资料，数据库编辑不会立即发布。详见[维护步骤与 TXT 更新](docs/event-data.md)。
+
+项目根目录的本地 `.env` 需配置 `SUPABASE_DB_URL`。激活装有维护依赖的 Python 环境后运行以下命令。
+
+```bash
+npm run preview:events -- --file python_files/asset/elo_20260822.txt
+npm run data:events
+npm run data:events -- --check
+```
+
+第一条只预览 TXT，第二条只更新本地网页快照，第三条只比对数据库和快照。选手和分数仍使用原增量脚本。
 
 ## 部署
 

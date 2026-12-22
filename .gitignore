@@ -24,6 +24,8 @@ dist-e2e
 *.sln
 *.sw?
 .env
+.venv/
+/supabase/.temp/
 .env.*
 !.env.example
 !.env.production

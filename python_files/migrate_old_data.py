@@ -16,7 +16,7 @@ DEFAULT_ELO_FILE = SCRIPT_DIR / "asset" / "elo.txt"
 ANCHOR_DATE = date(2050, 1, 1)
 TABLES = ("players", "teams", "player_teams", "elo_history")
 HONORS = {"冠军": "champion", "亚军": "runner_up", "季军": "third_place",
-          "四强": "top4", "六强": "top6", "八强": "top8"}
+          "四强": "top4", "六强": "top6", "七强": "top7", "八强": "top8"}
 
 
 def get_supabase():
@@ -275,8 +275,10 @@ def build_plan(data, snapshot, identity_map=None, rank_only=False):
         # Preserve manual profile fields; merge honors and memberships.
         honors = dict(existing.get("achievements") or {})
         for field, values in row["honors"].items():
+            if not values and field not in honors:
+                continue
             honors[field] = list(dict.fromkeys((honors.get(field) or []) + values))
-        if row["honors"]:
+        if honors and row["honors"]:
             payload["achievements"] = honors
         payload["max_elo"] = max([existing.get("max_elo") or 0, payload.get("max_elo", 0),
                                   payload["current_elo"]] + list(row["history"].values()))

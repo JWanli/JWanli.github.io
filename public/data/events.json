@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "awardSource": "tournaments",
   "levels": [],
   "events": [
     {
@@ -1434,11 +1435,21 @@
           ]
         },
         {
+          "playerId": 315,
+          "name": "河原瑠我",
+          "region": "大阪",
+          "status": "recorded",
+          "evidence": [
+            "award"
+          ]
+        },
+        {
           "playerId": 351,
           "name": "林峻而",
           "region": "台湾",
           "status": "recorded",
           "evidence": [
+            "award",
             "label"
           ]
         },
@@ -1494,6 +1505,7 @@
           "region": "台湾",
           "status": "recorded",
           "evidence": [
+            "award",
             "label"
           ]
         },
@@ -1539,6 +1551,24 @@
           "playerId": 452,
           "name": "吕宏晖",
           "kind": "top4",
+          "title": "2023年·台湾八极拳协会大枪技击冬赛"
+        },
+        {
+          "playerId": 315,
+          "name": "河原瑠我",
+          "kind": "top7",
+          "title": "2023年·台湾八极拳协会大枪技击冬赛"
+        },
+        {
+          "playerId": 351,
+          "name": "林峻而",
+          "kind": "top7",
+          "title": "2023年·台湾八极拳协会大枪技击冬赛"
+        },
+        {
+          "playerId": 476,
+          "name": "蒋进泓",
+          "kind": "top7",
           "title": "2023年·台湾八极拳协会大枪技击冬赛"
         }
       ]

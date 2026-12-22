@@ -117,7 +117,7 @@
 import { ref, shallowRef, watch, onBeforeUnmount, computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { fetchPlayerProfile } from '../data/ratings.js'
-import { AWARD_LABELS, loadEventCatalog, associateHistory, playerAwards, historyTooltip } from '../data/events.js'
+import { AWARD_LABELS, loadEventCatalog, associateHistory, playerAwards, historyTooltip, profileAchievements } from '../data/events.js'
 import AppIcon from '../components/AppIcon.vue'
 import { loadRatingChart } from '../router/loaders.js'
 import { useWindowSize, useDark } from '@vueuse/core'
@@ -143,15 +143,15 @@ const historyCount = ref(0)
 let requestVersion = 0
 let requestController
 const teams = ref([]) // 存储团体列表
-const achievements = ref({}) // 存储荣誉对象
 const chartOption = ref({})
 const rawHistory = ref([])
 const eventCatalog = shallowRef(null)
+const achievements = computed(() => profileAchievements(player.value, eventCatalog.value))
 const eventStatus = ref('loading')
 const ratingPoints = computed(() => associateHistory(rawHistory.value, player.value?.id, achievements.value, eventCatalog.value))
 const awardGroups = computed(() => {
   const awards = playerAwards(achievements.value, eventCatalog.value)
-  const appearance = { champion: 'gold', runner_up: 'silver', third_place: 'bronze', top4: 'semi', top6: 'semi', top8: 'normal' }
+  const appearance = { champion: 'gold', runner_up: 'silver', third_place: 'bronze', top4: 'semi', top6: 'semi', top7: 'normal', top8: 'normal' }
   return Object.entries(AWARD_LABELS).map(([kind, label]) => ({ kind, label, appearance: appearance[kind], items: awards.filter(a => a.kind === kind) })).filter(group => group.items.length)
 })
 const reloadEvents = async () => {
@@ -181,18 +181,7 @@ const CHART_VIEW_RATIOS = {
   bottom: 0.5
 }
 
-// 判断是否有荣誉数据
-const hasAchievements = computed(() => {
-  if (!achievements.value) return false
-  // 增加 top6 (六强) 的判断
-  const { champion, runner_up, third_place, top4, top6, top8 } = achievements.value
-  return (champion?.length || 0) +
-         (runner_up?.length || 0) +
-         (third_place?.length || 0) +
-         (top4?.length || 0) +
-         (top6?.length || 0) +
-         (top8?.length || 0) > 0
-})
+const hasAchievements = computed(() => awardGroups.value.length > 0)
 
 // === 新增：等级颜色逻辑 ===
 const getLevelClass = (grade) => {
@@ -211,7 +200,6 @@ const fetchPlayerDetail = async () => {
   loading.value = true
   player.value = null
   teams.value = []
-  achievements.value = {}
   chartOption.value = {}
   rawHistory.value = []
   eventCatalog.value = null
@@ -229,7 +217,6 @@ const fetchPlayerDetail = async () => {
     }
     player.value = result.player
     teams.value = result.teams
-    achievements.value = result.player.achievements || {}
     historyCount.value = result.history.length
     rawHistory.value = result.history
     setupChart(result.history, result.globalDateRange)

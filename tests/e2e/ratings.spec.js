@@ -7,6 +7,12 @@ const players = Array.from({ length: 125 }, (_, i) => ({
 }))
 
 async function fixture(page, handler) {
+  // Keep these synthetic player profiles independent of the production roster.
+  await page.route('**/data/events.json', route => route.fulfill({ json: {
+    version: 1, awardSource: 'tournaments', ratingLinks: [],
+    events: [{ id: 'test-cup', title: '测试赛', date: '2025', sources: [{ label: '测试' }],
+      awardTitles: ['测试赛冠军'], awards: [{ playerId: 1, name: '选手1', title: '测试赛冠军', kind: 'champion' }] }]
+  } }))
   await page.route('**/rest/v1/**', async route => {
     const url = new URL(route.request().url())
     if (handler && await handler(route, url)) return
