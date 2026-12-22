@@ -2,10 +2,11 @@
 
 ## Tournament catalog (2026-12-22)
 
-The previously empty `tournaments` table now holds 55 editions. The transaction
-added divisions, settlement dates, independent awards, history associations,
-level definitions and the `tournament_participants` view. See the
-[editor and export guide](../docs/event-data.md). All six base tables use RLS.
+The catalog uses three tables. `tournaments` holds 55 editions, including ordered
+division titles, rating dates, levels and optional division overrides.
+`tournament_awards` and `tournament_rating_links` reference the edition ID.
+The export computes each participant list from both tables. See the
+[editor and export guide](../docs/event-data.md). All three tables use RLS.
 Browser roles can select the original five tournament columns. Administrative
 notes, raw TXT labels and the new relations are restricted to maintenance.
 The app still serves a static snapshot and requires no database password at build time.
@@ -14,7 +15,8 @@ The one-time bootstrap uses `python_files/event_store.py init --file <txt>`
 with the original reconciliation archive and a matching database. Its default
 operation backs up and previews. Only `--apply` takes the locks, executes
 `migrations/20261222094355_tournament_catalog.sql`,
-`migrations/20261222095337_support_top7_awards.sql` and the parameterized
+`migrations/20261222095337_support_top7_awards.sql`,
+`migrations/20261222102249_simplify_tournament_catalog.sql` and the parameterized
 `seed-tournaments.sql` in one transaction, and verifies the counts and grants.
 It refuses a populated catalog. Do not run the DDL alone or repeat it on the
 live project. The repository uses SQL transactions with local receipts rather
@@ -27,7 +29,14 @@ A separate reviewed transaction applied the top-seven constraint change and
 `record-top7.sql` for three players in the 2023 winter competition. Its input
 was one verified identity and title per player. It also appended those titles
 to the legacy player profiles. Repeating the same data step changed zero rows.
-For ongoing edits use `tournament_awards` and export the catalog.
+The subsequent simplification migrated the populated catalog in a single
+transaction. It checked the original table fingerprints, all groups and dates,
+302 awards, 753 links including exchanges, and 741 participant entries before
+commit. The retired lookup tables and view exist only in migration history.
+The current seed and reviewed top-seven helper target the three-table schema.
+The trigger function runs with caller privileges and checks membership on
+both parent edits and child writes. For ongoing edits, use the table editor
+or preview the importer with `--with-events` before applying and exporting.
 
 For the Supabase shared pooler, an optional `SUPABASE_READ_POOLER_PORT=6543`
 in the ignored local .env selects transaction mode for export and TXT previews.

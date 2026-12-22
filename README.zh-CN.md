@@ -181,7 +181,7 @@ Pull Request 自动运行 `.github/workflows/checks.yml`；推送 `main` 后，�
 
 ## 在 Supabase 维护赛事
 
-在 [Table Editor](https://supabase.com/dashboard/project/hvsmloywzdlvegjfvyss/editor) 编辑届次、组别、记分日、获奖和历史关联。参赛名单自动汇总。网站从数据库导出经校验的静态资料，数据库编辑不会立即发布。详见[维护步骤与 TXT 更新](docs/event-data.md)。
+在 [Table Editor](https://supabase.com/dashboard/project/hvsmloywzdlvegjfvyss/editor) 维护三张赛事表。`tournaments` 每届一行，包含组别、等级和记分日期。`tournament_awards` 保存获奖，`tournament_rating_links` 保存历史关联。参赛名单在导出时自动汇总。详见[维护步骤与 TXT 更新](docs/event-data.md)。
 
 项目根目录的本地 `.env` 需配置 `SUPABASE_DB_URL`。激活装有维护依赖的 Python 环境后运行以下命令。
 
@@ -191,7 +191,9 @@ npm run data:events
 npm run data:events -- --check
 ```
 
-第一条只预览 TXT，第二条只更新本地网页快照，第三条只比对数据库和快照。选手和分数仍使用原增量脚本。
+第一条只预览 TXT，第二条只更新本地网页快照，第三条只比对数据库和快照。上线仍需发布网页。
+
+收到新 TXT 时先登记新增的赛事、组别和记分日。使用上文的 `migrate_old_data.py` 时加 `--with-events`，可以在同一份计划中预览选手、分数、获奖和赛事关联。核对后保留该参数并加 `--apply` 执行。请先处理报告中的身份或名次冲突。
 
 ## 部署
 

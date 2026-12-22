@@ -200,11 +200,14 @@ Pull requests run `.github/workflows/checks.yml`. The `main` deployment runs tho
 
 ## Tournament maintenance
 
-Supabase is the editing source for tournament editions, divisions, rating dates,
-awards, and links to history. The website uses a validated static export.
+In Supabase, edit editions, divisions, grades and rating dates in `tournaments`.
+The two related tables are `tournament_awards` and `tournament_rating_links`.
+The website uses a validated static export that includes a derived roster.
 With the Python maintenance environment active and `SUPABASE_DB_URL` in the
 ignored root `.env`, run `npm run preview:events -- --file <path>` for a
-read-only TXT comparison. Run `npm run data:events` to export, then
+read-only TXT comparison. Register new editions first. Pass `--with-events`
+to `migrate_old_data.py` to include missing awards and associations in the
+incremental plan. Review it before adding `--apply`. Run `npm run data:events` to export, then
 `npm run data:events -- --check` to check the snapshot against the database.
 Review and publish the export via the normal Git workflow. See the
 [maintenance guide](docs/event-data.md) for the distinction from rating imports.

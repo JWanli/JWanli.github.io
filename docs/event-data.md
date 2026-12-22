@@ -37,7 +37,7 @@
 
 级别属于具体届次，同一系列各年的级别可以不同；组别可以覆盖该届的默认级别。当前尚未录入认证结果，`levels` 为空、每届 `levelId` 为 `null`，页面不显示空标签或级别筛选。级别仅用于展示和筛选，不参与 Elo 计算或数据库赛事权重。
 
-在 `tournament_levels` 中配置级别定义。字段 `id` 由小写字母、数字和连字符组成，`label` 为显示名，`sort_order` 控制顺序，`tone` 可用 blue、violet、amber、teal、gray。届次使用 `tournaments.level_id`，分组使用 `tournament_divisions.level_id` 覆盖，留空默认继承。要让某组单独保持未定级，将该组 `ungraded` 设为 true 并留空 `level_id`。只有实际分配的级别才会出现在筛选中。
+每届在 `tournaments.level_id` 填 `a`、`b` 或 `c`，未评定留空。组别默认继承该届等级。例外情况填在同一行的 `division_levels`，例如 `{"2026年·示例赛·木枪":"b","2026年·示例赛·碳枪":null}` 表示木枪为 B 级，碳枪单独保持未定级。只有实际分配的级别才会出现在筛选中。
 
 ### 认证变动方案（待实施）
 
@@ -51,14 +51,13 @@
 
 在 [Table Editor](https://supabase.com/dashboard/project/hvsmloywzdlvegjfvyss/editor) 选择 public。按下表操作。后台保存后可直接查询，网页使用审核过的静态导出，发布步骤见下文。
 
-| 要改的内容 | 表或视图 | 如何录入 |
+| 要改的内容 | 表 | 如何录入 |
 | --- | --- | --- |
-| 赛事名称、系列、赛期 | `tournaments` | 一届一行。填 `name`、`series_name`、`date`，跨日再填 `end_date`。保留自动生成的 `id`、`event_key` 和旧链接。TXT 的原始赛事标签放在 `txt_labels` 数组。内部说明写入 `review_note`，公开依据写入 `sources`。 |
-| 组别和荣誉名称 | `tournament_divisions` | 填 `tournament_id` 和 TXT 完整的 `title`。无分组也建一行，名称不能重复。按 `sort_order` 排序。修改原始名称会影响下次 TXT 核对。 |
-| 等级分日期 | `tournament_rating_dates` | 每个真实结算日一行，填 `tournament_id`、`rating_date`。无等级分点时可只补获奖。 |
-| 获奖 | `tournament_awards` | 每项填 `division_title`、`player_id`、`kind`。冠军、亚军、季军、四强、六强、七强、八强依次用 champion、runner_up、third_place、top4、top6、top7、top8。纠正名次直接编辑原行。 |
+| 赛事、组别和日期 | `tournaments` | 一届一行。填 `name`、`series_name`、`date`，跨日再填 `end_date`。按展示顺序将 TXT 完整荣誉名称填入 `award_titles`，无组别默认用赛事名称。真实结算日期填入 `rating_dates`，无分数可留空数组。原始标签填入 `txt_labels`。保留 `id`、`event_key` 和旧链接。内部说明写入 `review_note`，公开依据写入 `sources`。 |
+| 获奖 | `tournament_awards` | 每项选择 `tournament_id`，填该届的 `division_title`、`player_id`、`kind`。冠军、亚军、季军、四强、六强、七强、八强依次用 champion、runner_up、third_place、top4、top6、top7、top8。纠正名次直接编辑原行。 |
 | 分数点与交流记分 | `tournament_rating_links` | 用 `elo_history.id` 填 `history_id`，抄录该行的 `rating_date`（源字段为 `date`），选择 `tournament_id`。原始标签用 label，获奖依据用 award，唯一且核对过的当日批次用 cohort。认可交流用 exchange 且赛事留空。 |
-| 核对名单 | `tournament_participants` | 只读视图。获奖和分数关联按届次与选手 ID 去重，编辑上游记录即可。 |
+
+参赛名单由导出脚本根据获奖和分数关联按届次与选手 ID 去重。数据库会阻止误删仍被引用的组别和日期。组别需要改名时，先在赛事中追加新名称，再把对应的获奖记录改到新名称，最后移除旧名称。同步检查组别等级和 TXT 原文。
 
 同一天有两场赛事时，仅凭日期不能区分参赛者。发布检查会拒绝有歧义的 cohort、同时归入比赛和交流的历史点、无效级别和错误链接。改记分日期前先核对真实历史记录，避免挪动旧分数。选手链接使用固定 `players.id`，与排名无关。
 
@@ -67,12 +66,12 @@
 先在项目根目录的本地 `.env` 配置 `SUPABASE_DB_URL`，激活装有 `python_files/requirements.txt` 的 Python 环境。原始 TXT、备份与核对报告留在被 Git 忽略的 `python_files/asset/`。数据库是维护源，`data-source/event-decisions.json` 仅保留首次核对档案。不要手改 `public/data/events.json`。
 
 1. 收到 TXT 后先运行两种预览。第一条核对赛事名称、未知日期、身份和荣誉差异，第二条核对原有选手、分数和团体。报告中的候选日期需要结合标签和同批天数判断。旧 TXT 的单飞鹏昵称与现记录不同，首次核对映射为 558，核实身份后再决定是否采用文件中的昵称。
-2. 核对无误后才按 README 的增量导入步骤写入选手和分数。该脚本仍会保留旧的 `players.achievements` 兼容字段，不会替代赛事表。用新选手 ID 再次预览差异，在 Table Editor 补充新届次、组别、获奖及记分关联。不能用缺席本批 TXT 作为删除旧荣誉的依据。
+2. 在 Table Editor 中补充新届次、组别、记分日和标签，再运行带 `--with-events` 的增量预览。检查报告后原命令追加 `--apply` 才会备份并顺序写入。导入会用新选手和历史记录的实际 ID 补充获奖与关联。未加 `--with-events` 沿用原选手、分数、团体和兼容荣誉的导入方式。
 3. 运行导出并检查 Git 差异，再通过正常的主分支发布流程上线。断线或校验失败会保留已有发布文件。站内荣誉与悬停优先采用同一份赛事导出。载入前或失败时沿用选手旧荣誉，可能暂时看到上次导入的内容。
 
 ```bash
 npm run preview:events -- --file python_files/asset/elo_20260822.txt
-python3 python_files/migrate_old_data.py --file python_files/asset/elo_20260822.txt
+python3 python_files/migrate_old_data.py --file python_files/asset/elo_20260822.txt --with-events --report python_files/asset/import_preview.json
 ```
 
 ```bash
@@ -86,7 +85,7 @@ git diff -- public/data/events.json
 
 只读连接中断时，导出和预览会自动尝试用短连接分批读取同一个 PostgreSQL 快照。已知网络不稳定时可直接运行 `npm run data:events -- --small-batches`。使用 Supabase 共享连接池时，本地 `.env` 可设置 `SUPABASE_READ_POOLER_PORT=6543`，仅为这两个只读命令切换到事务模式，原数据库地址和写入方式保持不变。
 
-今后可把已审核差异生成一份增量计划。先写入选手和分数，再根据真实 ID 追加缺少的赛事关联与获奖。遇到同名、同日多赛、已有名次不同或手工订正时单列复核。首版仅实现 TXT 只读差异预览，避免把未经审核的结果自动发布。
+`--with-events` 使用 README 中的维护密钥访问三张赛事表。只追加缺少的获奖和关联，已有关联及交流记分保留。未登记的荣誉名称、名次冲突、身份冲突或同日多赛缺乏依据时会阻止写入。没有对应赛事的日期仅保留分数，不自动创建赛事。只有荣誉也能入库，不补造分数。导入中断后重新预览，确认缺少的记录再执行。
 
 ## 页面与验证
 

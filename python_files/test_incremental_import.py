@@ -92,6 +92,83 @@ class FakeQuery:
         return SimpleNamespace(data=copy.deepcopy(matched))
 
 
+class TournamentImportTests(unittest.TestCase):
+    def setUp(self):
+        self.day = importer.convert_days_to_date(8990)
+        self.snapshot = dict(empty_snapshot(), tournaments=[
+            {"id": 81, "award_titles": ["赛事甲", "赛事甲·碳枪"], "rating_dates": [self.day], "txt_labels": ["甲赛"]}
+        ], tournament_awards=[], tournament_rating_links=[])
+
+    def test_new_ids_are_resolved_and_repeating_the_import_writes_nothing(self):
+        client = FakeClient(self.snapshot)
+        raw = source(七强="赛事甲·碳枪", 更新时间="甲赛")
+        plan = importer.build_plan(raw, client.snapshot, with_events=True)
+        self.assertEqual(plan["summary"]["tournament_awards.insert"], 2)
+        self.assertEqual(plan["summary"]["tournament_rating_links.insert"], 1)
+        importer.apply_plan(client, plan)
+        self.assertEqual(client.snapshot["tournament_rating_links"][0]["method"], "label")
+        self.assertEqual(client.snapshot["tournament_rating_links"][0]["history_id"], 2)
+        self.assertEqual(client.snapshot["tournament_awards"][1]["player_id"], 1)
+        self.assertEqual(client.snapshot["tournament_awards"][1]["tournament_id"], 81)
+        self.assertEqual(client.snapshot["tournament_awards"][1]["kind"], "top7")
+        again = importer.build_plan(raw, client.snapshot, with_events=True)
+        self.assertFalse(again["operations"] or again["conflicts"])
+
+    def test_unscored_award_and_exchange_remain_independent(self):
+        client = FakeClient(self.snapshot)
+        raw = source(历史数据="9000,480")
+        importer.apply_plan(client, importer.build_plan(raw, client.snapshot, with_events=True))
+        self.assertEqual(len(client.snapshot["tournament_awards"]), 1)
+        self.assertFalse(client.snapshot["tournament_rating_links"])
+        client.snapshot["tournaments"][0]["rating_dates"] = [importer.convert_days_to_date(9000)]
+        client.snapshot["tournament_rating_links"].append({"history_id": 1, "method": "exchange", "tournament_id": None})
+        self.assertFalse(importer.build_plan(raw, client.snapshot, with_events=True)["operations"])
+
+    def test_same_day_requires_evidence_and_unknown_divisions_or_conflicts_block_writes(self):
+        self.snapshot["tournaments"].append({"id": 82, "award_titles": ["赛事乙"],
+                                             "rating_dates": [self.day], "txt_labels": ["乙赛"]})
+        for raw in [source(冠军=""), source(冠军="未登记"), source(七强="赛事甲"), source(十六强="赛事甲")]:
+            plan = importer.build_plan(raw, self.snapshot, with_events=True)
+            self.assertTrue(plan["conflicts"])
+            with self.assertRaises(ValueError):
+                importer.apply_plan(FakeClient(self.snapshot), plan)
+        client = FakeClient(self.snapshot)
+        importer.apply_plan(client, importer.build_plan(source(), client.snapshot, with_events=True))
+        links = client.snapshot["tournament_rating_links"]
+        self.assertEqual([(l["tournament_id"], l["method"]) for l in links], [(81, "award")])
+        conflict = importer.build_plan(source(冠军="", 亚军="赛事甲"), client.snapshot, with_events=True)
+        self.assertTrue(conflict["conflicts"])
+
+    def test_retry_completes_only_the_missing_same_day_event(self):
+        self.snapshot["tournaments"].append({"id": 82, "award_titles": ["赛事乙"],
+                                             "rating_dates": [self.day], "txt_labels": ["乙赛"]})
+        client = FakeClient(self.snapshot)
+        raw = source(更新时间="乙赛")
+        plan = importer.build_plan(raw, client.snapshot, with_events=True)
+        self.assertEqual(plan["summary"]["tournament_rating_links.insert"], 2)
+        client.fail_after_insert = len(plan["operations"]) - 1
+        with self.assertRaises(TimeoutError):
+            importer.apply_plan(client, plan)
+        resumed = importer.build_plan(raw, client.snapshot, with_events=True)
+        self.assertEqual(len(resumed["operations"]), 1)
+        self.assertEqual(resumed["operations"][0]["values"]["tournament_id"], 82)
+        importer.apply_plan(client, resumed)
+        self.assertFalse(importer.build_plan(raw, client.snapshot, with_events=True)["operations"])
+
+    def test_after_lost_acknowledgment_only_missing_event_records_are_added(self):
+        client = FakeClient(self.snapshot)
+        raw = source()
+        importer.apply_plan(client, importer.build_plan(raw, client.snapshot))
+        client.fail_after_insert = client.inserts + 1
+        with self.assertRaises(TimeoutError):
+            importer.apply_plan(client, importer.build_plan(raw, client.snapshot, with_events=True))
+        resumed = importer.build_plan(raw, client.snapshot, with_events=True)
+        self.assertEqual([op["table"] for op in resumed["operations"]], ["tournament_rating_links"])
+        importer.apply_plan(client, resumed)
+        self.assertEqual(len(client.snapshot["tournament_awards"]), 1)
+        self.assertEqual(len(client.snapshot["tournament_rating_links"]), 1)
+
+
 class IncrementalTests(unittest.TestCase):
     def test_rank_only_updates_only_rank_change(self):
         client = self.imported()

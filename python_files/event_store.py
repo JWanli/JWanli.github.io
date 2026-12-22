@@ -23,9 +23,27 @@ PUBLIC = ROOT / 'public/data/events.json'
 DECISIONS = ROOT / 'data-source/event-decisions.json'
 MIGRATION = ROOT / 'supabase/migrations/20261222094355_tournament_catalog.sql'
 PLACEMENTS = ROOT / 'supabase/migrations/20261222095337_support_top7_awards.sql'
+COMPACT = ROOT / 'supabase/migrations/20261222102249_simplify_tournament_catalog.sql'
 SEED = ROOT / 'supabase/seed-tournaments.sql'
 ORIGINAL = ('players', 'teams', 'player_teams', 'elo_history', 'matches', 'raw_matches', 'player_mappings')
 KINDS = list(HONORS.values())
+LEVELS = [
+    dict(id='a', label='A级', order=1, tone='amber'),
+    dict(id='b', label='B级', order=2, tone='blue'),
+    dict(id='c', label='C级', order=3, tone='teal'),
+]
+PARTICIPANTS = """
+    SELECT m.tournament_id, p.id AS player_id, p.name AS player_name, p.region,
+           array_agg(DISTINCT m.method ORDER BY m.method) AS evidence
+    FROM (
+        SELECT l.tournament_id, h.player_id, l.method
+        FROM public.tournament_rating_links l JOIN public.elo_history h ON h.id=l.history_id
+        WHERE l.tournament_id IS NOT NULL
+        UNION ALL
+        SELECT tournament_id, player_id, 'award' FROM public.tournament_awards
+    ) m JOIN public.players p ON p.id=m.player_id
+    GROUP BY m.tournament_id, p.id
+"""
 
 
 def connect(*, snapshot=False):
@@ -218,14 +236,15 @@ def initialize(args):
             raise ValueError('备份后数据变化，停止迁移')
         db.execute(MIGRATION.read_text(encoding='utf8'))
         db.execute(PLACEMENTS.read_text(encoding='utf8'))
+        db.execute(COMPACT.read_text(encoding='utf8'))
         actual = db.execute(SEED.read_text(encoding='utf8').replace('$1::jsonb','(SELECT doc FROM pg_temp.dq_seed)')).fetchone()
         if actual != counts(catalog):
             raise ValueError(f'行数不符，回滚迁移 {actual}')
-        checked = db.execute("""
-            SELECT (SELECT count(*) FROM public.tournament_participants) AS participants,
-                   (SELECT count(DISTINCT player_id) FROM public.tournament_participants) AS players,
+        checked = db.execute(f"""
+            SELECT count(*) AS participants, count(DISTINCT player_id) AS players,
                    (SELECT count(DISTINCT history_id) FROM public.tournament_rating_links
                      WHERE tournament_id IS NOT NULL) AS points
+            FROM ({PARTICIPANTS}) AS roster
         """).fetchone()
         if checked != dict(participants=report['summary']['participants'],
                            players=len({p['playerId'] for e in catalog['events'] for p in e['participants']}),
@@ -234,7 +253,7 @@ def initialize(args):
         verify_access(db)
     receipt = save_private('tournaments_receipt', dict(backup=path.name, original=hashes, rows=actual,
                             checked=checked, checksums={p.name: hashlib.sha256(p.read_bytes()).hexdigest()
-                                                       for p in (MIGRATION, PLACEMENTS, SEED)}))
+                                                       for p in (MIGRATION, PLACEMENTS, COMPACT, SEED)}))
     print('迁移已提交', receipt, flush=True)
 
 
@@ -242,11 +261,14 @@ def verify_access(db):
     bad = db.execute("""
         SELECT c.relname, r.role_name FROM pg_class c CROSS JOIN (VALUES ('anon'),('authenticated')) r(role_name)
         WHERE c.relnamespace='public'::regnamespace
-          AND c.relname IN ('tournaments','tournament_divisions','tournament_levels','tournament_rating_dates',
-                            'tournament_awards','tournament_rating_links','tournament_participants')
+          AND c.relname IN ('tournaments','tournament_awards','tournament_rating_links')
           AND ((c.relkind='r' AND NOT c.relrowsecurity) OR
                has_table_privilege(r.role_name,c.oid,'INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER') OR
-               has_table_privilege(r.role_name,c.oid,'SELECT'))
+               has_table_privilege(r.role_name,c.oid,'SELECT') OR
+               has_any_column_privilege(r.role_name,c.oid,'INSERT,UPDATE,REFERENCES') OR
+               EXISTS (SELECT FROM pg_attribute a WHERE a.attrelid=c.oid AND a.attnum>0 AND NOT a.attisdropped
+                       AND (c.relname<>'tournaments' OR a.attname NOT IN ('id','name','date','weight','series_name'))
+                       AND has_column_privilege(r.role_name,c.oid,a.attnum,'SELECT')))
     """).fetchall()
     if bad:
         raise ValueError(f'赛事表权限异常 {bad}')
@@ -259,31 +281,30 @@ def public_source(source):
 
 
 def export_catalog(rows):
-    levels = rows('SELECT id,label,sort_order AS "order",tone FROM public.tournament_levels ORDER BY sort_order,id')
+    used_levels = set()
     events = {}
-    for row in rows("""SELECT id, event_key, legacy_ids, name, series_name, date, end_date, sources, level_id
-                       FROM public.tournaments ORDER BY id""", 40):
+    for row in rows("""SELECT id, event_key, legacy_ids, name, series_name, date, end_date, sources,
+                              level_id, award_titles, rating_dates, division_levels
+                       FROM public.tournaments ORDER BY id""", 26):
         if not row['date']:
             raise ValueError(f"请补充赛事 {row['id']} 的日期")
+        used_levels.add(row['level_id'])
+        used_levels.update(row['division_levels'].values())
         events[row['id']] = {
             'id': row['event_key'], 'legacyIds': row['legacy_ids'], 'title': row['name'],
             'series': row['series_name'] or row['name'], 'date': row['date'].isoformat(),
             'endDate': row['end_date'].isoformat() if row['end_date'] else None,
-            'ratingDates': [], 'dateBasis': 'record', 'awardTitles': [],
+            'ratingDates': sorted(day.isoformat() for day in row['rating_dates']),
+            'dateBasis': 'record', 'awardTitles': row['award_titles'],
             'sources': [public_source(source) for source in row['sources']],
-            'playerCount': 0, 'levelId': row['level_id'], 'divisionLevels': {}, 'participants': [], 'awards': []}
+            'playerCount': 0, 'levelId': row['level_id'], 'divisionLevels': row['division_levels'],
+            'participants': [], 'awards': []}
     if not events:
         raise ValueError('数据库没有赛事，拒绝覆盖现有目录')
-    for row in rows('SELECT * FROM public.tournament_rating_dates ORDER BY rating_date'):
-        events[row['tournament_id']]['ratingDates'].append(row['rating_date'].isoformat())
-    for row in rows('SELECT * FROM public.tournament_divisions ORDER BY sort_order,title'):
-        event = events[row['tournament_id']]
-        event['awardTitles'].append(row['title'])
-        if row['level_id'] or row['ungraded']:
-            event['divisionLevels'][row['title']] = row['level_id']
+    levels = [level for level in LEVELS if level['id'] in used_levels]
     for row in rows("""
-        SELECT d.tournament_id, a.player_id, p.name, a.kind, d.title FROM public.tournament_awards a
-        JOIN public.tournament_divisions d ON d.title=a.division_title JOIN public.players p ON p.id=a.player_id
+        SELECT a.tournament_id, a.player_id, p.name, a.kind, a.division_title AS title
+        FROM public.tournament_awards a JOIN public.players p ON p.id=a.player_id
         ORDER BY a.division_title, a.player_id, a.kind
     """, 120):
         events[row['tournament_id']]['awards'].append(dict(playerId=row['player_id'], name=row['name'],
@@ -304,10 +325,7 @@ def export_catalog(rows):
             rated[tid].add(row['player_id'])
             links.append(dict(eventId=events[tid]['id'], playerId=row['player_id'], historyId=row['history_id'],
                               date=item['date'], method=row['method'], source=public_source(row['source'])))
-    for row in rows("""
-        SELECT tournament_id,player_id,player_name,region,evidence FROM public.tournament_participants
-        ORDER BY player_id,tournament_id
-    """, 190):
+    for row in rows(PARTICIPANTS + ' ORDER BY player_id,tournament_id', 190):
         tid = row['tournament_id']
         events[tid]['participants'].append(dict(playerId=row['player_id'], name=row['player_name'],
             region=row['region'] or '', status='recorded', evidence=sorted(row['evidence'])))
@@ -382,7 +400,7 @@ def preview(args):
         known = {(r['player_id'], r['kind'], r['division_title']) for r in rows(
                  'SELECT player_id,kind,division_title FROM public.tournament_awards ORDER BY player_id,kind,division_title', 140)}
         labels = {r['label'] for r in rows('SELECT unnest(txt_labels) AS label FROM public.tournaments')}
-        titles = {r['title'] for r in rows('SELECT title FROM public.tournament_divisions')}
+        titles = {r['title'] for r in rows('SELECT unnest(award_titles) AS title FROM public.tournaments')}
         days = {r['date'].isoformat() for r in rows('SELECT DISTINCT date FROM public.elo_history')}
     result = preview_txt(raw, people, known, labels, titles, days)
     path = save_private('tournament_txt_preview', result)

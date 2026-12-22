@@ -22,6 +22,27 @@ test('event migration preserves IDs, independent honors, shared dates and restri
     `)
     await db.exec(await sql('migrations/20261222094355_tournament_catalog.sql'))
     await db.exec(await sql('migrations/20261222095337_support_top7_awards.sql'))
+    const compact = await sql('migrations/20261222102249_simplify_tournament_catalog.sql')
+    // First rehearse on a populated pre-migration catalog, then test a clean bootstrap.
+    await db.exec(`
+      SAVEPOINT original;
+      INSERT INTO tournaments (id,name,date,event_key) VALUES (55,'冬赛','2024-01-01','stable');
+      INSERT INTO tournament_divisions VALUES ('冬木',55,2,NULL,true), ('冬碳',55,1,NULL,false);
+      INSERT INTO tournament_rating_dates VALUES (55,'2024-01-02'),(55,'2024-01-01');
+      INSERT INTO tournament_awards VALUES ('冬木',305,'top7');
+      INSERT INTO tournament_rating_links (history_id,rating_date,tournament_id,method)
+        VALUES (9,'2024-01-01',55,'cohort'),(10,'2020-02-01',NULL,'exchange');
+    `)
+    await db.exec(compact)
+    assert.deepEqual((await db.query(`SELECT t.id, event_key, award_titles, division_levels,
+        rating_dates::text AS dates, a.player_id, a.kind FROM tournaments t
+        JOIN tournament_awards a ON a.tournament_id=t.id`)).rows, [
+      { id: 55, event_key: 'stable', award_titles: ['冬碳','冬木'], division_levels: { 冬木: null },
+        dates: '{2024-01-01,2024-01-02}', player_id: 305, kind: 'top7' }])
+    assert.deepEqual((await db.query('SELECT history_id,tournament_id FROM tournament_rating_links ORDER BY id')).rows,
+      [{ history_id: 9, tournament_id: 55 }, { history_id: 10, tournament_id: null }])
+    await db.exec('ROLLBACK TO original')
+    await db.exec(compact)
     const event = { title: '甲赛', id: 'first', date: '2024-01-01', ratingDates: ['2024-01-01'],
       sources: [{ label: '核对' }], awardTitles: ['甲赛'], awards: [{ title: '甲赛', playerId: 305, kind: 'champion' }] }
     const link = { historyId: 9, playerId: 303, method: 'label', source: { label: '标签' }, date: event.date }
@@ -32,8 +53,8 @@ test('event migration preserves IDs, independent honors, shared dates and restri
     const result = await db.query(seed, [JSON.stringify(payload)])
     assert.deepEqual(result.rows[0], { events: 2, divisions: 2, dates: 2, awards: 1, links: 2, exchanges: 1 })
     await db.exec('COMMIT')
-    const list = await db.query('SELECT player_id FROM tournament_participants ORDER BY player_id')
-    assert.deepEqual(list.rows.map(x => x.player_id), [303,303,305])
+    const list = await db.query("SELECT relname FROM pg_class WHERE relnamespace='public'::regnamespace AND relkind IN ('r','v') AND relname LIKE 'tournament%' ORDER BY relname")
+    assert.deepEqual(list.rows.map(x => x.relname), ['tournament_awards','tournament_rating_links','tournaments'])
     const top7 = await sql('record-top7.sql')
     const reviewed = [JSON.stringify([{ name: '丙', region: '北京', title: '乙赛' }])]
     await db.exec(`UPDATE players SET achievements='{"champion":["甲赛"]}' WHERE id=305`)
@@ -41,16 +62,24 @@ test('event migration preserves IDs, independent honors, shared dates and restri
     assert.deepEqual((await db.query(top7, reviewed)).rows[0], { matched: 1, awards: 0, profiles: 0 })
     assert.deepEqual((await db.query('SELECT achievements FROM players WHERE id=305')).rows[0].achievements,
       { champion: ['甲赛'], top7: ['乙赛'] })
-    assert.equal((await db.query('SELECT count(*) AS n FROM tournament_participants')).rows[0].n, 4)
-    await assert.rejects(db.exec("INSERT INTO tournament_awards VALUES ('甲赛',305,'invalid')"), /check constraint/)
-    await assert.rejects(db.query(seed, [JSON.stringify(payload)]), /unique/)
+    assert.equal((await db.query('SELECT count(*) AS n FROM tournament_awards')).rows[0].n, 2)
+    await assert.rejects(db.exec("INSERT INTO tournament_awards SELECT '甲赛',305,'invalid',id FROM tournaments WHERE name='甲赛'"), /check constraint/)
+    await assert.rejects(db.query(seed, [JSON.stringify(payload)]), /unique|组别/)
+    await assert.rejects(db.exec("UPDATE tournament_awards SET division_title='错误'"), /组别/)
+    await assert.rejects(db.exec("UPDATE tournaments SET award_titles=ARRAY['错误']"), /关联/)
+    await assert.rejects(db.exec("UPDATE tournaments SET rating_dates='{}'"), /关联/)
+    await assert.rejects(db.exec("UPDATE tournaments SET level_id='invalid'"), /check constraint/)
+    await db.exec("UPDATE tournaments SET level_id='a',division_levels='{\"甲赛\":\"b\"}' WHERE name='甲赛'")
     await assert.rejects(db.exec("UPDATE tournament_awards SET player_id=999"), /foreign key/)
-    await assert.rejects(db.exec("UPDATE tournament_rating_links SET rating_date='2023-01-01'"), /foreign key/)
+    await assert.rejects(db.exec("UPDATE tournament_rating_links SET rating_date='2023-01-01' WHERE history_id=9"), /日期/)
+    await assert.rejects(db.exec("UPDATE tournament_rating_links SET history_id=10 WHERE history_id=9"), /foreign key/)
     await assert.rejects(db.exec("UPDATE tournament_rating_links SET method='exchange' WHERE history_id=9"), /check constraint/)
     for (const role of ['anon', 'authenticated']) {
       await db.exec('SET ROLE ' + role)
       assert.equal((await db.query('SELECT name FROM tournaments')).rows.length, 2)
       await assert.rejects(db.query('SELECT review_note FROM tournaments'), /permission denied/)
+      await assert.rejects(db.query('SELECT award_titles FROM tournaments'), /permission denied/)
+      await assert.rejects(db.query('SELECT * FROM tournament_awards'), /permission denied/)
       await assert.rejects(db.exec("UPDATE tournaments SET name='坏数据'"), /permission denied/)
       await assert.rejects(db.exec('DELETE FROM tournament_awards'), /permission denied/)
       await assert.rejects(db.exec('TRUNCATE tournament_rating_links'), /permission denied/)

@@ -15,8 +15,6 @@ class EventPreviewTests(unittest.TestCase):
             target = Path(directory) / 'events.json'
             target.write_text('last complete catalog')
             def read(query, size=None):
-                if 'tournament_levels' in query:
-                    return []
                 raise ConnectionError('disconnected')
             with patch('event_store.PUBLIC', target), patch('event_store.snapshot_reader', return_value=nullcontext(read)):
                 with self.assertRaises(ConnectionError):
