@@ -26,6 +26,7 @@ test('one rating point can cover several events without inventing scores or mixi
   assert.equal(points[0].events.length, 2)
   assert.equal(points[0].events[1].awards.length, 0)
   assert.ok(!historyTooltip(points[0]).includes('暂无已收录获奖信息'))
+  assert.equal(playerAwards({ top7: ['2025年·测试赛·木枪'] }, catalog)[0].label, '七强')
   assert.equal(playerAwards({ top6: ['尚未整理的新赛事'] }, catalog)[0].event, null)
 })
 

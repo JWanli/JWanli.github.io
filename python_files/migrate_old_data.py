@@ -16,7 +16,7 @@ DEFAULT_ELO_FILE = SCRIPT_DIR / "asset" / "elo.txt"
 ANCHOR_DATE = date(2050, 1, 1)
 TABLES = ("players", "teams", "player_teams", "elo_history")
 HONORS = {"冠军": "champion", "亚军": "runner_up", "季军": "third_place",
-          "四强": "top4", "六强": "top6", "八强": "top8"}
+          "四强": "top4", "六强": "top6", "七强": "top7", "八强": "top8"}
 
 
 def get_supabase():
@@ -138,7 +138,7 @@ def normalize_player(item, row_number):
     if "升降" in item:
         payload["rank_change"] = normalize_rank_change(item["升降"])
     honors = {field: list(dict.fromkeys(clean(x) for x in clean(item[source]).splitlines() if clean(x)))
-              for source, field in HONORS.items() if source in item}
+              for source, field in HONORS.items() if source in item and (field != "top7" or clean(item[source]))}
     history = {}
     for point in clean(item.get("历史数据")).split(";"):
         if not point.strip():
@@ -369,10 +369,23 @@ def write_json(path, value):
 @contextmanager
 def local_import_lock():
     """Serialize local writers, including rank backfill, before taking a snapshot."""
-    import fcntl
     folder = SCRIPT_DIR / "asset"
     folder.mkdir(parents=True, exist_ok=True)
     with (folder / ".import.lock").open("a") as lock:
+        if os.name == "nt":
+            import msvcrt
+            lock.seek(0)
+            try:
+                msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+            except PermissionError as exc:
+                raise RuntimeError("本地已有导入任务正在执行，请等待完成后重新预览") from exc
+            try:
+                yield
+            finally:
+                lock.seek(0)
+                msvcrt.locking(lock.fileno(), msvcrt.LK_UNLCK, 1)
+            return
+        import fcntl
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError as exc:

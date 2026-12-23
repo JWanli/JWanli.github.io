@@ -180,7 +180,7 @@ python python_files/migrate_old_data.py --file python_files/asset/elo_20260822.t
 python -m unittest discover -s python_files -p 'test_*.py' -v
 ```
 
-`--snapshot` cannot be combined with `--apply`. Import and rank backfill share a local process lock on macOS/Linux. Writes remain sequential, not a cross-table transaction, with no database-level concurrency lock. Keep one writer across machines. Preflight conflicts prevent all writes; errors during application require a fresh preview to recover.
+`--snapshot` cannot be combined with `--apply`. Import and rank backfill share a local process lock on Windows/macOS/Linux. Writes remain sequential, not a cross-table transaction, with no database-level concurrency lock. Keep one writer across machines. Preflight conflicts prevent all writes; errors during application require a fresh preview to recover.
 
 Incremental import already updates `rank_change`. To update only that field, run `python python_files/backfill_rank_change.py --file ...`. It shares identity matching, preview, backups, and CLI options, never creates players, and no longer falls back to bulk name matching. `reset_import.py` is a separate destructive utility outside routine updates.
 
@@ -208,7 +208,7 @@ The router uses hash history (`#/...`), which keeps direct navigation and refres
 
 ## TODO
 
-P1 is implemented and included in the `main` release. Local TXT event labels and day offsets now map all 61 award labels into 54 editions, plus the documented Hong Kong invitational: 55 editions and 725 associations covering 724 historical points. Profiles show events and division awards in chart tooltips only. The compact competition timeline supports series and year filters, award tabs, and paginated partial participant lists (740 entries across 309 players, including participation established by a unique reviewed competition date). Configurable edition and division levels are ready for future grading rules; no actual levels are assigned yet. See the [date audit](docs/event-date-audit.md) and [maintenance guide](docs/event-data.md) (Chinese). Historical milestones beyond competitions remain future work; production still deploys from `main`.
+P1 is implemented and included in the `main` release. Local TXT event labels and day offsets now map all 69 award labels into 62 editions, plus the documented Hong Kong invitational: 63 editions and 800 associations covering 799 historical points. Profiles show events and division awards in chart tooltips only. The compact competition timeline supports series and year filters, award tabs, and paginated partial participant lists (823 entries across 314 players, including participation established by a unique reviewed competition date). Configurable edition and division levels are ready for future grading rules; no actual levels are assigned yet. See the [date audit](docs/event-date-audit.md) and [maintenance guide](docs/event-data.md) (Chinese). Historical milestones beyond competitions remain future work; production still deploys from `main`.
 
 <!-- TODO: Add the maintainer name and contact channel. -->
 <!-- TODO: Add contribution guidelines or link to CONTRIBUTING.md. -->

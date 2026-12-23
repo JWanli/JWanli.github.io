@@ -151,7 +151,7 @@ const eventStatus = ref('loading')
 const ratingPoints = computed(() => associateHistory(rawHistory.value, player.value?.id, achievements.value, eventCatalog.value))
 const awardGroups = computed(() => {
   const awards = playerAwards(achievements.value, eventCatalog.value)
-  const appearance = { champion: 'gold', runner_up: 'silver', third_place: 'bronze', top4: 'semi', top6: 'semi', top8: 'normal' }
+  const appearance = { champion: 'gold', runner_up: 'silver', third_place: 'bronze', top4: 'semi', top6: 'semi', top7: 'normal', top8: 'normal' }
   return Object.entries(AWARD_LABELS).map(([kind, label]) => ({ kind, label, appearance: appearance[kind], items: awards.filter(a => a.kind === kind) })).filter(group => group.items.length)
 })
 const reloadEvents = async () => {
@@ -182,17 +182,7 @@ const CHART_VIEW_RATIOS = {
 }
 
 // 判断是否有荣誉数据
-const hasAchievements = computed(() => {
-  if (!achievements.value) return false
-  // 增加 top6 (六强) 的判断
-  const { champion, runner_up, third_place, top4, top6, top8 } = achievements.value
-  return (champion?.length || 0) +
-         (runner_up?.length || 0) +
-         (third_place?.length || 0) +
-         (top4?.length || 0) +
-         (top6?.length || 0) +
-         (top8?.length || 0) > 0
-})
+const hasAchievements = computed(() => awardGroups.value.length > 0)
 
 // === 新增：等级颜色逻辑 ===
 const getLevelClass = (grade) => {

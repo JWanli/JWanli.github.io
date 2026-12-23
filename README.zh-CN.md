@@ -161,7 +161,7 @@ python python_files/migrate_old_data.py --file python_files/asset/elo_20260822.t
 python -m unittest discover -s python_files -p 'test_*.py' -v
 ```
 
-`--snapshot` 不能与 `--apply` 同用。导入和回填共用 macOS/Linux 本地进程锁，避免同时执行。当前实现是顺序写入，不是跨表事务，也没有数据库级并发锁；跨机器仍只能有一个写入者。遇到冲突会在写入前停止，执行中的错误则需重新预览恢复。
+`--snapshot` 不能与 `--apply` 同用。导入和回填共用 Windows/macOS/Linux 本地进程锁，避免同时执行。当前实现是顺序写入，不是跨表事务，也没有数据库级并发锁；跨机器仍只能有一个写入者。遇到冲突会在写入前停止，执行中的错误则需重新预览恢复。
 
 `rank_change` 已包含在增量导入中。若只需回填排名变化，可运行 `python python_files/backfill_rank_change.py --file ...`：它复用相同的身份匹配、预览、备份和执行参数，只修改 `rank_change`，不创建选手，也不再按姓名批量兜底更新。`reset_import.py` 是独立的清空工具，不属于日常增量更新流程。
 
@@ -189,7 +189,7 @@ Pull Request 自动运行 `.github/workflows/checks.yml`；推送 `main` 后，�
 
 ## TODO
 
-P1 已实现并纳入 `main` 发布版本：已核对本地 TXT 的赛事标签与历史天数，将全部 61 个荣誉赛事／组别归并为 54 届，另补入香港邀请赛，共 55 届；725 条关联覆盖 724 个历史点。选手页仅在曲线悬停／点按显示赛事与获奖，赛事页使用纵向时间轴，支持系列和年份筛选。见 [逐场核对表](docs/event-date-audit.md) 和 [维护说明](docs/event-data.md)。独立的历史大事件／活动仍待后续整理，生产站点继续由 `main` 发布。
+P1 已实现并纳入 `main` 发布版本：已核对本地 TXT 的赛事标签与历史天数，将全部 69 个荣誉赛事／组别归并为 62 届，另补入香港邀请赛，共 63 届，800 条关联覆盖 799 个历史点。选手页仅在曲线悬停／点按显示赛事与获奖，赛事页使用纵向时间轴，支持系列和年份筛选。见 [逐场核对表](docs/event-date-audit.md) 和 [维护说明](docs/event-data.md)。独立的历史大事件／活动仍待后续整理，生产站点继续由 `main` 发布。
 
 <!-- TODO: 补充维护者名称与联系方式。 -->
 <!-- TODO: 补充贡献说明，或链接至 CONTRIBUTING.md。 -->

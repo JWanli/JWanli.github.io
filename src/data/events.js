@@ -1,5 +1,5 @@
 export const AWARD_LABELS = Object.freeze({
-  champion: '冠军', runner_up: '亚军', third_place: '季军', top4: '四强', top6: '六强', top8: '八强'
+  champion: '冠军', runner_up: '亚军', third_place: '季军', top4: '四强', top6: '六强', top7: '七强', top8: '八强'
 })
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/

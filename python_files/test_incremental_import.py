@@ -237,6 +237,11 @@ class IncrementalTests(unittest.TestCase):
         plan = importer.build_plan(data, client.snapshot, mapping)
         self.assertTrue(plan["conflicts"])
 
+    def test_top_seven_is_a_distinct_award(self):
+        plan = importer.build_plan(source(七强="赛事乙"), empty_snapshot())
+        honors = plan["operations"][0]["values"]["achievements"]
+        self.assertEqual(honors["top7"], ["赛事乙"])
+
     def test_duplicate_database_identity_blocks(self):
         client = self.imported()
         duplicate = {**client.snapshot["players"][0], "id": 2}
