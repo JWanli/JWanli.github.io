@@ -121,6 +121,14 @@ def reconcile(raw, snapshot, decisions):
                 participant_evidence[link['playerId']].add(link['method'])
         for award in awards_by_event[event['id']]:
             participant_evidence[award['playerId']].add('award')
+        # Keep reviewed TXT update labels even after a later event replaces the label.
+        # A roster entry alone never establishes a rating date or score.
+        reviewed = event.get('updateLabelPlayerIds', [])
+        if len(set(reviewed)) != len(reviewed) or any(pid not in players_by_id for pid in reviewed):
+            raise ValueError(f"更新时间补录的选手重复或不存在：{event['title']}")
+        extra_ids = sorted(set(reviewed) - participant_evidence.keys())
+        for pid in extra_ids:
+            participant_evidence[pid].add('updateLabel')
         participants = [{'playerId': pid, 'name': players_by_id[pid]['name'],
                          'region': players_by_id[pid].get('region') or '',
                          'status': 'recorded',
@@ -138,15 +146,22 @@ def reconcile(raw, snapshot, decisions):
             'ratingDates': dates, 'dateBasis': 'record' if dates else 'pending',
             'awardTitles': event['awardTitles'], 'sources': sources, 'playerCount': len(members),
             'levelId': event.get('levelId'), 'divisionLevels': event.get('divisionLevels', {}),
+            **({'updateLabelPlayerIds': extra_ids} if extra_ids else {}),
             'participants': participants,
             'awards': sorted(awards_by_event[event['id']],
                              key=lambda a: (event['awardTitles'].index(a['title']), award_order[a['kind']], a['playerId'])),
         })
-    report = {'events': [{**event, 'evidence': evidence[event['id']],
+    roster = {e['id']: {p['playerId'] for p in e['participants']} for e in events}
+    missing_labels = []
+    for row, player in zip(raw['Rank'], matched_people):
+        event = by_label.get(row.get('更新时间', '').strip())
+        if event and player['id'] not in roster[event['id']]:
+            missing_labels.append({'playerId': player['id'], 'eventId': event['id']})
+    report = {'unlistedUpdateLabels': missing_labels, 'events': [{**event, 'evidence': evidence[event['id']],
                           'linkCount': sum(row['eventId'] == event['id'] for row in links)} for event in decisions['events']],
               'anomalies': anomalies, 'missingAwardHistory': missing_awards, 'unmatchedHistory': unmatched_points,
               'exchangeHistory': exchanges,
-              'summary': {'events': len(events), 'datedEvents': sum(bool(e['ratingDates']) for e in events),
+              'summary': {'unlistedUpdateLabels': len(missing_labels), 'events': len(events), 'datedEvents': sum(bool(e['ratingDates']) for e in events),
                           'ratingLinks': len(links), 'linkedHistoryPoints': len({r['historyId'] for r in links}),
                           'historyPoints': sum(len(p['history']) for p in people),
                           'awards': sum(len(e['awards']) for e in events),

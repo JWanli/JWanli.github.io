@@ -117,6 +117,19 @@ test('catalog rejects ambiguous aliases, duplicate links, unsafe sources and inv
   assert.equal(safeSourceUrl('https://user:password@example.org/'), null)
 })
 
+test('reviewed update labels supplement rosters without creating rating links', () => {
+  const raw = data()
+  raw.ratingLinks = []
+  const cup = raw.events[0]
+  cup.updateLabelPlayerIds = [2]
+  cup.participants = [{ playerId: 2, name: '乙', status: 'recorded', evidence: ['updateLabel'] }]
+  assert.equal(validateEventCatalog(raw).events[0].participants.length, 1)
+  for (const ids of [[], [2, 2], [3], ['2']]) {
+    cup.updateLabelPlayerIds = ids
+    assert.throws(() => validateEventCatalog(raw))
+  }
+})
+
 test('participant rosters accept unique reviewed date cohorts and reject ambiguous or missing evidence', () => {
   const raw = data(); raw.ratingLinks[0].method = 'cohort'
   raw.events[0].ratingDates = ['2025-05-02']

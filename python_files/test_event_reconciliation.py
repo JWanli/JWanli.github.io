@@ -21,6 +21,22 @@ def fixture():
 
 
 class EventReconciliationTests(unittest.TestCase):
+    def test_reviewed_update_label_only_adds_participation(self):
+        raw, snapshot, decisions = fixture()
+        raw['Rank'][1].update(历史数据='', 更新时间='2025年·测试赛')
+        snapshot['elo_history'].pop()
+        before, report = reconcile(raw, snapshot, decisions)
+        self.assertEqual(report['unlistedUpdateLabels'], [{'playerId': 2, 'eventId': 'cup'}])
+        decisions['events'][0]['updateLabelPlayerIds'] = [2]
+        catalog, report = reconcile(raw, snapshot, decisions)
+        self.assertEqual(report['unlistedUpdateLabels'], [])
+        self.assertEqual(before['ratingLinks'], catalog['ratingLinks'])
+        self.assertEqual(catalog['events'][0]['participants'][1]['evidence'], ['updateLabel'])
+        for invalid in ([2, 2], [999]):
+            decisions['events'][0]['updateLabelPlayerIds'] = invalid
+            with self.assertRaises(ValueError):
+                reconcile(raw, snapshot, decisions)
+
     def test_unique_day_cohort_includes_non_winners(self):
         catalog, report = reconcile(*fixture())
         self.assertEqual([x['playerId'] for x in catalog['ratingLinks']], [1, 2])

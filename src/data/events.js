@@ -98,6 +98,12 @@ export function validateEventCatalog(data) {
       add(link.playerId, link.method)
     }
     for (const award of event.awards || []) { add(award.playerId, 'award'); names.set(award.playerId, award.name) }
+    const extraIds = event.updateLabelPlayerIds ?? []
+    if (!Array.isArray(extraIds)) fail('更新时间补录名单格式不正确')
+    for (const id of extraIds) {
+      if (!positiveId(id) || expected.has(id)) fail('更新时间补录选手无效或重复')
+      add(id, 'updateLabel')
+    }
     for (const person of event.participants) {
       const evidence = expected.get(person.playerId)
       if (!positiveId(person.playerId) || !text(person.name) || !evidence || participantIds.has(person.playerId)) fail('参赛名单中的选手无效、重复或缺少依据')

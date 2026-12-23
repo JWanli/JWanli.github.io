@@ -10445,6 +10445,11 @@
       "playerCount": 6,
       "levelId": null,
       "divisionLevels": {},
+      "updateLabelPlayerIds": [
+        632,
+        636,
+        640
+      ],
       "participants": [
         {
           "playerId": 304,
@@ -10510,6 +10515,33 @@
           "evidence": [
             "award"
           ]
+        },
+        {
+          "playerId": 632,
+          "name": "邢淑晋",
+          "region": "天津",
+          "status": "recorded",
+          "evidence": [
+            "updateLabel"
+          ]
+        },
+        {
+          "playerId": 636,
+          "name": "邵洪深",
+          "region": "天津",
+          "status": "recorded",
+          "evidence": [
+            "updateLabel"
+          ]
+        },
+        {
+          "playerId": 640,
+          "name": "李伟伦",
+          "region": "北京",
+          "status": "recorded",
+          "evidence": [
+            "updateLabel"
+          ]
         }
       ],
       "awards": [
@@ -10555,6 +10587,15 @@
       "playerCount": 10,
       "levelId": null,
       "divisionLevels": {},
+      "updateLabelPlayerIds": [
+        630,
+        635,
+        639,
+        644,
+        647,
+        648,
+        651
+      ],
       "participants": [
         {
           "playerId": 306,
@@ -10648,6 +10689,69 @@
           "status": "recorded",
           "evidence": [
             "label"
+          ]
+        },
+        {
+          "playerId": 630,
+          "name": "王展鹏",
+          "region": "南京",
+          "status": "recorded",
+          "evidence": [
+            "updateLabel"
+          ]
+        },
+        {
+          "playerId": 635,
+          "name": "岳星阳",
+          "region": "南京",
+          "status": "recorded",
+          "evidence": [
+            "updateLabel"
+          ]
+        },
+        {
+          "playerId": 639,
+          "name": "邱睿辰",
+          "region": "南京",
+          "status": "recorded",
+          "evidence": [
+            "updateLabel"
+          ]
+        },
+        {
+          "playerId": 644,
+          "name": "阿斯恒",
+          "region": "巴彦卓尔",
+          "status": "recorded",
+          "evidence": [
+            "updateLabel"
+          ]
+        },
+        {
+          "playerId": 647,
+          "name": "张昊霖",
+          "region": "南京",
+          "status": "recorded",
+          "evidence": [
+            "updateLabel"
+          ]
+        },
+        {
+          "playerId": 648,
+          "name": "殷明宇",
+          "region": "杭州",
+          "status": "recorded",
+          "evidence": [
+            "updateLabel"
+          ]
+        },
+        {
+          "playerId": 651,
+          "name": "李恒睿",
+          "region": "高邮",
+          "status": "recorded",
+          "evidence": [
+            "updateLabel"
           ]
         }
       ],
@@ -10835,6 +10939,14 @@
       "playerCount": 18,
       "levelId": null,
       "divisionLevels": {},
+      "updateLabelPlayerIds": [
+        394,
+        629,
+        634,
+        638,
+        641,
+        642
+      ],
       "participants": [
         {
           "playerId": 304,
@@ -10940,6 +11052,15 @@
           ]
         },
         {
+          "playerId": 394,
+          "name": "周雨芃",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "updateLabel"
+          ]
+        },
+        {
           "playerId": 403,
           "name": "张宸赫",
           "region": "上海",
@@ -11000,6 +11121,51 @@
           "status": "recorded",
           "evidence": [
             "label"
+          ]
+        },
+        {
+          "playerId": 629,
+          "name": "赵可阳",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "updateLabel"
+          ]
+        },
+        {
+          "playerId": 634,
+          "name": "陈辰",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "updateLabel"
+          ]
+        },
+        {
+          "playerId": 638,
+          "name": "李志翔",
+          "region": "福州",
+          "status": "recorded",
+          "evidence": [
+            "updateLabel"
+          ]
+        },
+        {
+          "playerId": 641,
+          "name": "李泓江",
+          "region": "苏州",
+          "status": "recorded",
+          "evidence": [
+            "updateLabel"
+          ]
+        },
+        {
+          "playerId": 642,
+          "name": "张之辰",
+          "region": "上海",
+          "status": "recorded",
+          "evidence": [
+            "updateLabel"
           ]
         }
       ],
@@ -11127,6 +11293,11 @@
       "playerCount": 14,
       "levelId": null,
       "divisionLevels": {},
+      "updateLabelPlayerIds": [
+        633,
+        637,
+        643
+      ],
       "participants": [
         {
           "playerId": 325,
@@ -11260,6 +11431,33 @@
           "evidence": [
             "award",
             "label"
+          ]
+        },
+        {
+          "playerId": 633,
+          "name": "谢东良",
+          "region": "",
+          "status": "recorded",
+          "evidence": [
+            "updateLabel"
+          ]
+        },
+        {
+          "playerId": 637,
+          "name": "马浩",
+          "region": "",
+          "status": "recorded",
+          "evidence": [
+            "updateLabel"
+          ]
+        },
+        {
+          "playerId": 643,
+          "name": "伍孟军",
+          "region": "",
+          "status": "recorded",
+          "evidence": [
+            "updateLabel"
           ]
         }
       ],

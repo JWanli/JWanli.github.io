@@ -189,6 +189,21 @@ test('mobile taps display the tooltip and the vertical timeline fits both themes
   } finally { await context.close() }
 })
 
+test('听雪赛的两页名单收录全部 24 人，包括六位没有当天分数的选手', async ({ page }) => {
+  await page.goto('/#/events')
+  await page.getByLabel('搜索赛事').fill('听雪赛')
+  const card = page.getByRole('article')
+  await card.locator('.event-toggle').click()
+  await card.getByRole('tab', { name: /参赛名单/ }).click()
+  await expect(card.locator('.roster-summary')).toHaveText('已收录 24 人')
+  const links = card.locator('.roster-list a')
+  const names = await links.allTextContents()
+  await card.getByRole('button', { name: '下一页' }).click()
+  names.push(...await links.allTextContents())
+  expect(new Set(names).size).toBe(24)
+  expect(names).toEqual(expect.arrayContaining(['赵可阳', '周雨芃', '陈辰', '李志翔', '李泓江', '张之辰']))
+})
+
 test('participant pages accept dated records, deduplicate entrants and reset on event changes', async ({ page }) => {
   await profileFixture(page)
   await page.goto('/#/events')
