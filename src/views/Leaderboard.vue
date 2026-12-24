@@ -110,25 +110,17 @@
           align="center"
         >
           <template #default="scope">
-            <!-- 电脑/iPad端：进度条 -->
-            <div v-if="!isMobile" class="activity-cell">
-              <el-progress 
-                :percentage="scope.row.activity || 0" 
-                :color="getActivityColor(scope.row.activity)"
+            <div class="activity-cell" :style="activityStyle(scope.row.activity)">
+              <el-progress
+                v-if="!isMobile"
+                :percentage="scope.row.activity || 0"
+                color="var(--activity-bright)"
                 :stroke-width="6"
                 :show-text="false"
                 class="custom-progress"
               />
-              <span class="activity-num">{{ scope.row.activity || 0 }}%</span>
+              <span class="activity-value">{{ scope.row.activity || 0 }}{{ isMobile ? '' : '%' }}</span>
             </div>
-            <!-- 手机端：纯数字 -->
-            <span 
-              v-else 
-              style="font-size: 12px; font-weight: bold;" 
-              :style="{ color: getActivityColor(scope.row.activity) }"
-            >
-              {{ scope.row.activity || 0 }}
-            </span>
           </template>
         </el-table-column>
 
@@ -151,6 +143,7 @@
 import { ref, onMounted, onBeforeUnmount, computed, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
 import { fetchLeaderboardPage } from '../data/ratings.js'
+import { activityStyle } from '../activity.js'
 import { useLeaderboard } from '../composables/useLeaderboard.js'
 import { useWindowSize } from '@vueuse/core'
 
@@ -265,13 +258,6 @@ const getLevelClass = (grade) => {
   if (grade === 4) return 'level-l4'    
   if (grade === 5) return 'level-l5'
   return 'level-l5'
-}
-
-const getActivityColor = (val) => {
-  if (!val) return '#dcdfe6'
-  if (val >= 80) return '#67C23A'
-  if (val >= 50) return '#E6A23C'
-  return '#F56C6C'
 }
 
 onMounted(() => {
@@ -669,15 +655,17 @@ html.dark .table-frame {
 .activity-cell {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
 }
 .custom-progress {
-  width: 60px;
+  flex: 1;
+  min-width: 0;
 }
-.activity-num {
-  font-size: 12px;
-  color: var(--el-text-color-secondary);
-  font-family: monospace;
+.custom-progress + .activity-value {
+  width: 36px;
+  text-align: right;
 }
 
 /* === 🌙 夜间模式适配 (Dark Mode) === */

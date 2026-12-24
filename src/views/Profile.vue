@@ -30,7 +30,10 @@
             
             <div class="meta-row">
               <span class="meta-item"><AppIcon name="location" /> {{ player.region || '未知地区' }}</span>
-              <span class="meta-item"><AppIcon name="activity" /> 活跃度 {{ player.activity || 0 }}%</span>
+              <span class="meta-item">
+                <AppIcon name="activity" /> 活跃度
+                <span class="activity-value" :style="activityStyle(player.activity)">{{ player.activity || 0 }}%</span>
+              </span>
             </div>
 
             <div class="teams-row" v-if="teams.length > 0">
@@ -117,6 +120,7 @@
 import { ref, shallowRef, watch, onBeforeUnmount, computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { fetchPlayerProfile } from '../data/ratings.js'
+import { activityStyle } from '../activity.js'
 import { AWARD_LABELS, loadEventCatalog, associateHistory, playerAwards, historyTooltip, profileAchievements } from '../data/events.js'
 import AppIcon from '../components/AppIcon.vue'
 import { loadRatingChart } from '../router/loaders.js'

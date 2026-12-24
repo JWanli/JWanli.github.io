@@ -143,6 +143,8 @@ html.dark {
 .page-heading p { margin: 0; color: var(--el-text-color-secondary); font-size: 14px; line-height: 1.7; }
 .section-label { display: inline-flex; align-items: center; gap: 9px; }
 .section-label .app-icon { color: var(--el-color-primary); }
+.activity-value { color: var(--activity-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+html.dark .activity-value { color: var(--activity-bright); }
 .layout-container .el-card { border-radius: var(--panel-radius); box-shadow: none; }
 .empty-state { display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: center; padding: 44px 16px; color: var(--el-text-color-secondary); font-size: 14px; }
 .empty-state .app-icon { width: 32px; height: 32px; opacity: .7; }

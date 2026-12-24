@@ -62,6 +62,39 @@ test('home stays lightweight and exposes accurate footer links and theme control
   await expect(page).toHaveURL(/#\/info$/)
 })
 
+test('activity colors interpolate to 60% and match across layouts and profiles', async ({ page }) => {
+  const values = [0, 10, 20, 30, 40, 50, 60, 100]
+  const sample = values.map((activity, i) => ({ ...players[i], activity }))
+  await fixture(page, async (route, url) => {
+    if (!url.pathname.endsWith('/players')) return false
+    const id = url.searchParams.get('id')
+    await route.fulfill({ json: id ? sample.filter(p => id === 'eq.' + p.id) : sample })
+    return true
+  })
+  await page.goto('/#/rank')
+  const bars = page.locator('.activity-cell .el-progress-bar__inner')
+  const labels = page.locator('.activity-value')
+  await expect(bars).toHaveCount(values.length)
+  const colors = (locator, prop) => locator.evaluateAll((nodes, key) =>
+    nodes.map(node => getComputedStyle(node)[key]), prop)
+  const bright = await colors(bars, 'backgroundColor')
+  expect(bright).toEqual([
+    'rgb(251, 102, 102)', 'rgb(253, 124, 75)', 'rgb(255, 145, 48)', 'rgb(250, 175, 36)',
+    'rgb(245, 204, 23)', 'rgb(143, 194, 63)', 'rgb(41, 184, 102)', 'rgb(41, 184, 102)'
+  ])
+  const light = await colors(labels, 'color')
+  expect(light[0]).toBe('rgb(199, 45, 53)')
+  expect(light[6]).toBe(light[7])
+  await page.setViewportSize({ width: 375, height: 812 })
+  await expect(bars).toHaveCount(0)
+  expect(await colors(labels, 'color')).toEqual(light)
+  await page.getByRole('button', { name: '切换到深色模式' }).click()
+  await expect.poll(() => colors(labels, 'color')).toEqual(bright)
+  await page.locator('.main-name').nth(4).click()
+  await expect(page.locator('.meta-item .activity-value')).toHaveText('40%')
+  await expect(page.locator('.meta-item .activity-value')).toHaveCSS('color', bright[4])
+})
+
 test('returning from a profile reuses the recent leaderboard', async ({ page }) => {
   let rankingReads = 0
   await fixture(page, async (route, url) => {
