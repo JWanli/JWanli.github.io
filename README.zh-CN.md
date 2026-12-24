@@ -38,7 +38,7 @@
 │   ├── App.vue              # 公共布局、导航与主题切换
 │   ├── main.js              # 应用入口
 │   └── supabase.js          # Supabase 客户端配置
-├── data-source/            # 人工维护的赛事日期、别名与认证配置（不直接发布）
+├── data-source/            # 赛事核对档案与已复核的参赛补录名单
 ├── public/data/            # 生成的网页赛事资料；禁止手工修改
 ├── docs/                   # 数据核对与维护说明
 ├── python_files/
@@ -179,6 +179,22 @@ npm run test:e2e
 
 Pull Request 自动运行 `.github/workflows/checks.yml`；推送 `main` 后，部署工作流先运行相同检查，全部通过再部署。Python 测试不依赖密钥或 Supabase 环境。
 
+## 在 Supabase 维护赛事
+
+在 [Table Editor](https://supabase.com/dashboard/project/hvsmloywzdlvegjfvyss/editor) 维护三张赛事表。`tournaments` 每届一行，包含组别、等级和记分日期。`tournament_awards` 保存获奖，`tournament_rating_links` 保存历史关联。导出时将获奖和记分关联与 `data-source/event-decisions.json` 中的补录名单合并。详见[维护步骤与 TXT 更新](docs/event-data.md)。
+
+项目根目录的本地 `.env` 需配置 `SUPABASE_DB_URL`。激活装有维护依赖的 Python 环境后运行以下命令。
+
+```bash
+npm run preview:events -- --file python_files/asset/elo_20260822.txt
+npm run data:events
+npm run data:events -- --check
+```
+
+第一条只预览 TXT，第二条只更新本地网页快照，第三条只比对数据库和快照。上线仍需发布网页。
+
+收到新 TXT 时先登记新增的赛事、组别和记分日。使用上文的 `migrate_old_data.py` 时加 `--with-events`，可以在同一份计划中预览选手、分数、获奖和赛事关联。核对后保留该参数并加 `--apply` 执行。请先处理报告中的身份或名次冲突。
+
 ## 部署
 
 向 `main` 分支推送代码会触发 `.github/workflows/deploy.yml`。该工作流会使用 `npm ci` 安装依赖、构建 Vite 应用，并将 `dist/` 部署到 GitHub Pages。
@@ -189,7 +205,7 @@ Pull Request 自动运行 `.github/workflows/checks.yml`；推送 `main` 后，�
 
 ## TODO
 
-P1 已实现并纳入 `main` 发布版本：已核对本地 TXT 的赛事标签与历史天数，将全部 69 个荣誉赛事／组别归并为 62 届，另补入香港邀请赛，共 63 届，800 条关联覆盖 799 个历史点。选手页仅在曲线悬停／点按显示赛事与获奖，赛事页使用纵向时间轴，支持系列和年份筛选。见 [逐场核对表](docs/event-date-audit.md) 和 [维护说明](docs/event-data.md)。独立的历史大事件／活动仍待后续整理，生产站点继续由 `main` 发布。
+P1 已实现并纳入 `main` 发布版本：已核对本地 TXT 的赛事标签与历史天数，将全部 69 个荣誉赛事／组别归并为 62 届，另补入香港邀请赛，共 63 届，819 条关联覆盖 818 个历史点。选手页仅在曲线悬停／点按显示赛事与获奖，赛事页使用纵向时间轴，支持系列和年份筛选。见 [逐场核对表](docs/event-date-audit.md) 和 [维护说明](docs/event-data.md)。独立的历史大事件／活动仍待后续整理，生产站点继续由 `main` 发布。
 
 <!-- TODO: 补充维护者名称与联系方式。 -->
 <!-- TODO: 补充贡献说明，或链接至 CONTRIBUTING.md。 -->

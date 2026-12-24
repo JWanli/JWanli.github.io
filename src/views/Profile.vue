@@ -117,7 +117,7 @@
 import { ref, shallowRef, watch, onBeforeUnmount, computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { fetchPlayerProfile } from '../data/ratings.js'
-import { AWARD_LABELS, loadEventCatalog, associateHistory, playerAwards, historyTooltip } from '../data/events.js'
+import { AWARD_LABELS, loadEventCatalog, associateHistory, playerAwards, historyTooltip, profileAchievements } from '../data/events.js'
 import AppIcon from '../components/AppIcon.vue'
 import { loadRatingChart } from '../router/loaders.js'
 import { useWindowSize, useDark } from '@vueuse/core'
@@ -143,10 +143,10 @@ const historyCount = ref(0)
 let requestVersion = 0
 let requestController
 const teams = ref([]) // 存储团体列表
-const achievements = ref({}) // 存储荣誉对象
 const chartOption = ref({})
 const rawHistory = ref([])
 const eventCatalog = shallowRef(null)
+const achievements = computed(() => profileAchievements(player.value, eventCatalog.value))
 const eventStatus = ref('loading')
 const ratingPoints = computed(() => associateHistory(rawHistory.value, player.value?.id, achievements.value, eventCatalog.value))
 const awardGroups = computed(() => {
@@ -201,7 +201,6 @@ const fetchPlayerDetail = async () => {
   loading.value = true
   player.value = null
   teams.value = []
-  achievements.value = {}
   chartOption.value = {}
   rawHistory.value = []
   eventCatalog.value = null
@@ -219,7 +218,6 @@ const fetchPlayerDetail = async () => {
     }
     player.value = result.player
     teams.value = result.teams
-    achievements.value = result.player.achievements || {}
     historyCount.value = result.history.length
     rawHistory.value = result.history
     setupChart(result.history, result.globalDateRange)

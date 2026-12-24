@@ -15,6 +15,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 DEFAULT_ELO_FILE = SCRIPT_DIR / "asset" / "elo.txt"
 ANCHOR_DATE = date(2050, 1, 1)
 TABLES = ("players", "teams", "player_teams", "elo_history")
+EVENT_TABLES = ("tournaments", "tournament_awards", "tournament_rating_links")
 HONORS = {"冠军": "champion", "亚军": "runner_up", "季军": "third_place",
           "四强": "top4", "六强": "top6", "七强": "top7", "八强": "top8"}
 
@@ -183,9 +184,86 @@ def validate_snapshot(snapshot):
             raise ValueError(f"快照中 {table} 有重复 ID")
 
 
-def build_plan(data, snapshot, identity_map=None, rank_only=False):
+def plan_tournaments(snapshot, entries, add, conflicts):
+    """Only append to editions already reviewed in the table editor."""
+    by_title, by_date = {}, defaultdict(list)
+    awards, linked = defaultdict(set), defaultdict(set)
+    for event in snapshot["tournaments"]:
+        for title in event["award_titles"]:
+            if title in by_title:
+                raise ValueError(f"同一组别对应多场赛事，请核对：{title}")
+            by_title[title] = event["id"]
+        for day in event["rating_dates"]:
+            by_date[day].append(event)
+    for a in snapshot["tournament_awards"]:
+        awards[(a["player_id"], a["division_title"])].add(a["kind"])
+    # An exchange excludes every tournament. A competition only covers its own
+    # pair, so an interrupted import can still finish a second same-day event.
+    for link in snapshot["tournament_rating_links"]:
+        linked[link["history_id"]].add(link["tournament_id"])
+    for raw, row, player_id, history_ids in entries:
+        pid = None if isinstance(player_id, dict) else player_id
+        def block(reason):
+            conflicts.append({"row": row["row"], "name": row["payload"]["name"], "reason": reason})
+
+        for field, value in raw.items():
+            if field.endswith("强") and field not in HONORS and clean(value):
+                block(f"未支持的名次：{field}")
+        entered = set()
+        for kind, titles in row["honors"].items():
+            for title in titles:
+                if title not in by_title:
+                    block(f"请先在 tournaments 中登记赛事和组别：{title}")
+                    continue
+                previous = awards.get((pid, title), set())
+                if title in entered or (previous and kind not in previous):
+                    block(f"同一组别的名次冲突，保留原记录：{title}")
+                    continue
+                entered.add(title)
+                if not previous:
+                    add("tournament_awards", "insert", {"tournament_id": by_title[title],
+                        "division_title": title, "player_id": player_id, "kind": kind})
+
+        peak_days = [day for day, score in row["history"].items() if score == row["payload"].get("max_elo")]
+        latest = max(history_ids, default=None)
+        for day, history_id in history_ids.items():
+            existing = set() if isinstance(history_id, dict) else linked[history_id]
+            events = by_date.get(day, [])
+            if not events or None in existing:
+                continue
+            labels = set()
+            if day == latest:
+                labels.add(clean(raw.get("更新时间")))
+            if peak_days == [day]:
+                labels.add(clean(raw.get("峰值时间")))
+            matches = []
+            for event in events:
+                if event["id"] in existing:
+                    continue
+                if labels.intersection(event["txt_labels"]):
+                    method = "label"
+                elif any(t in entered or (pid, t) in awards for t in event["award_titles"]):
+                    method = "award"
+                elif len(events) == 1:
+                    method = "cohort"
+                else:
+                    continue
+                matches.append((event["id"], method))
+            if not matches and not existing:
+                block(f"{day} 同日多赛，缺少明确标签或获奖依据")
+            for tournament_id, method in matches:
+                add("tournament_rating_links", "insert", {"tournament_id": tournament_id,
+                    "history_id": history_id, "rating_date": day, "method": method,
+                    "source": {"label": "TXT 赛事标签" if method == "label" else
+                               "同日获奖记录" if method == "award" else "TXT 同日记分批次"}})
+
+
+def build_plan(data, snapshot, identity_map=None, rank_only=False, with_events=False):
     """Pure preflight: validate every row and identity before any write."""
     validate_snapshot(snapshot)
+    if with_events and (rank_only or any(not isinstance(snapshot.get(t), list) for t in EVENT_TABLES)):
+        raise ValueError("赛事增量导入需要包含三张赛事表的快照，不能用于排名回填")
+    event_entries = []
     overrides = identity_map or {}
     source = [normalize_player(item, i + 1) for i, item in enumerate(data["Rank"])]
     if rank_only and any("升降" not in item for item in data["Rank"]):
@@ -275,8 +353,10 @@ def build_plan(data, snapshot, identity_map=None, rank_only=False):
         # Preserve manual profile fields; merge honors and memberships.
         honors = dict(existing.get("achievements") or {})
         for field, values in row["honors"].items():
+            if not values and field not in honors:
+                continue
             honors[field] = list(dict.fromkeys((honors.get(field) or []) + values))
-        if row["honors"]:
+        if honors and row["honors"]:
             payload["achievements"] = honors
         payload["max_elo"] = max([existing.get("max_elo") or 0, payload.get("max_elo", 0),
                                   payload["current_elo"]] + list(row["history"].values()))
@@ -307,29 +387,48 @@ def build_plan(data, snapshot, identity_map=None, rank_only=False):
             if isinstance(player_id, dict) or isinstance(team_id, dict) or (pid, team_id) not in links:
                 add("player_teams", "insert", {"player_id": player_id, "team_id": team_id})
 
+        history_ids = {}
         for when, score in sorted(row["history"].items()):
             if imported[when]:
                 previous = imported[when][0]
+                history_ids[when] = previous["id"]
                 if previous["new_elo"] != score:
                     add("elo_history", "update", {"new_elo": score}, previous["id"])
             else:
+                history_ref = f"history:{row['row']}:{when}" if with_events else None
                 add("elo_history", "insert", {"player_id": player_id, "date": when,
-                                              "new_elo": score, "source": "import", "match_id": None})
+                                              "new_elo": score, "source": "import", "match_id": None}, ref=history_ref)
+                history_ids[when] = {"$ref": history_ref}
+        if with_events:
+            event_entries.append((data["Rank"][row["row"] - 1], row, player_id, history_ids))
+
+    if with_events:
+        plan_tournaments(snapshot, event_entries, add, conflicts)
 
     summary = {f"{table}.{action}": sum(op["table"] == table and op["action"] == action
                                         for op in operations)
                for table in TABLES for action in ("insert", "update")}
     summary.update(source_players=len(source), unchanged_players=unchanged, conflicts=len(conflicts))
+    if with_events:
+        for table in ("tournament_awards", "tournament_rating_links"):
+            summary[f"{table}.insert"] = sum(op["table"] == table for op in operations)
     return {"summary": summary, "conflicts": conflicts, "operations": operations}
 
 
-def read_snapshot(client, page_size=500):
+def read_snapshot(client, page_size=500, with_events=False):
     snapshot = {}
-    for table in TABLES:
+    for table in TABLES + (EVENT_TABLES if with_events else ()):
         rows, offset = [], 0
+        def fetch_page():
+            query = client.table(table).select("*")
+            if table == "tournament_awards":
+                query = query.order("division_title").order("player_id").order("kind")
+            else:
+                query = query.order("id")
+            return query.range(offset, offset + page_size - 1).execute()
+
         while True:
-            page = retry_on_failure(lambda: client.table(table).select("*").order("id")
-                                    .range(offset, offset + page_size - 1).execute()).data
+            page = retry_on_failure(fetch_page).data
             if not isinstance(page, list):
                 raise ValueError(f"无法读取 {table}")
             if not page:
@@ -403,6 +502,8 @@ def migrate(argv=None, rank_only=False):
     parser.add_argument("--identity-map", help="明确指定选手身份的 JSON 数组")
     parser.add_argument("--report", help="保存详细变更和冲突 JSON")
     parser.add_argument("--apply", action="store_true", help="保存备份后写入数据库；默认只预览")
+    if not rank_only:
+        parser.add_argument("--with-events", action="store_true", help="同时补录已登记赛事的获奖与历史关联")
     args = parser.parse_args(argv)
     if args.snapshot and args.apply:
         parser.error("--snapshot 只能预览；正式执行必须重新读取数据库")
@@ -414,9 +515,11 @@ def run_import(args, rank_only=False):
     client = None if args.snapshot else get_supabase()
     source_path = resolve_elo_file(args.file)
     data = load_elo_txt(source_path)
+    with_events = getattr(args, "with_events", False)
     snapshot = (json.loads(Path(args.snapshot).read_text(encoding="utf-8"))
-                if args.snapshot else read_snapshot(client))
-    plan = build_plan(data, snapshot, load_identity_map(args.identity_map), rank_only=rank_only)
+                if args.snapshot else read_snapshot(client, with_events=with_events))
+    plan = build_plan(data, snapshot, load_identity_map(args.identity_map),
+                      rank_only=rank_only, with_events=with_events)
     print(f"数据文件：{source_path}")
     print(json.dumps(plan["summary"], ensure_ascii=False, indent=2))
     if args.report:

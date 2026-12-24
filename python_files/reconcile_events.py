@@ -8,6 +8,34 @@ from pathlib import Path
 from migrate_old_data import ANCHOR_DATE, HONORS, identity, load_elo_txt, normalize_player
 
 
+def add_reviewed_participants(events, players_by_id, decisions):
+    """Retain reviewed TXT-only entrants until a score or award covers them."""
+    by_id = {event['id']: event for event in events}
+    seen = set()
+    for decision in decisions['events']:
+        reviewed = decision.get('updateLabelPlayerIds', [])
+        if not reviewed:
+            continue
+        key = decision['id']
+        if key not in by_id or key in seen:
+            raise ValueError(f'更新时间补录的赛事重复或不存在：{key}')
+        seen.add(key)
+        if (not isinstance(reviewed, list)
+                or any(type(pid) is not int or pid not in players_by_id for pid in reviewed)
+                or len(set(reviewed)) != len(reviewed)):
+            raise ValueError(f'更新时间补录的选手重复或不存在：{key}')
+        event = by_id[key]
+        roster = event['participants']
+        extra = sorted(set(reviewed) - {p['playerId'] for p in roster})
+        if extra:
+            event['updateLabelPlayerIds'] = extra
+            for pid in extra:
+                person = players_by_id[pid]
+                roster.append(dict(playerId=pid, name=person['name'], region=person.get('region') or '',
+                                   status='recorded', evidence=['updateLabel']))
+            roster.sort(key=lambda person: person['playerId'])
+
+
 def reconcile(raw, snapshot, decisions):
     people = [normalize_player(row, i + 1) for i, row in enumerate(raw['Rank'])]
     identities, histories = defaultdict(list), defaultdict(list)
@@ -121,14 +149,6 @@ def reconcile(raw, snapshot, decisions):
                 participant_evidence[link['playerId']].add(link['method'])
         for award in awards_by_event[event['id']]:
             participant_evidence[award['playerId']].add('award')
-        # Keep reviewed TXT update labels even after a later event replaces the label.
-        # A roster entry alone never establishes a rating date or score.
-        reviewed = event.get('updateLabelPlayerIds', [])
-        if len(set(reviewed)) != len(reviewed) or any(pid not in players_by_id for pid in reviewed):
-            raise ValueError(f"更新时间补录的选手重复或不存在：{event['title']}")
-        extra_ids = sorted(set(reviewed) - participant_evidence.keys())
-        for pid in extra_ids:
-            participant_evidence[pid].add('updateLabel')
         participants = [{'playerId': pid, 'name': players_by_id[pid]['name'],
                          'region': players_by_id[pid].get('region') or '',
                          'status': 'recorded',
@@ -146,11 +166,11 @@ def reconcile(raw, snapshot, decisions):
             'ratingDates': dates, 'dateBasis': 'record' if dates else 'pending',
             'awardTitles': event['awardTitles'], 'sources': sources, 'playerCount': len(members),
             'levelId': event.get('levelId'), 'divisionLevels': event.get('divisionLevels', {}),
-            **({'updateLabelPlayerIds': extra_ids} if extra_ids else {}),
             'participants': participants,
             'awards': sorted(awards_by_event[event['id']],
                              key=lambda a: (event['awardTitles'].index(a['title']), award_order[a['kind']], a['playerId'])),
         })
+    add_reviewed_participants(events, players_by_id, decisions)
     roster = {e['id']: {p['playerId'] for p in e['participants']} for e in events}
     missing_labels = []
     for row, player in zip(raw['Rank'], matched_people):

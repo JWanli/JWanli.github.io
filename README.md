@@ -38,7 +38,7 @@ An Elo-based rating and leaderboard website for traditional spear (大枪) compe
 │   ├── App.vue              # Shared layout, navigation, and theme switch
 │   ├── main.js              # Application entry point
 │   └── supabase.js          # Supabase client configuration
-├── data-source/            # Maintained event decisions; not served to browsers
+├── data-source/            # Event review archive and verified roster additions
 ├── public/data/            # Generated event catalog; do not edit manually
 ├── docs/                   # Data audits and maintenance guides
 ├── python_files/
@@ -198,6 +198,20 @@ Unit tests cover request races, retries, cache expiry, parallel profile queries,
 
 Pull requests run `.github/workflows/checks.yml`. The `main` deployment runs those checks before building and publishing Pages. Python tests require no credentials or Supabase environment.
 
+## Tournament maintenance
+
+In Supabase, edit editions, divisions, grades and rating dates in `tournaments`.
+The two related tables are `tournament_awards` and `tournament_rating_links`.
+The static export combines awards and rating links with reviewed roster additions in `data-source/event-decisions.json`.
+With the Python maintenance environment active and `SUPABASE_DB_URL` in the
+ignored root `.env`, run `npm run preview:events -- --file <path>` for a
+read-only TXT comparison. Register new editions first. Pass `--with-events`
+to `migrate_old_data.py` to include missing awards and associations in the
+incremental plan. Review it before adding `--apply`. Run `npm run data:events` to export, then
+`npm run data:events -- --check` to check the snapshot against the database.
+Review and publish the export via the normal Git workflow. See the
+[maintenance guide](docs/event-data.md) for the distinction from rating imports.
+
 ## Deployment
 
 Pushing to the `main` branch triggers `.github/workflows/deploy.yml`. The workflow installs dependencies with `npm ci`, builds the Vite app, and deploys `dist/` to GitHub Pages.
@@ -208,7 +222,7 @@ The router uses hash history (`#/...`), which keeps direct navigation and refres
 
 ## TODO
 
-P1 is implemented and included in the `main` release. Local TXT event labels and day offsets now map all 69 award labels into 62 editions, plus the documented Hong Kong invitational: 63 editions and 800 associations covering 799 historical points. Profiles show events and division awards in chart tooltips only. The compact competition timeline supports series and year filters, award tabs, and paginated partial participant lists (842 entries across 332 players, including participation established by a unique reviewed competition date). Configurable edition and division levels are ready for future grading rules; no actual levels are assigned yet. See the [date audit](docs/event-date-audit.md) and [maintenance guide](docs/event-data.md) (Chinese). Historical milestones beyond competitions remain future work; production still deploys from `main`.
+P1 is implemented and included in the `main` release. Local TXT event labels and day offsets now map all 69 award labels into 62 editions, plus the documented Hong Kong invitational: 63 editions and 819 associations covering 818 historical points. Profiles show events and division awards in chart tooltips only. The compact competition timeline supports series and year filters, award tabs, and paginated partial participant lists (842 entries across 332 players, including participation established by a unique reviewed competition date). Configurable edition and division levels are ready for future grading rules; no actual levels are assigned yet. See the [date audit](docs/event-date-audit.md) and [maintenance guide](docs/event-data.md) (Chinese). Historical milestones beyond competitions remain future work; production still deploys from `main`.
 
 <!-- TODO: Add the maintainer name and contact channel. -->
 <!-- TODO: Add contribution guidelines or link to CONTRIBUTING.md. -->
