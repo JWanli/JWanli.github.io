@@ -20,10 +20,10 @@
         @row-click="handleRowClick"
       >
         
-        <!-- 1. 排名：调小宽度 -->
-        <el-table-column type="index" label="排名" :width="isMobile ? 42 : 70" align="center">
+        <!-- 手机端为放大后的三位数排名保留整列宽度 -->
+        <el-table-column type="index" label="排名" :width="isMobile ? 46 : 70" align="center">
           <template #default="scope">
-            <div class="rank-badge" :class="getRankClass(scope.$index)">
+            <div class="rank-badge">
               {{ getDisplayRank(scope.$index) }}
             </div>
           </template>
@@ -48,7 +48,7 @@
         </el-table-column>
 
         <!-- 3. 选手：自适应 -->
-        <el-table-column min-width="90">
+        <el-table-column :min-width="isMobile ? 82 : 90">
           <template #header>
             <div class="player-header">选手</div>
           </template>
@@ -240,10 +240,6 @@ const goToProfile = (id) => {
   router.push(`/profile/${id}`)
 }
 
-const getRankClass = (index) => {
-  return 'rank-normal'
-}
-
 const getRankChangeClass = (val) => {
   if (val === '↑') return 'rank-change-up'
   if (val === '↓') return 'rank-change-down'
@@ -375,24 +371,12 @@ html.dark .table-frame {
   transition: color 0.3s;
 }
 .rank-badge {
-  width: 28px;
-  height: 28px;
-  line-height: 28px;
-  border-radius: 6px; 
-  margin: 0 auto;
-  font-weight: 800;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  line-height: 2;
   font-size: 14px;
-  color: #fff;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-}
-
-
-/* 普通排名 */
-.rank-normal {
-  background: transparent;
-  color: var(--el-text-color-secondary);
-  box-shadow: none;
   font-weight: 600;
+  color: var(--el-text-color-secondary);
 }
 :deep(.rank-change-col .cell) {
   padding-left: 0 !important;
@@ -576,17 +560,10 @@ html.dark .table-frame {
     margin-top: 0;
   }
 
-  /* 让手机端“选手”标题与正文更贴合，同时保留给名字的空间 */
-  :deep(.el-table__header-wrapper th:nth-child(3) .cell) {
-    padding-left: 8px !important;
-  }
-
-  .player-cell {
-    padding-left: 10px;
-  }
-
+  /* 用姓名列的留白补足排名列增加的 4px */
+  .player-cell,
   .player-header {
-    padding-left: 10px;
+    padding-left: 6px;
   }
   
   /* 强制固定行高，防止有无昵称出现高度差 */
@@ -612,11 +589,6 @@ html.dark .table-frame {
     padding-right: 2px !important;
   }
   
-  /* 优化：第一列和最后一列增加边距，防止贴边 */
-  :deep(.el-table__header-wrapper th:first-child .cell),
-  :deep(.el-table__body-wrapper td:first-child .cell) {
-    padding-left: 10px !important;
-  }
   :deep(.el-table__header-wrapper th:last-child .cell),
   :deep(.el-table__body-wrapper td:last-child .cell) {
     padding-right: 10px !important;

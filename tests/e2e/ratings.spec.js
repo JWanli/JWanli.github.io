@@ -135,6 +135,42 @@ test('ranking load failure can retry and scrolling loads each player once', asyn
   await expect(page.getByText('已加载全部')).toBeVisible()
 })
 
+test('three-digit mobile ranks stay on one line with enlarged text', async ({ page }) => {
+  const rows = Array.from({ length: 210 }, (_, i) => ({
+    ...players[0], id: i + 1, name: '选手' + (i + 1), rank_change: '+'
+  }))
+  await fixture(page, async (route, url) => {
+    if (!url.pathname.endsWith('/players')) return false
+    const offset = Number(url.searchParams.get('offset'))
+    const limit = Number(url.searchParams.get('limit'))
+    await route.fulfill({ json: rows.slice(offset, offset + limit) })
+    return true
+  })
+  await page.setViewportSize({ width: 430, height: 820 })
+  await page.goto('/#/rank')
+  const ranks = page.locator('.rank-badge')
+  for (let loaded = 0; loaded < rows.length; loaded += 60) {
+    if (loaded) await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+    await expect(ranks.nth(loaded)).toBeAttached()
+  }
+  await expect(ranks.nth(199)).toHaveText('200')
+  await expect(ranks.nth(204)).toHaveText('205')
+  // The DOM still says 200 when the final digit wraps below the clipped cell.
+  await page.addStyleTag({ content: '.rank-badge { font-size: 18px !important; letter-spacing: 0.5px }' })
+  for (const width of [430, 320]) {
+    await page.setViewportSize({ width, height: 820 })
+    await expect.poll(() => ranks.evaluateAll(nodes => nodes.flatMap(node => {
+      const range = document.createRange()
+      range.selectNodeContents(node)
+      const rect = range.getBoundingClientRect()
+      const cell = node.closest('.cell').getBoundingClientRect()
+      return range.getClientRects().length === 1 && rect.left >= cell.left && rect.right <= cell.right &&
+        rect.top >= cell.top && rect.bottom <= cell.bottom ? [] : [node.textContent]
+    }))).toEqual([])
+    await expect.poll(() => page.locator('.el-table__body').evaluate(table => table.offsetWidth)).toBeLessThanOrEqual(width)
+  }
+})
+
 test('rapid sorting never displays an earlier sort response', async ({ page }) => {
   await fixture(page, async (route, url) => {
     if (url.pathname.endsWith('/players') && url.searchParams.get('order')?.startsWith('current_elo')) {
