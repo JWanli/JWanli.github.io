@@ -9412,7 +9412,7 @@
           "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
       ],
-      "playerCount": 16,
+      "playerCount": 17,
       "levelId": null,
       "divisionLevels": {},
       "participants": [
@@ -9507,7 +9507,8 @@
           "region": "内蒙古",
           "status": "recorded",
           "evidence": [
-            "award"
+            "award",
+            "label"
           ]
         },
         {
@@ -10578,7 +10579,7 @@
           "label": "本地 TXT：赛事标签、历史天数及获奖记录交叉核对"
         }
       ],
-      "playerCount": 17,
+      "playerCount": 18,
       "levelId": null,
       "divisionLevels": {},
       "participants": [
@@ -10691,7 +10692,7 @@
           "region": "南京",
           "status": "recorded",
           "evidence": [
-            "updateLabel"
+            "label"
           ]
         },
         {
@@ -10774,9 +10775,6 @@
           "kind": "top4",
           "title": "2026年·长三角中国武道文化节大枪赛"
         }
-      ],
-      "updateLabelPlayerIds": [
-        635
       ]
     },
     {
@@ -15549,6 +15547,16 @@
       }
     },
     {
+      "eventId": "event-27aa161eaff7",
+      "playerId": 391,
+      "historyId": 1541,
+      "date": "2026-04-27",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签"
+      }
+    },
+    {
       "eventId": "event-d035c8032886",
       "playerId": 392,
       "historyId": 1058,
@@ -19646,6 +19654,16 @@
       "method": "label",
       "source": {
         "label": "TXT 赛事标签与历史天数对应"
+      }
+    },
+    {
+      "eventId": "event-76f6581fa8ad",
+      "playerId": 635,
+      "historyId": 1542,
+      "date": "2026-10-17",
+      "method": "label",
+      "source": {
+        "label": "TXT 赛事标签"
       }
     },
     {
