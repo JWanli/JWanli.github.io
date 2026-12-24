@@ -9032,8 +9032,8 @@
     {
       "id": "event-cad0d7489a27",
       "legacyIds": [],
-      "title": "2026年·台湾八极拳协会大枪技击赛",
-      "series": "台湾八极拳协会大枪技击赛",
+      "title": "2026年·台湾八极拳协会IDO大枪竞赛",
+      "series": "台湾IDO大枪赛",
       "date": "2026-05-17",
       "endDate": null,
       "ratingDates": [
@@ -9041,7 +9041,7 @@
       ],
       "dateBasis": "record",
       "awardTitles": [
-        "2026年·台湾八极拳协会大枪技击赛"
+        "2026年·台湾八极拳协会IDO大枪竞赛"
       ],
       "sources": [
         {
@@ -9224,25 +9224,25 @@
           "playerId": 312,
           "name": "郑翔元",
           "kind": "champion",
-          "title": "2026年·台湾八极拳协会大枪技击赛"
+          "title": "2026年·台湾八极拳协会IDO大枪竞赛"
         },
         {
           "playerId": 315,
           "name": "河原瑠我",
           "kind": "runner_up",
-          "title": "2026年·台湾八极拳协会大枪技击赛"
+          "title": "2026年·台湾八极拳协会IDO大枪竞赛"
         },
         {
           "playerId": 321,
           "name": "薛钧豪",
           "kind": "third_place",
-          "title": "2026年·台湾八极拳协会大枪技击赛"
+          "title": "2026年·台湾八极拳协会IDO大枪竞赛"
         },
         {
           "playerId": 387,
           "name": "陈允皓",
           "kind": "top4",
-          "title": "2026年·台湾八极拳协会大枪技击赛"
+          "title": "2026年·台湾八极拳协会IDO大枪竞赛"
         }
       ]
     },
