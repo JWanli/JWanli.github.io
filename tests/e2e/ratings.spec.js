@@ -6,9 +6,20 @@ const players = Array.from({ length: 125 }, (_, i) => ({
   bio: '测试简介', achievements: { champion: ['测试赛冠军'] }
 }))
 
+const profile = player => ({
+  ...player,
+  player_teams: [{ teams: { id: 1, name: '测试团体' } }],
+  history_total: [{ count: 3 }],
+  elo_history: [
+    { id: 1, date: '2024-01-01', new_elo: 500 },
+    { id: 2, date: '2025-01-01', new_elo: 700 },
+    { id: 3, date: '2026-01-01', new_elo: 900 }
+  ]
+})
+
 async function fixture(page, handler) {
   // Keep these synthetic player profiles independent of the production roster.
-  await page.route('**/data/events.json', route => route.fulfill({ json: {
+  await page.route('**/data/events.json*', route => route.fulfill({ json: {
     version: 1, awardSource: 'tournaments', ratingLinks: [],
     events: [{ id: 'test-cup', title: '测试赛', date: '2025', sources: [{ label: '测试' }],
       awardTitles: ['测试赛冠军'], awards: [{ playerId: 1, name: '选手1', title: '测试赛冠军', kind: 'champion' }] }]
@@ -20,7 +31,7 @@ async function fixture(page, handler) {
     if (url.pathname.endsWith('/players')) {
       if (url.searchParams.has('id')) {
         const id = Number(url.searchParams.get('id').replace('eq.', ''))
-        body = players.filter(row => row.id === id)
+        body = players.filter(row => row.id === id).map(profile)
       } else {
         const activitySort = url.searchParams.get('order')?.startsWith('activity')
         const ascending = url.searchParams.get('order')?.startsWith('activity.asc')
@@ -30,14 +41,6 @@ async function fixture(page, handler) {
         const offset = Number(url.searchParams.get('offset') || 0)
         body = sorted.slice(offset, offset + Number(url.searchParams.get('limit') || 60))
       }
-    } else if (url.pathname.endsWith('/player_teams')) {
-      body = [{ teams: { id: 1, name: '测试团体' } }]
-    } else if (url.pathname.endsWith('/elo_history')) {
-      body = url.searchParams.has('player_id')
-        ? (Number(url.searchParams.get('offset') || 0) === 0
-          ? [{ id: 1, date: '2024-01-01', new_elo: 500 }, { id: 2, date: '2025-01-01', new_elo: 700 }, { id: 3, date: '2026-01-01', new_elo: 900 }]
-          : [])
-        : [{ date: url.searchParams.get('order')?.includes('desc') ? '2026-08-22' : '2019-05-31' }]
     }
     await route.fulfill({ json: body })
   })
@@ -52,7 +55,7 @@ test('home stays lightweight and exposes accurate footer links and theme control
   await expect(page.getByRole('contentinfo')).toContainText('数据随已收录赛事更新')
   await expect(page.getByRole('link', { name: '项目源码', exact: true })).toHaveAttribute('href', 'https://github.com/JWanli/JWanli.github.io')
   await expect(page.getByRole('contentinfo')).not.toContainText('Powered by')
-  expect(requests.some(url => /rest\/v1|vendor-echarts|\/assets\/Profile-|\/assets\/Leaderboard-/.test(url))).toBe(false)
+  expect(requests.some(url => /rest\/v1|vendor-echarts|events\.json|\/assets\/Profile-|\/assets\/Leaderboard-/.test(url))).toBe(false)
   await page.getByRole('button', { name: '切换到深色模式' }).click()
   await expect(page.locator('html')).toHaveClass(/dark/)
   await page.getByRole('button', { name: '切换到浅色模式' }).click()
@@ -68,11 +71,11 @@ test('activity colors interpolate to 60% and match across layouts and profiles',
   await fixture(page, async (route, url) => {
     if (!url.pathname.endsWith('/players')) return false
     const id = url.searchParams.get('id')
-    await route.fulfill({ json: id ? sample.filter(p => id === 'eq.' + p.id) : sample })
+    await route.fulfill({ json: id ? sample.filter(p => id === 'eq.' + p.id).map(profile) : sample })
     return true
   })
   await page.goto('/#/rank')
-  const bars = page.locator('.activity-cell .el-progress-bar__inner')
+  const bars = page.locator('.activity-cell .activity-fill')
   const labels = page.locator('.activity-value')
   await expect(bars).toHaveCount(values.length)
   const colors = (locator, prop) => locator.evaluateAll((nodes, key) =>
@@ -163,11 +166,11 @@ test('three-digit mobile ranks stay on one line with enlarged text', async ({ pa
       const range = document.createRange()
       range.selectNodeContents(node)
       const rect = range.getBoundingClientRect()
-      const cell = node.closest('.cell').getBoundingClientRect()
+      const cell = node.closest('td').getBoundingClientRect()
       return range.getClientRects().length === 1 && rect.left >= cell.left && rect.right <= cell.right &&
         rect.top >= cell.top && rect.bottom <= cell.bottom ? [] : [node.textContent]
     }))).toEqual([])
-    await expect.poll(() => page.locator('.el-table__body').evaluate(table => table.offsetWidth)).toBeLessThanOrEqual(width)
+    await expect.poll(() => page.getByRole('table').evaluate(table => table.offsetWidth)).toBeLessThanOrEqual(width)
   }
 })
 
@@ -189,13 +192,13 @@ test('rapid sorting never displays an earlier sort response', async ({ page }) =
   await expect(page.locator('.main-name').nth(1)).toHaveText('选手101')
   await page.locator('th').filter({ hasText: '活跃' }).locator('.ascending').click()
   await expect(page.locator('.main-name').nth(1)).toHaveText('选手2')
-  await expect(page.locator('th').filter({ hasText: '分数' })).toHaveClass(/descending/)
+  await expect(page.locator('th').filter({ hasText: '分数' })).toHaveAttribute('aria-sort', 'descending')
 })
 
 test('profile failure retries, direct ID changes reload, and missing players are explicit', async ({ page }) => {
   let fail = true
   await fixture(page, async (route, url) => {
-    if (fail && url.pathname.endsWith('/elo_history')) {
+    if (fail && url.pathname.endsWith('/players') && url.searchParams.has('id')) {
       fail = false
       await route.fulfill({ status: 503, json: { message: 'Temporary error' } })
       return true
@@ -325,4 +328,53 @@ test('fixed formulas render without external scripts or fonts, including mobile 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   expect(external).toEqual([])
   await page.screenshot({ path: 'test-results/formulas-mobile-dark.png', fullPage: true })
+})
+
+test('a direct event visit preloads one catalog and shares it with profiles', async ({ page }) => {
+  const requests = []
+  page.on('request', request => requests.push(new URL(request.url())))
+  await fixture(page)
+  await page.goto('/#/events')
+  await expect(page.getByRole('article')).toHaveCount(1)
+  await expect(page.locator('.event-detail')).toHaveCount(0)
+  const catalogs = () => requests.filter(url => url.pathname.endsWith('/data/events.json'))
+  const queries = () => requests.filter(url => url.pathname.includes('/rest/v1/'))
+  expect(queries()).toHaveLength(0)
+  expect(catalogs()).toHaveLength(1)
+  expect(catalogs()[0].searchParams.get('v')).toMatch(/^[a-f0-9]{12}$/)
+  await page.getByRole('article').getByRole('button').click()
+  await page.getByRole('link', { name: '选手1', exact: true }).click()
+  await expect(page.locator('.name')).toHaveText('选手1')
+  await expect(page.locator('.team-tag')).toHaveText('测试团体')
+  await expect(page.locator('.chart canvas')).toBeVisible()
+  expect(catalogs()).toHaveLength(1)
+  expect(queries().map(url => url.pathname)).toEqual(['/rest/v1/players'])
+})
+
+test('in-app navigation starts the catalog before the view and never on hover', async ({ page }) => {
+  const calls = []
+  page.on('request', request => {
+    if (request.url().includes('data/events.json')) calls.push(request.url())
+  })
+  await fixture(page)
+  let release
+  const hold = new Promise(done => { release = done })
+  await page.route('**/assets/Events-*.js', async route => {
+    await hold
+    await route.continue()
+  })
+  await page.goto('/')
+  const link = page.getByRole('navigation', { name: '主导航' }).getByRole('link', { name: '赛事' })
+  await link.hover()
+  await page.waitForTimeout(160)
+  expect(calls).toHaveLength(0)
+  try {
+    await link.click()
+    await expect.poll(() => calls.length).toBe(1)
+    await expect(page.locator('.event-title')).toHaveCount(0)
+  } finally {
+    release()
+  }
+  await expect(page.locator('.event-title')).toHaveCount(1)
+  expect(calls).toHaveLength(1)
 })

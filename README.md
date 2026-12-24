@@ -97,12 +97,19 @@ The tracked `.env.production` contains only public browser settings, preserving 
 
 See [database maintenance](supabase/README.md) for observed table fields, read-only audits, additive constraints, and permission verification. The constraints and public read permissions were applied and verified on 2026-12-02 with all existing records preserved. A secret Data API key cannot substitute for the `SUPABASE_DB_URL` needed for SQL access.
 
-The browser uses the PostgREST query client, without the unused auth, storage,
-and realtime clients. Independent profile queries run in parallel. Successful
-ranking pages, profiles, and chart date bounds are cached in memory for 60 seconds
-(at most 40 entries); failures and canceled requests are not cached. Reloading
-the page clears this cache. The homepage uses native navigation and loads table
-and chart components only on the routes that need them.
+### Browser reads and caching
+
+The home page ships with the entry module. The native leaderboard reads 60 players
+at a time in the selected order. A profile uses one PostgREST query for the player,
+teams, ordered scores and history count. It fetches additional history pages only
+when the server caps the embedded rows. Successful ranking pages and profiles share
+a 60-second in-memory cache with up to 40 entries. Reloading clears it.
+
+The timeline and player profiles share the [published event catalog](docs/event-data.md).
+The first visit starts the versioned JSON request alongside the page code. Edits to
+event tables become visible after a fresh export and deployment. Event and exchange
+dates supply chart padding. Each player's full score history remains visible even
+when the catalog is unavailable or their latest score falls outside its range.
 
 The profile loads the chart independently from player data, so a slow chart
 download does not block details or honors. Hovering or focusing an internal link
@@ -194,7 +201,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Unit tests cover request races, retries, cache expiry, parallel profile queries, complete history pagination, and public configuration. SQL tests use embedded PostgreSQL to verify constraints, rollback, and role permissions. Browser tests build production assets and check lightweight homepage loading, theme controls, footer links, cached navigation, sorting, scrolling, failures, profile routes, and mobile chart zoom with mocked endpoints. Tests never mutate the live database.
+Unit tests cover request races, retries, cache expiry, embedded profile queries, complete history pagination, and public configuration. SQL tests use embedded PostgreSQL to verify constraints, rollback, and role permissions. Browser tests build production assets and check lightweight homepage loading, theme controls, footer links, cached navigation, sorting, scrolling, failures, profile routes, and mobile chart zoom with mocked endpoints. Tests never mutate the live database.
 
 Pull requests run `.github/workflows/checks.yml`. The `main` deployment runs those checks before building and publishing Pages. Python tests require no credentials or Supabase environment.
 

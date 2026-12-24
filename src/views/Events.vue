@@ -37,7 +37,7 @@
               <div class="date-column"><time :datetime="event.date">{{ shortDate(event) }}</time></div>
               <article class="event-card" :class="{ expanded: expandedEventId === event.id }">
                 <h3>
-                  <button type="button" class="event-toggle" :aria-expanded="expandedEventId === event.id" :aria-controls="`details-${event.id}`" :aria-label="`${expandedEventId === event.id ? '收起' : '展开'}${event.title}的详情`" @click="toggleEvent(event.id)">
+                  <button type="button" class="event-toggle" :aria-expanded="expandedEventId === event.id" :aria-controls="expandedEventId === event.id ? `details-${event.id}` : undefined" :aria-label="`${expandedEventId === event.id ? '收起' : '展开'}${event.title}的详情`" @click="toggleEvent(event.id)">
                     <span class="event-label">
                       <span class="event-title">{{ event.title.replace(/^\d{4}年·/, '') }}<span v-for="badge in eventLevelBadges(event, catalog)" :key="badge.key" class="level-badge" :class="`tone-${badge.tone}`">{{ badge.text }}</span></span>
                       <span class="event-meta"><span>{{ awardeeCount(event) ? `${awardeeCount(event)} 位获奖选手` : '获奖资料待补充' }}</span><span v-if="divisions(event).length" class="division-label">{{ divisions(event).join(' / ') }}</span></span>
@@ -45,7 +45,7 @@
                     <AppIcon name="chevron" class="chevron" />
                   </button>
                 </h3>
-                <div v-show="expandedEventId === event.id" :id="`details-${event.id}`" class="event-detail">
+                <div v-if="expandedEventId === event.id" :id="`details-${event.id}`" class="event-detail">
                   <div class="detail-heading">
                     <div class="detail-tabs" role="tablist" aria-label="赛事详情" @keydown="onDetailTabKey($event, event.id)">
                       <button :id="`awards-tab-${event.id}`" type="button" role="tab" :aria-selected="detailTab === 'awards'" :aria-controls="`awards-panel-${event.id}`" :tabindex="detailTab === 'awards' ? 0 : -1" @click="detailTab = 'awards'">获奖记录</button>
@@ -70,7 +70,7 @@
                   <p v-else class="awards-empty">获奖资料待补充</p>
                   </div>
                   <div v-show="detailTab === 'participants'" :id="`participants-panel-${event.id}`" role="tabpanel" :aria-labelledby="`participants-tab-${event.id}`">
-                    <EventParticipants v-if="expandedEventId === event.id && detailTab === 'participants'" :participants="event.participants || []" />
+                    <EventParticipants v-if="detailTab === 'participants'" :participants="event.participants || []" />
                   </div>
                 </div>
               </article>

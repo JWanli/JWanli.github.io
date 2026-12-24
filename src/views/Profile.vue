@@ -167,6 +167,14 @@ const reloadEvents = async () => {
     if (version === requestVersion) {
       eventCatalog.value = catalog
       eventStatus.value = 'ready'
+      // Details and the chart do not wait for the static catalog.
+      if (catalog.dateRange && rawHistory.value.length) {
+        const range = getChartViewRange(rawHistory.value, catalog.dateRange)
+        if (range) chartOption.value = {
+          ...chartOption.value,
+          xAxis: { ...chartOption.value.xAxis, min: range.xMin, max: range.xMax }
+        }
+      }
     }
   } catch {
     if (version === requestVersion && !signal?.aborted) eventStatus.value = 'error'
@@ -209,12 +217,13 @@ const fetchPlayerDetail = async () => {
   rawHistory.value = []
   eventCatalog.value = null
   void reloadEvents()
-  void loadChart()
   historyCount.value = 0
   loadError.value = ''
   notFound.value = false
   try {
-    const result = await fetchPlayerProfile(route.params.id, requestController.signal)
+    const profile = fetchPlayerProfile(route.params.id, requestController.signal)
+    void loadChart()
+    const result = await profile
     if (version !== requestVersion) return
     if (!result) {
       notFound.value = true
@@ -224,7 +233,7 @@ const fetchPlayerDetail = async () => {
     teams.value = result.teams
     historyCount.value = result.history.length
     rawHistory.value = result.history
-    setupChart(result.history, result.globalDateRange)
+    setupChart(result.history, eventCatalog.value?.dateRange)
     applyChartTheme()
   } catch {
     if (version === requestVersion) loadError.value = '选手资料加载失败，请检查网络后重试。'
@@ -263,8 +272,8 @@ const getChartViewRange = (historyPoints, globalDateRange) => {
   const globalMaxTime = globalDateRange
     ? new Date(globalDateRange[1]).getTime()
     : dataMaxTime
-  const fullMinTime = Number.isFinite(globalMinTime) ? globalMinTime : dataMinTime
-  const fullMaxTime = Number.isFinite(globalMaxTime) ? globalMaxTime : dataMaxTime
+  const fullMinTime = Math.min(globalMinTime, dataMinTime)
+  const fullMaxTime = Math.max(globalMaxTime, dataMaxTime)
 
   const dataMinElo = Math.min(...eloValues)
   const dataMaxElo = Math.max(...eloValues)

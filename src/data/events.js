@@ -1,3 +1,5 @@
+import { catalogUrl, requestCatalog } from './catalogRequest.js'
+
 export const AWARD_LABELS = Object.freeze({
   champion: '冠军', runner_up: '亚军', third_place: '季军', top4: '四强', top6: '六强', top7: '七强', top8: '八强'
 })
@@ -74,7 +76,12 @@ export function validateEventCatalog(data) {
       byId.set(id, event)
     }
   }
-  const seen = new Set()
+  const seen = new Set(), linksByEvent = new Map()
+  let firstDate, lastDate
+  const includeDate = date => {
+    if (!firstDate || date < firstDate) firstDate = date
+    if (!lastDate || date > lastDate) lastDate = date
+  }
   for (const link of data.ratingLinks) {
     if (!byId.has(link.eventId) || !positiveId(link.playerId) || !positiveId(link.historyId) || !DAY.test(link.date) || !validDate(link.date) || !validSource(link.source)) fail('等级分关联缺少有效的赛事、选手、记录、日期或来源')
     if (byId.get(link.eventId).ratingDates && !byId.get(link.eventId).ratingDates.includes(link.date)) fail('关联日期不属于赛事记录日期')
@@ -83,6 +90,10 @@ export function validateEventCatalog(data) {
     seen.add(key)
     if (!linksByPlayer.has(link.playerId)) linksByPlayer.set(link.playerId, [])
     linksByPlayer.get(link.playerId).push(link)
+    const eventId = byId.get(link.eventId).id
+    if (!linksByEvent.has(eventId)) linksByEvent.set(eventId, [])
+    linksByEvent.get(eventId).push(link)
+    includeDate(link.date)
   }
   if (data.exchangeRatings !== undefined && !Array.isArray(data.exchangeRatings)) fail('交流记分格式不正确')
   const exchangeIds = new Set(), competitionIds = new Set(data.ratingLinks.map(link => link.historyId))
@@ -92,13 +103,14 @@ export function validateEventCatalog(data) {
     exchangeIds.add(row.historyId)
     if (!exchangesByPlayer.has(row.playerId)) exchangesByPlayer.set(row.playerId, [])
     exchangesByPlayer.get(row.playerId).push(row)
+    includeDate(row.date)
   }
   for (const event of data.events) {
     if (event.participants === undefined) continue
     if (!Array.isArray(event.participants)) fail('参赛名单格式不正确')
     const expected = new Map(), names = new Map(), participantIds = new Set()
     const add = (id, evidence) => { if (!expected.has(id)) expected.set(id, new Set()); expected.get(id).add(evidence) }
-    for (const link of data.ratingLinks.filter(link => byId.get(link.eventId).id === event.id)) {
+    for (const link of linksByEvent.get(event.id) || []) {
       if (!['label', 'award', 'cohort'].includes(link.method)) fail('参赛名单对应的历史关联缺少依据')
       if (link.method === 'cohort' && (!event.ratingDates?.includes(link.date) || eventsByRatingDate.get(link.date)?.size !== 1)) fail('同日批次只能确认日期已核对且唯一对应的赛事')
       add(link.playerId, link.method)
@@ -121,7 +133,8 @@ export function validateEventCatalog(data) {
     }
     if (participantIds.size !== expected.size) fail('参赛名单遗漏已有记录中的选手')
   }
-  return { ...data, byId, byAwardTitle, linksByPlayer, exchangesByPlayer, levelById, awardsByPlayer }
+  const dateRange = firstDate ? [firstDate, lastDate] : null
+  return { ...data, dateRange, byId, byAwardTitle, linksByPlayer, exchangesByPlayer, levelById, awardsByPlayer }
 }
 
 export function profileAchievements(player, catalog) {
@@ -214,17 +227,22 @@ export function historyTooltip(point, status = 'ready') {
 }
 
 export function createEventRepository(fetcher = globalThis.fetch) {
-  let cached
+  let cached, pending
+  async function read() {
+    const response = await fetcher(catalogUrl)
+    if (!response.ok) throw new Error('赛事资料加载失败')
+    return validateEventCatalog(await response.json())
+  }
   return async function load(signal) {
     signal?.throwIfAborted()
     if (cached) return cached
-    const response = await fetcher(`${import.meta.env?.BASE_URL || '/'}data/events.json`, { signal })
-    if (!response.ok) throw new Error('赛事资料加载失败')
-    const data = validateEventCatalog(await response.json())
+    // Switching profiles cancels the consumer, not the shared download.
+    pending ??= read().finally(() => { pending = undefined })
+    const data = await pending
     signal?.throwIfAborted()
     cached = data
     return data
   }
 }
 
-export const loadEventCatalog = createEventRepository()
+export const loadEventCatalog = createEventRepository(requestCatalog)

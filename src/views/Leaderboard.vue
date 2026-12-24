@@ -6,133 +6,71 @@
     </div>
 
     <div class="table-frame">
-      <el-table 
-        ref="rankingTable"
-        :empty-text="loading ? '正在加载排名…' : loadError ? '暂时无法获取排名' : '暂无排名数据'"
-        :data="tableData" 
-        style="width: 100%" 
-        stripe
-        :size="isMobile ? 'small' : 'default'"
-        :default-sort="{ prop: 'current_elo', order: 'descending' }"
-        class="custom-table"
-        :row-class-name="getRowClassName"
-        @sort-change="handleSortChange"
-        @row-click="handleRowClick"
-      >
-        
-        <!-- 手机端为放大后的三位数排名保留整列宽度 -->
-        <el-table-column type="index" label="排名" :width="isMobile ? 46 : 70" align="center">
-          <template #default="scope">
-            <div class="rank-badge">
-              {{ getDisplayRank(scope.$index) }}
-            </div>
-          </template>
-        </el-table-column>
-
-        <!-- 2. 升降：图标调小，列宽微调 -->
-        <el-table-column
-          label=""
-          :width="isMobile ? 20 : 30"
-          align="center"
-          class-name="rank-change-col"
-        >
-          <template #default="scope">
-            <span
-              v-if="scope.row.rank_change === '+' || (showRankChange && scope.row.rank_change)"
-              class="rank-change"
-              :class="getRankChangeClass(scope.row.rank_change)"
-            >
-              {{ scope.row.rank_change }}
-            </span>
-          </template>
-        </el-table-column>
-
-        <!-- 3. 选手：自适应 -->
-        <el-table-column :min-width="isMobile ? 82 : 90">
-          <template #header>
-            <div class="player-header">选手</div>
-          </template>
-          <template #default="scope">
-            <div class="player-cell">
-              <div class="name-info">
-                <RouterLink class="main-name" :to="`/profile/${scope.row.id}`" @click.stop>{{ scope.row.name }}</RouterLink>
-                <span v-if="scope.row.nick_name && scope.row.nick_name !== scope.row.name" class="sub-name">
-                  {{ scope.row.nick_name }}
+      <table class="ranking" aria-label="综合排行榜" :aria-busy="loadingMore">
+        <colgroup>
+          <col class="position-col" />
+          <col class="change-col" />
+          <col />
+          <col class="level-col" />
+          <col class="region-col" />
+          <col class="score-col" />
+          <col class="activity-col" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">排名</th>
+            <th scope="col" aria-label="升降"></th>
+            <th scope="col" class="player-column">选手</th>
+            <th scope="col" aria-label="等级"></th>
+            <th scope="col">地区</th>
+            <th v-for="column in sortColumns" :key="column.prop" scope="col"
+                :aria-sort="sortProp === column.prop ? sortOrder : 'none'">
+              <button type="button" class="sort" @click="sortBy(column.prop)">
+                {{ column.label }}
+                <span class="arrows" aria-hidden="true">
+                  <span class="ascending" @click.stop="sortBy(column.prop, 'ascending')"></span>
+                  <span class="descending" @click.stop="sortBy(column.prop, 'descending')"></span>
                 </span>
+              </button>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="(row, index) in tableData" :key="row.id" @click="goToProfile(row.id)">
+            <td><div class="rank-badge">{{ index + 1 }}</div></td>
+            <td>
+              <span v-if="row.rank_change === '+' || (showRankChange && row.rank_change)"
+                    class="rank-change" :class="rankChangeClasses[row.rank_change]">{{ row.rank_change }}</span>
+            </td>
+            <td class="player-column">
+              <div class="name-info">
+                <RouterLink class="main-name" :to="`/profile/${row.id}`" @click.stop>{{ row.name }}</RouterLink>
+                <span v-if="row.nick_name && row.nick_name !== row.name" class="sub-name">{{ row.nick_name }}</span>
               </div>
-            </div>
-          </template>
-        </el-table-column>
-
-        <!-- 4. 等级：PC端宽度缩小到 70 (原100) -->
-        <el-table-column label="" :width="isMobile ? 26 : 70" align="center">
-          <template #default="scope">
-            <div 
-              v-if="scope.row.grade > 0"
-              class="level-box" 
-              :class="getLevelClass(scope.row.grade)"
-            >
-              {{ scope.row.grade }}
-            </div>
-          </template>
-        </el-table-column>
-
-        <!-- 5. 地区：微调宽度 -->
-        <el-table-column prop="region" label="地区" :width="isMobile ? 42 : 100" align="center" show-overflow-tooltip>
-          <template #default="scope">
-            <span class="region-text" :style="{ fontSize: isMobile ? '12px' : '15px' }">
-              {{ scope.row.region || '-' }}
-            </span>
-          </template>
-        </el-table-column>
-
-        <!-- 6. 分数：微调宽度 -->
-        <el-table-column 
-          prop="current_elo" 
-          label="分数" 
-          :width="isMobile ? 48 : 100" 
-          sortable="custom" 
-          :sort-orders="['descending', 'ascending', null]"
-          align="center"
-        >
-          <template #default="scope">
-            <span class="elo-text">{{ scope.row.current_elo }}</span>
-          </template>
-        </el-table-column>
-
-        <!-- 7. 活跃度：加宽一点点防止表头换行 -->
-        <el-table-column 
-          prop="activity" 
-          label="活跃" 
-          :width="isMobile ? 56 : 120" 
-          sortable="custom" 
-          :sort-orders="['descending', 'ascending', null]"
-          align="center"
-        >
-          <template #default="scope">
-            <div class="activity-cell" :style="activityStyle(scope.row.activity)">
-              <el-progress
-                v-if="!isMobile"
-                :percentage="scope.row.activity || 0"
-                color="var(--activity-bright)"
-                :stroke-width="6"
-                :show-text="false"
-                class="custom-progress"
-              />
-              <span class="activity-value">{{ scope.row.activity || 0 }}{{ isMobile ? '' : '%' }}</span>
-            </div>
-          </template>
-        </el-table-column>
-
-      </el-table>
+            </td>
+            <td><span v-if="row.grade > 0" class="level-box" :class="getLevelClass(row.grade)">{{ row.grade }}</span></td>
+            <td><span class="region-text" :title="row.region">{{ row.region || '-' }}</span></td>
+            <td><span class="elo-text">{{ row.current_elo }}</span></td>
+            <td>
+              <div class="activity-cell" :style="activityStyle(row.activity)">
+                <span v-if="!isMobile" class="activity-track" aria-hidden="true">
+                  <span class="activity-fill" :style="{ width: (row.activity || 0) + '%' }"></span>
+                </span>
+                <span class="activity-value">{{ row.activity || 0 }}{{ isMobile ? '' : '%' }}</span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
 
       <div v-if="loadError" class="load-error" role="alert">
         <p>{{ loadError }}</p>
-        <el-button type="primary" plain :loading="loadingMore" @click="retryLoad">重试加载</el-button>
+        <button type="button" :disabled="loadingMore" @click="retryLoad">重试加载</button>
       </div>
-      <div class="load-more" :class="{ done: !hasMore && tableData.length }">
-        <span v-if="loadingMore">加载中…</span>
-        <span v-else-if="!hasMore && tableData.length">已加载全部</span>
+      <div class="load-more" role="status">
+        <span v-if="loading">正在加载排名…</span>
+        <span v-else-if="loadingMore">加载中…</span>
+        <span v-else-if="!hasMore">{{ tableData.length ? '已加载全部' : '暂无排名数据' }}</span>
       </div>
       <div ref="sentinel" class="sentinel" aria-hidden="true"></div>
     </div>
@@ -148,7 +86,6 @@ import { useLeaderboard } from '../composables/useLeaderboard.js'
 import { useWindowSize } from '@vueuse/core'
 
 const router = useRouter()
-const rankingTable = ref(null)
 const pager = useLeaderboard(fetchLeaderboardPage)
 const { rows: tableData, loading, loadingMore, hasMore, error: loadError } = pager
 
@@ -163,33 +100,25 @@ const sortOrder = ref('descending')
 
 const { width } = useWindowSize()
 
-// === 核心修改逻辑 ===
-// 1. isMobile: 严格限制在 < 768px (手机)，这样 iPad 会进入桌面排版
-const isMobile = computed(() => width.value < 768) 
-
+const isMobile = computed(() => width.value < 768)
 const showRankChange = computed(() => sortProp.value === 'current_elo' && sortOrder.value === 'descending')
+const sortColumns = [
+  { prop: 'current_elo', label: '分数' },
+  { prop: 'activity', label: '活跃' }
+]
 
-// 处理表格排序
-const handleSortChange = ({ prop, order }) => {
-  // 点击第三次清空排序时，回到默认：按 Elo 降序
-  if (!order) {
-    if (rankingTable.value) {
-      rankingTable.value.sort('current_elo', 'descending')
-      return
-    }
-    sortProp.value = 'current_elo'
-    sortOrder.value = 'descending'
-  } else {
-    sortProp.value = prop
-    sortOrder.value = order
+// Clicking an active arrow or cycling past ascending restores the default.
+function sortBy(prop, direction) {
+  const active = prop === sortProp.value ? sortOrder.value : null
+  if (!direction) direction = active === 'descending' ? 'ascending' : active ? null : 'descending'
+  if (!direction || direction === active) {
+    prop = 'current_elo'
+    direction = 'descending'
   }
-
+  if (prop === sortProp.value && direction === sortOrder.value) return
+  sortProp.value = prop
+  sortOrder.value = direction
   resetAndFetch()
-}
-
-// 新增：点击整行跳转
-const handleRowClick = (row) => {
-  goToProfile(row.id)
 }
 
 const fetchMore = async (retry = false) => {
@@ -227,34 +156,12 @@ const resetAndFetch = async () => {
   }
 }
 
-const getDisplayRank = (indexInList) => {
-  // 无限滚动模式下，index 就是全局排名
-  return indexInList + 1
-}
-
-const getRowClassName = ({ row }) => {
-  return row.__justAdded ? 'row-fade-in' : ''
-}
-
 const goToProfile = (id) => {
   router.push(`/profile/${id}`)
 }
 
-const getRankChangeClass = (val) => {
-  if (val === '↑') return 'rank-change-up'
-  if (val === '↓') return 'rank-change-down'
-  if (val === '+') return 'rank-change-new'
-  return 'rank-change-none'
-}
-
-const getLevelClass = (grade) => {
-  if (grade === 1) return 'level-l1'    
-  if (grade === 2) return 'level-l2'  
-  if (grade === 3) return 'level-l3'    
-  if (grade === 4) return 'level-l4'    
-  if (grade === 5) return 'level-l5'
-  return 'level-l5'
-}
+const rankChangeClasses = { '↑': 'rank-change-up', '↓': 'rank-change-down', '+': 'rank-change-new' }
+const getLevelClass = grade => `level-l${Math.min(grade, 5)}`
 
 onMounted(() => {
   resetAndFetch()
@@ -287,89 +194,62 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-.load-error { text-align: center; padding: 16px; color: var(--el-color-danger); }
-.custom-table :deep(.el-table__header-wrapper th .cell) {
-  font-size: 16px !important;
-  font-weight: 600 !important;
-  color: var(--el-text-color-regular) !important;
-  letter-spacing: 0.2px;
-  /* 强制表头不换行，这是解决“活跃”换行的关键 */
-  white-space: nowrap !important;
-}
-
-/* 新增：让表格行显示为手指形状，提示可点击 */
-.custom-table :deep(.el-table__row) {
-  cursor: pointer;
-  transition: background-color 0.2s; /* 增加简单的悬停过渡效果 */
-}
-
-/* 新增：无限滚动追加数据时的柔和出现动画 */
-:deep(.el-table__row.row-fade-in) {
-  animation: rowFadeIn 0.35s ease-out both;
-}
-
-@keyframes rowFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* 引入更加清晰的字体栈 */
 .leaderboard-container {
   max-width: 980px;
   margin: 0 auto;
   padding: 8px 24px 24px;
-  /* 防止浏览器 scroll anchoring 导致追加数据时视口跳动 */
   overflow-anchor: none;
 }
-
+.header { text-align: left; margin-bottom: 24px; }
+.subtitle { font-size: 14px; font-weight: 500; color: var(--el-text-color-secondary); }
 .table-frame {
   background: var(--el-bg-color);
-  border-radius: 12px; /* 增加圆角 */
-  overflow: hidden; /* 确保圆角不被内部元素遮挡 */
-  /* 稍微轻一点的阴影，更接近原生 */
-  box-shadow: 0 1px 4px rgba(0,0,0,0.05); 
-  border: 1px solid var(--el-border-color-light); /* Element Plus 默认边框色 */
-  transition: background-color 0.3s, border-color 0.3s;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,.05);
+  border: 1px solid var(--el-border-color-light);
 }
-
-.load-more {
-  padding: 10px 0 14px;
+.ranking {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 0;
   text-align: center;
-  font-size: 13px;
-  color: var(--el-text-color-secondary);
-  min-height: 34px; /* 固定高度，避免加载提示出现/消失导致页面轻微跳动 */
-}
-
-.load-more.done {
-  color: var(--el-text-color-secondary);
-}
-
-.sentinel {
-  height: 1px;
-}
-
-html.dark .table-frame {
-  background: var(--el-bg-color);
-  border: 1px solid var(--el-border-color-light); /* 深色边框 */
-  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
-}
-
-.header {
-  text-align: left;
-  margin-bottom: 24px;
-}
-.subtitle {
-  color: var(--el-text-color-secondary);
+  color: var(--el-text-color-regular);
   font-size: 14px;
-  font-weight: 500;
-  transition: color 0.3s;
+  line-height: 23px;
 }
+.position-col, .level-col { width: 70px; }
+.change-col { width: 30px; }
+.region-col, .score-col { width: 100px; }
+.activity-col { width: 120px; }
+th, td { padding: 8px 12px; border-bottom: 1px solid var(--el-border-color-lighter); }
+th { font-size: 16px; font-weight: 600; letter-spacing: .2px; white-space: nowrap; }
+th:nth-child(2), td:nth-child(2) { padding-inline: 0; }
+.player-column { padding-left: 30px; text-align: left; }
+tbody tr { cursor: pointer; }
+tbody tr:nth-child(even) { background-color: var(--el-fill-color-lighter); }
+tbody tr:is(:hover, :focus-within) { background-color: var(--el-fill-color-light); }
+
+.sort {
+  display: inline-flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+}
+.arrows { display: grid; width: 14px; margin-left: 3px; }
+.arrows span { display: grid; justify-items: center; padding: 1px 0; color: var(--el-text-color-placeholder); }
+.arrows span::before { content: ''; border-inline: 5px solid transparent; }
+.ascending::before { border-bottom: 5px solid; }
+.descending::before { border-top: 5px solid; }
+[aria-sort="ascending"] .ascending, [aria-sort="descending"] .descending { color: var(--el-color-primary); }
+
 .rank-badge {
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -378,284 +258,71 @@ html.dark .table-frame {
   font-weight: 600;
   color: var(--el-text-color-secondary);
 }
-:deep(.rank-change-col .cell) {
-  padding-left: 0 !important;
-  padding-right: 0 !important;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.rank-change {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 18px;
-  height: 18px;
-  line-height: 18px;
-  font-weight: 900;
-  font-size: 18px;
-  border-radius: 4px;
-  border: 1px solid transparent;
-  box-sizing: border-box;
-}
-
-/* 手机端减小升降符号大小 */
-
-
-/* ↑ 绿色 */
-.rank-change-up {
-  color: #67C23A;
-
-}
-
-/* ↓ 红色 */
-.rank-change-down {
-  color: #F56C6C;
-
-}
-
-/* + 黄色（新加入） */
-.rank-change-new {
-  color: #E6A23C;
-
-}
-.rank-change-none{ color: #C0C4CC; } /* 无变化 */
-/* === 选手信息 === */
-.player-cell {
-  display: flex;
-  align-items: center;
-  padding-left: 18px;
-}
-.player-header {
-  padding-left: 18px;
-  text-align: left;
-}
-.name-info {
-  display: flex;
-  flex-direction: row; 
-  align-items: baseline; 
-  gap: 6px;
-  /* 手机端防止溢出 */
-  flex-wrap: wrap; 
-}
-.main-name {
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 16px;
-  color: var(--el-text-color-primary);
-  transition: color 0.3s;
-  /* 新增：强制不换行 */
-  white-space: nowrap;
-}
-.sub-name {
-  font-size: 16px;
-  color: var(--el-text-color-secondary);  /* 使用浅灰色区分 */
-  font-weight: 400;
-  transition: color 0.3s;
-}
-
-/* === 等级方块 (这里改 Lv 方块的样式) === */
+.rank-change { font-size: 18px; font-weight: 900; vertical-align: middle; line-height: 1; }
+.rank-change-up { color: #67c23a; }
+.rank-change-down { color: #f56c6c; }
+.rank-change-new { color: #e6a23c; }
+.name-info { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; overflow-wrap: anywhere; }
+.main-name { color: var(--el-text-color-primary); text-decoration: none; font-size: 16px; font-weight: 700; }
+.sub-name { font-size: 16px; }
 .level-box {
   display: inline-block;
-  width: 24px;   /* 固定宽度 */
-  height: 24px;  /* 固定高度 */
-  line-height: 24px; /* 垂直居中 */
+  width: 24px;
   font-size: 14px;
   font-weight: 700;
-  border-radius: 2px; /* 极小的圆角，接近正方形 */
-  text-align: center;
+  line-height: 24px;
+  border-radius: 2px;
   color: #243345;
 }
-.level-l5   { background: #dcdfe6; }
-.level-l4   { background: #94c5b4; }
-.level-l3   { background: #6d9cc1; }
-.level-l2   { background: #9b8dca; }
-.level-l1   { background: #a46f63; color: #fff; }
-
-/* === 地区 === */
-/* 去掉背景胶囊样式，改为清晰的纯文本 */
-.region-text {
-  font-size: 15px;
-  color: var(--el-text-color-regular);
-  font-weight: 500;
-  transition: color 0.3s;
-}
-
-/* === Elo 分数 (重点优化) === */
+.level-l5 { background: #dcdfe6; }
+.level-l4 { background: #94c5b4; }
+.level-l3 { background: #6d9cc1; }
+.level-l2 { background: #9b8dca; }
+.level-l1 { background: #a46f63; color: #fff; }
+html.dark .level-l5 { background: #4c4d4f; color: #b1b3b8; }
+.region-text { font-size: 15px; font-weight: 500; }
 .elo-text {
-  font-family: "Roboto Mono", "Menlo", monospace; 
+  font-family: "Roboto Mono", "Menlo", monospace;
   font-weight: 700;
   color: var(--el-text-color-primary);
   font-size: 17px;
-  letter-spacing: -0.5px;
-  transition: color 0.3s;
+  letter-spacing: -.5px;
 }
+.activity-cell { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; }
+.activity-track { flex: 1; background: var(--el-border-color-lighter); }
+.activity-track, .activity-fill { height: 6px; border-radius: 3px; }
+.activity-fill { display: block; background: var(--activity-bright); }
+.activity-track + .activity-value { width: 36px; text-align: right; }
+.load-more, .load-error { padding: 10px 0 14px; text-align: center; font-size: 13px; color: var(--el-text-color-secondary); min-height: 34px; }
+.load-error button { background: var(--el-color-primary-light-9); color: var(--el-color-primary); border: 1px solid var(--el-color-primary-light-5); border-radius: 4px; padding: 8px 15px; cursor: pointer; }
+.sentinel { height: 1px; }
 
-/* 📱 手机端样式微调 */
 @media (max-width: 768px) {
-  /* 1. 使用负 margin 抵消 App.vue 中 main-box 的 20px padding */
-  .leaderboard-container {
-    /* 修正：App.vue 在手机端 padding 已经是 0，所以这里不需要负 margin */
-    margin-left: 0 !important;
-    width: 100% !important;
-    max-width: none !important;
-    padding: 0 !important; /* 自身不留 padding */
-    box-sizing: border-box;
-  }
-
-  /* 2. 标题也跟着拉宽了，稍微给点内边距 */
-  .header {
-    margin: 8px 0 20px;
-    padding: 0 16px;
-  }
-
-  /* 3. 卡片设置 */
-  .table-frame {
-    /* 修正：去掉负margin，防止在极窄屏幕上出现横向滚动条，保证行宽一致 */
-    margin: 0 !important; 
-    width: 100% !important; 
-    border-radius: 12px !important;
-    box-shadow: none !important;
-    border-left: none; /* 手机端去掉左右边框，增加可用空间 */
-    border-right: none;
-  }
-
-
-  /* 这种超紧凑模式下，分数需要很小 */
-  .elo-text {
-    font-size: 13px; 
-  }
-
-  /* 名字信息竖向排列，防止挤压 */
-  .name-info {
-    flex-direction: column !important; /* 强制竖向 */
-    align-items: flex-start !important;
-    justify-content: center; /* 垂直居中 */
-    gap: 0 !important;
-    flex: 1; /* 占据剩余空间 */
-    min-width: 0; /* 关键：允许 flex 子项缩小，配合 text-overflow */
-    height: 36px; /* 固定高度，确保有没有昵称都占一样的高度 */
-    overflow: hidden;
-  }
-
-  /* 名字字体 */
-  .main-name {
-    font-size: 13px;
-    line-height: 1.4;
-    white-space: nowrap;
-    width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis; /* 超长省略 */
-  }
-
-  /* ✅ 新增：手机端显示昵称时，字体调小 */
-  .sub-name {
-    font-size: 11px; /* 再调小一点，且作为副标题在下方显示 */
-    color: var(--el-text-color-secondary);
-    white-space: nowrap;
-    width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    line-height: 1.2;
-    margin-top: 0;
-  }
-
-  /* 用姓名列的留白补足排名列增加的 4px */
-  .player-cell,
-  .player-header {
-    padding-left: 6px;
-  }
-  
-  /* 强制固定行高，防止有无昵称出现高度差 */
-  :deep(.el-table__row) {
-    height: 58px !important;
-  }
-
-  .rank-change {
-    font-size: 14px;
-    width: 14px;
-    height: 14px;
-    line-height: 14px;
-  }
-
-  /* 强制压缩表格单元格的左右 padding，挤出空间给名字 */
-  :deep(.el-table .cell) {
-    padding: 0 2px !important;
-  }
-
-  :deep(.el-table__header-wrapper th:nth-child(3) .cell),
-  :deep(.el-table__body-wrapper td:nth-child(3) .cell) {
-    padding-left: 8px !important;
-    padding-right: 2px !important;
-  }
-  
-  :deep(.el-table__header-wrapper th:last-child .cell),
-  :deep(.el-table__body-wrapper td:last-child .cell) {
-    padding-right: 10px !important;
-  }
-  
-  /* 🔴 修复表头样式，确保活跃不换行 */
-  :deep(.el-table__header-wrapper th .cell) {
-    padding: 0 1px !important;  /* 左右缝隙 */
-    font-size: 13px !important; /* 🔴 调小字体 */
-    font-weight: 700;
-    line-height: 1.2;
-    display: flex;
-    align-items: center;
-    font-weight: 600;
+  .leaderboard-container { padding: 0; }
+  .header { margin: 8px 0 20px; padding: 0 16px; }
+  .table-frame { box-shadow: none; border-inline: none; }
+  th, td { padding: 4px 2px; }
+  th { line-height: 19px; }
+  td { height: 58px; }
+  th:last-child, td:last-child { padding-right: 10px; }
+  .player-column { padding-left: 14px; }
+  .name-info { flex-direction: column; gap: 0; align-items: start; }
+  .main-name, .sub-name { width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .main-name { font-size: 13px; line-height: 1.4; }
+  .sub-name { font-size: 11px; line-height: 1.2; color: var(--el-text-color-secondary); }
+  .region-text { display: block; line-height: 1.35; overflow-wrap: anywhere; }
+  .elo-text { font-size: 13px; }
+  .rank-change { font-size: 14px; }
+  .arrows { width: 11px; margin-left: 0; }
+  .arrows span::before { border-width: 4px; }
 }
-
-  /* ✅ 新增：只有原本设定为居中的列（即包含 is-center 类的 th），才强制 flex 居中 */
-  /* 这样“选手”列没有 is-center，就会默认保持左对齐 */
-  :deep(.el-table__header-wrapper th.is-center .cell) {
-  justify-content: center;
+@media (max-width: 767.98px) {
+  .position-col { width: 46px; }
+  .change-col { width: 20px; }
+  .level-col { width: 26px; }
+  .region-col { width: 42px; }
+  .score-col { width: 48px; }
+  .activity-col { width: 56px; }
+  .region-text { font-size: 12px; text-wrap: balance; }
 }
-
-  /* 缩小排序小箭头的占位宽度 */
-  :deep(.el-table .caret-wrapper) {
-    width: 11px !important;
-    margin-left: 0px !important; 
-}
-
-  /* 调整排序小箭头的形状大小 */
-  :deep(.el-table .sort-caret) {
-    border-width: 4px !important;
-  }
-}
-
-/* === 活跃度 === */
-.activity-cell {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  font-size: 12px;
-}
-.custom-progress {
-  flex: 1;
-  min-width: 0;
-}
-.custom-progress + .activity-value {
-  width: 36px;
-  text-align: right;
-}
-
-/* === 🌙 夜间模式适配 (Dark Mode) === */
-
-
-
-
-
-
-
-
-html.dark .level-l5 {
-  background: #4C4D4F; /* 深色模式下的L5背景 */
-  color: #b1b3b8;
-}
-
-/* 如果有需要，可以针对不同等级在深色模式下进行微调，
-   但目前的彩色方块在深色背景下通常也很好看，所以保持原样。
-   唯一可能需要调整的是 L5 (灰色)，上面已处理。
-*/
 </style>

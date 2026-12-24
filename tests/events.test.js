@@ -227,3 +227,28 @@ test('catalog retries failed or canceled reads and only caches validated success
   assert.equal(await load(), catalog)
   assert.equal(reads, 3)
 })
+
+test('catalog date bounds include exchanges and do not require any player reads', () => {
+  const raw = data()
+  raw.exchangeRatings = [{ playerId: 1, historyId: 8, date: '2019-04-03', source: { label: '交流' } }]
+  assert.deepEqual(validateEventCatalog(raw).dateRange, ['2019-04-03', '2025-05-02'])
+  assert.equal(validateEventCatalog({ ...raw, ratingLinks: [], exchangeRatings: [] }).dateRange, null)
+})
+
+test('switching pages mid-download keeps a single shared catalog request', async () => {
+  const controller = new AbortController()
+  let resolve, reads = 0
+  const load = createEventRepository(() => {
+    reads++
+    return new Promise(done => { resolve = done })
+  })
+  const first = load(controller.signal)
+  controller.abort()
+  const second = load()
+  resolve(new Response(JSON.stringify(data())))
+  await assert.rejects(first, { name: 'AbortError' })
+  const catalog = await second
+  assert.equal(catalog.byId.get('cup').id, 'cup')
+  assert.equal(await load(), catalog)
+  assert.equal(reads, 1)
+})

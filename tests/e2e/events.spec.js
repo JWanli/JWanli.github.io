@@ -13,10 +13,11 @@ async function profileFixture(page) {
   await page.route('**/rest/v1/**', async route => {
     const url = new URL(route.request().url())
     let body = []
-    if (url.pathname.endsWith('/players')) body = [{ id: Number(url.searchParams.get('id')?.slice(3)), name: '关联测试选手', current_elo: 700, max_elo: 700, achievements: { champion: ['2025年·测试赛·木枪'] } }]
-    if (url.pathname.endsWith('/elo_history')) body = url.searchParams.has('player_id')
-      ? Number(url.searchParams.get('offset') || 0) ? [] : [{ id: 11, date: '2025-01-01', new_elo: 500 }, { id: 12, date: '2025-03-05', new_elo: 700 }]
-      : [{ date: url.searchParams.get('order')?.includes('desc') ? '2025-03-05' : '2025-01-01' }]
+    if (url.pathname.endsWith('/players')) body = [{
+      id: Number(url.searchParams.get('id')?.slice(3)), name: '关联测试选手', current_elo: 700, max_elo: 700,
+      achievements: { champion: ['2025年·测试赛·木枪'] }, player_teams: [], history_total: [{ count: 2 }],
+      elo_history: [{ id: 11, date: '2025-01-01', new_elo: 500 }, { id: 12, date: '2025-03-05', new_elo: 700 }]
+    }]
     await route.fulfill({ json: body })
   })
 }
@@ -45,7 +46,7 @@ async function hoverPoint(page, right = true, tap = false) {
 
 test('only the chart tooltip shows the competition and division award; original honor links still work', async ({ page }) => {
   await profileFixture(page)
-  await page.route('**/data/events.json', route => route.fulfill({ json: catalog }))
+  await page.route('**/data/events.json*', route => route.fulfill({ json: catalog }))
   await page.goto('/#/profile/1')
   await expect(page.locator('.achieve-item a')).toBeVisible()
   await expect(page.getByLabel('选择等级分记录')).toHaveCount(0)
@@ -71,7 +72,7 @@ test('only the chart tooltip shows the competition and division award; original 
 test('catalog failure leaves the curve available and retries without leaking another player’s links', async ({ page }) => {
   await profileFixture(page)
   let fail = true
-  await page.route('**/data/events.json', route => route.fulfill(fail ? { status: 503, body: '{}' } : { json: catalog }))
+  await page.route('**/data/events.json*', route => route.fulfill(fail ? { status: 503, body: '{}' } : { json: catalog }))
   await page.goto('/#/profile/1')
   await expect(page.locator('.chart canvas')).toBeVisible()
   await expect(page.getByRole('alert')).toContainText('赛事资料暂不可用')
@@ -182,7 +183,7 @@ test('mobile taps display the tooltip and the vertical timeline fits both themes
   const page = await context.newPage()
   try {
     await profileFixture(page)
-    await page.route('**/data/events.json', route => route.fulfill({ json: catalog }))
+    await page.route('**/data/events.json*', route => route.fulfill({ json: catalog }))
     await page.goto('/#/profile/1')
     await expect(page.locator('.achieve-item a')).toBeVisible()
     await page.getByRole('button', { name: '切换到深色模式' }).click()
@@ -279,7 +280,7 @@ test('configured edition and division levels display and filter while ungraded e
   graded.events[0].awardTitles.push('2025年·测试赛·碳枪')
   Object.assign(graded.events[0], { levelId: 'a', divisionLevels: { '2025年·测试赛·碳枪': 'b' } })
   graded.events.push({ id: 'new-cup', title: '2026年·新年赛', date: '2026-01-01', awardTitles: ['2026年·新年赛'], sources: [{ label: '测试资料' }], levelId: 'a' })
-  await page.route('**/data/events.json', route => route.fulfill({ json: graded }))
+  await page.route('**/data/events.json*', route => route.fulfill({ json: graded }))
   await page.goto('/#/events')
   await expect(page.getByRole('article')).toHaveCount(1)
   await expect(page.locator('.level-badge')).toHaveText('A级')
